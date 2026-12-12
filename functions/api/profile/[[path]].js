@@ -1,3 +1,4 @@
+import { MAX_UPLOAD, ALLOWED_IMG } from '../../lib/images.js';
 // Cloudflare Pages Function —— 账号资料:读取/保存 + 认证材料上传(R2) + 企业邮箱验证
 //   GET  /api/profile/me               → 当前账号的资料(用于回显编辑)
 //   POST /api/profile/save             → 保存资料(按身份写入对应表)
@@ -10,8 +11,6 @@ import {termsError,recordTermsAcceptance} from "../../lib/terms.js";
 
 const COOKIE = "sry_session";
 const ASSET_HOST = "https://assets.srygamehub.com";
-const MAX_UPLOAD = 5 * 1024 * 1024;
-const ALLOWED_IMG = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 const CODE_TTL_MIN = 10;
 const SEND_COOLDOWN_S = 60;
 const SEND_HOURLY_MAX = 5;
@@ -217,7 +216,7 @@ async function handleUpload(env, s, request) {
   if (!file || typeof file === "string") return bad("file_required");
   if (kind !== "proof" && kind !== "logo") return bad("kind_invalid");
 
-  const ext = ALLOWED_IMG[file.type];
+  const ext = Object.hasOwn(ALLOWED_IMG, file.type) && ALLOWED_IMG[file.type];
   if (!ext) return bad("type_not_allowed");
   if (file.size > MAX_UPLOAD) return bad("too_large");
 
@@ -313,6 +312,6 @@ export async function onRequest(context) {
     if (method === "POST" && path === "verify-work-code") return await handleVerifyWorkCode(env, s, request);
     return bad("not_found", 404);
   } catch (e) {
-    return bad("server_error: " + String(e.message || e).slice(0, 300), 500);
+    return bad("server_error", 500);
   }
 }

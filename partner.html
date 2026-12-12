@@ -1,6 +1,7 @@
 <!-- SRY Game Hub — 合作方详情页(公开) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/safety.js"></script>
 <title>Partner · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +52,7 @@
   .backlink{ display:inline-block; font-family:var(--mono); font-size:11.5px; color:var(--ink-dim); margin-bottom:22px; }
   .backlink:hover{ color:var(--accent); }
 
-  .pcard{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .pcard{ overflow-wrap:anywhere; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
   .phead{ display:flex; gap:18px; align-items:center; margin-bottom:18px; }
   .plogo{ width:76px; height:76px; border-radius:14px; background:var(--panel2); border:1px solid var(--line);
     display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; color:var(--ink-faint); font-size:26px; }
@@ -63,7 +64,7 @@
     border-radius:13px; background:var(--accent); color:var(--accent-ink); }
   .kpill.inv{ background:transparent; color:var(--accent); border:1px solid var(--accent); }
   .pintro{ font-size:14px; line-height:1.75; color:var(--ink-dim); margin-bottom:20px; white-space:pre-wrap; }
-  .plinks{ display:flex; gap:16px; margin-bottom:24px; }
+  .plinks{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px; }
   .plinks a{ font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; color:var(--ink-dim); }
   .plinks a:hover{ color:var(--accent); }
 
@@ -87,6 +88,8 @@
 
   .state{ text-align:center; padding:80px 10px; color:var(--ink-faint); font-size:14px; display:none; }
 </style>
+<link rel="stylesheet" href="/assets/navigation.css">
+<script src="/assets/catalog.js"></script>
 
 <nav class="nav">
   <div class="brand">
@@ -218,13 +221,13 @@ function render(){
   $("#plogo").innerHTML = P.logo?`<img src="${esc(logoSrc(P.logo))}">`:"▢";
   $("#pname").textContent = nameOf(P);
   $("#pregion").textContent = `${flagOf(P.region)} ${regionName(P.region)}`;
-  $("#pkinds").innerHTML = (P.kinds||[]).map(k=>`<span class="kpill${k==="investment"?" inv":""}">${KIND_L[lang][k]||k}</span>`).join("");
+  $("#pkinds").innerHTML = (P.kinds||[]).map(k=>`<span class="kpill${k==="investment"?" inv":""}">${esc(KIND_L[lang][k]||k)}</span>`).join("");
   const intro = lang==="zh"?P.intro_zh:lang==="ko"?P.intro_ko:P.intro_en;
   $("#pintro").textContent = intro||"";
   $("#pintro").style.display = intro?"block":"none";
   $("#plinks").innerHTML = [
-    P.website?`<a href="${esc(P.website)}" target="_blank" rel="noopener">WEBSITE ↗</a>`:"",
-    P.steam_url?`<a href="${esc(P.steam_url)}" target="_blank" rel="noopener">STEAM ↗</a>`:"",
+    SrySafety.web(P.website) ? `<a href="${esc(SrySafety.web(P.website))}" target="_blank" rel="noopener">WEBSITE ↗</a>`:"",
+    SrySafety.web(P.steam_url) ? `<a href="${esc(SrySafety.web(P.steam_url))}" target="_blank" rel="noopener">STEAM ↗</a>`:"",
   ].filter(Boolean).join("");
   $("#getbtn").textContent=t.get;
   $("#getbtn").style.display = "block";
@@ -300,7 +303,7 @@ $("#lang").addEventListener("click",(e)=>{
     }
   }catch(e){}
   try{
-    const r=await fetch("/api/partners"); const d=await r.json();
+    const d=await loadCatalog("/api/partners?id="+PID);
     if(Array.isArray(d)) P = d.find(x=>x.id===PID) || null;
   }catch(e){}
   $("#loading").style.display="none";

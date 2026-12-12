@@ -1,3 +1,4 @@
+import { displayImage } from '../../lib/images.js';
 // Cloudflare Pages Function —— 收藏游戏(仅已认证合作方)
 //   GET  /api/favorites/mine   → 我收藏的游戏列表
 //   GET  /api/favorites/ids    → 我收藏的游戏 id 列表(详情页判断按钮状态)
@@ -48,6 +49,7 @@ export async function onRequest(context) {
          WHERE f.account_id = ? AND g.status = 'approved' AND g.visible = 1
          ORDER BY f.id DESC LIMIT 100`
       ).bind(acc.id).all();
+      for (const row of results || []) row.cover = displayImage(row.cover);
       return json({ ok: true, rows: results || [] });
     }
 
@@ -67,6 +69,6 @@ export async function onRequest(context) {
     }
     return bad("not_found", 404);
   } catch (e) {
-    return bad("server_error: " + String(e.message || e).slice(0, 300), 500);
+    return bad("server_error", 500);
   }
 }

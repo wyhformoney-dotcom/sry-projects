@@ -1,3 +1,5 @@
+import { displayImage } from '../lib/images.js';
+import { catalogQuery, catalogPage } from '../lib/catalog.js';
 import {matchesContentLanguage,gameNames} from '../lib/content-language.js';
 // Cloudflare Pages Function —— 路由 /api/games(D1 版)
 // 游戏库已切换到 D1 数据库(sry-db 的 games 表)。
@@ -14,20 +16,24 @@ export async function onRequestGet(context) {
   if (!env.DB) return J({ error: "db_not_bound" }, 500);
 
   try {
-    const { results } = await env.DB.prepare(
-      `SELECT id, claimed_by, featured, slug, t_en, t_zh, t_ko, d_en, d_zh, d_ko, full_en, full_zh, full_ko,
-              studio_en, studio_zh, studio_ko, developer, stage,
-              genres, needs, platforms, region, cover, screenshots,
-              studio_logo, video, steam_url, sort
+    const query = catalogQuery(context.request, 500);
+    const stmt = env.DB.prepare(
+      `SELECT id, claimed_by, featured, slug, t_en, t_zh, t_ko, d_en, d_zh, d_ko, developer, stage,
+              genres, needs, platforms, region, cover, sort
+              ${query.summary ? "" : ", full_en, full_zh, full_ko, studio_en, studio_zh, studio_ko, screenshots, studio_logo, video, steam_url"}
        FROM games
        WHERE visible = 1 AND status = 'approved' AND (t_en != '' OR t_zh != '' OR t_ko != '')
+         ${query.id === null ? "" : "AND (CAST(id AS TEXT) = ? OR slug = ? COLLATE NOCASE)"}
        ORDER BY featured DESC, sort ASC, id DESC
-       LIMIT 500`
-    ).all();
+       LIMIT ? OFFSET ?`
+    );
+    const filters = query.id === null ? [] : [query.id, query.id];
+    const { results } = await stmt.bind(...filters, query.size + 1, query.offset).all();
+    const page = catalogPage(results, query);
 
     const parse = (v) => { try { const a = JSON.parse(v || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } };
 
-    const games = (results || []).map((r) => ({
+    const games = page.rows.map((r) => ({
       t_en: r.t_en || "", t_zh: r.t_zh || "", t_ko: r.t_ko || "",
       d_en: r.d_en || "", d_zh: r.d_zh || "", d_ko: r.d_ko || "",
       stage: r.stage || "Demo",
@@ -35,16 +41,18 @@ export async function onRequestGet(context) {
       needs: parse(r.needs),
       platforms: parse(r.platforms),
       region: r.region || "",
-      cover: r.cover || "",
+      cover: displayImage(r.cover) || "",
       order: r.sort ?? 999,
       visible: true,
-      full_en: r.full_en || "", full_zh: r.full_zh || "", full_ko: r.full_ko || "",
       developer: r.developer || "",
-      studioLogo: r.studio_logo || "",
-      studio_en: r.studio_en || "", studio_zh: r.studio_zh || "", studio_ko: r.studio_ko || "",
-      video: r.video || "",
-      screenshots: parse(r.screenshots),
-      steam_url: r.steam_url || "",
+      ...(query.summary ? {} : {
+        full_en: r.full_en || "", full_zh: r.full_zh || "", full_ko: r.full_ko || "",
+        studioLogo: r.studio_logo || "",
+        studio_en: r.studio_en || "", studio_zh: r.studio_zh || "", studio_ko: r.studio_ko || "",
+        video: r.video || "",
+        screenshots: parse(r.screenshots).map(displayImage),
+        steam_url: r.steam_url || "",
+      }),
       slug: r.slug || "",
       id: r.id,
       has_owner: !!r.claimed_by,
@@ -57,12 +65,13 @@ export async function onRequestGet(context) {
 
     return new Response(JSON.stringify(games), {
       headers: {
+        ...page.headers,
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-cache",
         "Access-Control-Allow-Origin": "*",
       },
     });
   } catch (e) {
-    return J({ error: "exception", detail: String((e && e.message) || e) }, 500);
+    return J({ error: "exception" }, 500);
   }
 }

@@ -1,0 +1,40 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox']});
+  try {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    const title = 'Rock & Roll <Final> "Demo"';
+    const game = {id:1,slug:'project',t_en:title,d_en:'Hello <World>',cover:'/missing.png',screenshots:[],genres:[],platforms:[],needs:[]};
+    await page.route('https://fonts.**', r=>r.abort());
+    await page.route('**/api/**', r=>{
+      const path = new URL(r.request().url()).pathname;
+      const json = path==='/api/games' ? [game] : path==='/api/partners' ? [{id:1,name_en:'SuperLongStudioNameWithoutAnySpacesOrBreaks',kinds:['publishing'],region:'US',website:'https://example.com',steam_url:'https://example.com'}]
+        : {loggedIn:true,role:'partner',email:'longaccountname@example.com',status:'verified',ids:[]};
+      return r.fulfill({json});
+    });
+    for (const file of ['index','game','partners','partner']) {
+      await page.goto('http://127.0.0.1:8812/'+file+'.html?id=1');
+      if (file==='index') {
+        await page.waitForSelector('.fallback');
+        assert.equal(await page.locator('.fallback').textContent(),title);
+        assert.equal(await page.locator('.card-title').textContent(),title);
+        assert.equal(await page.locator('.card-desc').textContent(),'Hello <World>');
+      }
+      for (const width of [320,360,390,560,768,1024,1152,1440]) {
+        await page.setViewportSize({width,height:850});
+        for (const lang of ['en','zh','ko']) {
+          await page.locator('#lang [data-l="'+lang+'"]').click();
+          const fit = await page.evaluate(()=> document.documentElement.scrollWidth<=innerWidth &&
+            [...document.querySelectorAll('.nav-links a[href]')].every(a=>a.offsetWidth && a.getBoundingClientRect().right<=innerWidth));
+          assert.ok(fit, file+' '+lang+' '+width);
+        }
+      }
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS: catalog navigation and literal titles across 4 pages, 8 widths and 3 languages');
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

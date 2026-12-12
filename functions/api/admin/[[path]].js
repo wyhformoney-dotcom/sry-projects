@@ -1,3 +1,4 @@
+import { readSteamImage } from '../../lib/images.js';
 import { steamDescription as aStrip } from "../../lib/steam-description.js";
 import { completeLanguages } from "../../lib/translate.js";
 import {localizedSteamText, matchesContentLanguage, gameNames, translationTargets} from "../../lib/content-language.js";
@@ -705,11 +706,11 @@ async function aSaveImg(env, url, tag) {
   if (!env.R2) return url;
   try {
     const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
-    if (!r.ok) return "";
-    const ct = r.headers.get("content-type") || "image/jpeg";
-    const ext = ct.includes("png") ? "png" : "jpg";
+    const image = await readSteamImage(r);
+    if (!image) return "";
+    const {type: ct, ext} = image;
     const key = `steam/admin-${tag}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    await env.R2.put(key, r.body, { httpMetadata: { contentType: ct, cacheControl: "public, max-age=31536000" } });
+    await env.R2.put(key, image.bytes, { httpMetadata: { contentType: ct, cacheControl: "public, max-age=31536000" } });
     return `${A_ASSET_HOST}/${key}`;
   } catch { return ""; }
 }
@@ -791,6 +792,6 @@ export async function onRequest(context) {
     if (method === "POST" && path === "review-game") return await handleReviewGame(env, request);
     return bad("not_found", 404);
   } catch (e) {
-    return bad("server_error: " + String(e.message || e).slice(0, 300), 500);
+    return bad("server_error", 500);
   }
 }

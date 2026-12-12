@@ -1,6 +1,7 @@
 <!-- SRY Interactive — Projects 首页(方案 B 精修版) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/safety.js"></script>
 <title>SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,6 +142,8 @@
   .modal-note{ margin-top:18px; padding-top:14px; border-top:1px dashed var(--line); font-family:var(--mono); font-size:11px; color:var(--ink-faint); }
   .modal-close{ position:absolute; top:14px; right:14px; cursor:pointer; width:32px; height:32px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.5); border:1px solid var(--line); color:#fff; font-size:18px; }
 </style>
+<link rel="stylesheet" href="/assets/navigation.css">
+<script src="/assets/catalog.js"></script>
 
 <!-- ================= NAV ================= -->
 <nav class="nav">
@@ -275,7 +278,8 @@ function restoreState(){
 }
 window.addEventListener('pagehide',saveState);
 
-const L=(cat,v)=> lang==="zh" ? (ZH[cat][v]||v) : lang==="ko" ? ((KO[cat]&&KO[cat][v])||v) : v;
+const esc = SrySafety.escape;
+const L=(cat,v)=> esc(lang==="zh" ? (ZH[cat][v]||v) : lang==="ko" ? ((KO[cat]&&KO[cat][v])||v) : v);
 const FB={en:['en','zh','ko'],zh:['zh','en','ko'],ko:['ko','en','zh']};
 const field=(g,base)=>{ for(const l of base==='t'?FB[lang]:[lang]){ const val=g[base+'_'+l]; if(val&&String(val).trim()) return val; } return ""; };
 const title=g=> field(g,'t');
@@ -286,17 +290,17 @@ const slugify=s=>(s||"").toLowerCase().trim().replace(/['’]/g,"").replace(/[^a
 
 function cardHTML(g,i,pos){
   const eager = pos<3;
-  return `<a class="card${g.featured?" feat":""}" data-i="${i}" href="game.html?id=${encodeURIComponent(g.slug||slugify(g.t_en||g.t_zh||g.t_ko))}">
+  return `<a class="card${g.featured?" feat":""}" data-i="${i}" href="game.html?id=${encodeURIComponent(g.slug||g.id||slugify(g.t_en||g.t_zh||g.t_ko))}">
     <div class="cover">
       ${g.featured?`<span class="feat-badge">★ ${L18("featBadge")}</span>`:""}
       <span class="stage-badge">${L('stage',g.stage)}</span>
       <span class="region-badge">${L('region',g.region)}</span>
-      <img src="${g.cover}" alt="" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" width="460" height="215" data-t="${title(g).replace(/"/g,'&quot;')}"
-        onerror="this.style.display='none';this.parentElement.style.background='${hashColor(g.t_en)}';this.insertAdjacentHTML('afterend','<div class=\\'fallback cjk-swap\\'>'+this.dataset.t+'</div>')">
+      <img src="${esc(g.cover)}" alt="" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" width="460" height="215" data-t="${esc(title(g))}"
+        onerror="this.style.display='none';this.parentElement.style.background='${hashColor(g.t_en||"")}';const label=document.createElement('div');label.className='fallback cjk-swap';label.textContent=this.dataset.t;this.after(label)">
     </div>
     <div class="card-body">
-      <div class="card-title cjk-swap">${title(g)}</div>
-      <div class="card-desc cjk-swap">${desc(g)}</div>
+      <div class="card-title cjk-swap">${esc(title(g))}</div>
+      <div class="card-desc cjk-swap">${esc(desc(g))}</div>
       <div class="card-genres">${g.genres.map(x=>`<span class="gtag">${L('genre',x)}</span>`).join("")}</div>
       <div class="card-needs">${g.needs.map(n=>`<span class="need">${L('need',n)}</span>`).join("")}</div>
     </div>
@@ -365,10 +369,7 @@ $("#pager").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b||
 
 async function loadGames(){
   try{
-    const res=await fetch('/api/games',{cache:'no-cache',headers:{Accept:'application/json'}});
-    const data=await res.json();
-    if(!Array.isArray(data)) throw new Error((data&&data.error)||'bad data');
-    GAMES=data;
+    GAMES=await loadCatalog('/api/games?view=cards');
   }catch(e){
     $("#grid").innerHTML="";
     $("#empty").style.display="block";

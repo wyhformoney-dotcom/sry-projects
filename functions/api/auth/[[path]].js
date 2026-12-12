@@ -245,6 +245,6 @@ export async function onRequest(context) {
 
     return bad("not_found", 404);
   } catch (e) {
-    return bad("server_error: " + String(e.message || e).slice(0, 300), 500);
+    return bad("server_error", 500);
   }
 }

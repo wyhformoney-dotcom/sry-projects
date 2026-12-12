@@ -1,6 +1,7 @@
 <!-- SRY Game Hub — 审核后台(仅管理员,中文界面) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/safety.js"></script>
 <title>审核后台 · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -299,7 +300,7 @@ const fmtTime = (t)=>t ? String(t).replace("T"," ").slice(0,16) : "—";
 
 function kvHtml(k,v,full){ return `<div class="kv${full?" full":""}"><div class="k">${k}</div><div class="v">${v||"—"}</div></div>`; }
 function chipsHtml(arr, map){ return arr && arr.length ? `<div class="chipline">${arr.map(x=>`<span class="c">${esc(map[x]||x)}</span>`).join("")}</div>` : "—"; }
-function linkHtml(u){ return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : "—"; }
+function linkHtml(u){ return SrySafety.web(u) ? `<a href="${esc(SrySafety.web(u))}" target="_blank" rel="noopener">${esc(u)}</a>` : "—"; }
 
 function proofHtml(r){
   if(r.proof_type === "work_email"){
@@ -328,7 +329,7 @@ function rowHtml(r){
       <div class="avatar">${r.logo?`<img loading="lazy" decoding="async" src="${esc(r.logo)}">`:"▢"}</div>
       <div class="rmain">
         <div class="rname"><span class="flag">${flagOf(r.region)}</span>${esc(name)}${zhko?` <span style="color:var(--ink-dim);font-weight:400;font-size:12.5px">${esc(zhko)}</span>`:""}</div>
-        <div class="rsub">${esc(r.login_email)} · ${(r.kinds||[]).map(k=>KIND_ZH[k]||k).join("+")||"—"} · 注册 ${fmtTime(r.created_at)}</div>
+        <div class="rsub">${esc(r.login_email)} · ${(r.kinds||[]).map(k=>esc(KIND_ZH[k]||k)).join("+")||"—"} · 注册 ${fmtTime(r.created_at)}</div>
       </div>
       ${mailPill}
       <span class="pill ${r.status}">${STATUS_ZH[r.status]||r.status}</span>
@@ -363,7 +364,7 @@ function rowHtml(r){
         ${kvHtml("认证", proofHtml(r), true)}
         ${r.review_note ? kvHtml("上次审核备注", esc(r.review_note), true) : ""}
         ${r.deep_coop ? kvHtml("深度合作", `<span style="color:var(--accent);font-family:var(--mono);font-size:12px">★ 该开发者已勾选「有兴趣申请深度合作」</span>`, true) : ""}
-        ${r.demo_url ? kvHtml("Demo 链接(仅内部可见)", `<a href="${esc(r.demo_url)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(r.demo_url)}</a>`, true) : ""}
+        ${r.demo_url ? kvHtml("Demo 链接(仅内部可见)", linkHtml(r.demo_url), true) : ""}
         ${r.demo_note ? kvHtml("Demo 访问说明", esc(r.demo_note), true) : ""}
         ${r.feature_note ? kvHtml("上次精选驳回原因", esc(r.feature_note), true) : ""}
       </div>

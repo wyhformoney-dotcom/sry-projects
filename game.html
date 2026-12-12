@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/assets/messages.css">
 <script src="/assets/messages.js"></script>
+<script src="/assets/safety.js"></script>
 <title>SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +159,8 @@
   .feat-pill{ display:inline-block; margin-left:10px; background:var(--accent); color:var(--bg);
     font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.1em; padding:3px 9px; border-radius:11px; vertical-align:1px; }
 </style>
+<link rel="stylesheet" href="/assets/navigation.css">
+<script src="/assets/catalog.js"></script>
 <link rel="stylesheet" href="/assets/description.css">
 <script src="/assets/description.js"></script>
 
@@ -221,11 +224,11 @@ const STAGES=["In Development","Demo","Playtest","Early Access","Released"];
 
 let lang="en", GAME=null, media=[], activeIdx=0, playing=false;
 const $=s=>document.querySelector(s);
-const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const L=(c,v)=> lang==="zh"?((ZH[c]&&ZH[c][v])||v):lang==="ko"?((KO[c]&&KO[c][v])||v):v;
+const esc = SrySafety.escape;
+const L=(c,v)=> esc(lang==="zh"?((ZH[c]&&ZH[c][v])||v):lang==="ko"?((KO[c]&&KO[c][v])||v):v);
 const FB={en:['en','zh','ko'],zh:['zh','en','ko'],ko:['ko','en','zh']};
 const field=(g,base)=>{ for(const l of base==='t'?FB[lang]:[lang]){ const val=g[base+'_'+l]; if(val&&String(val).trim()) return val; } return ""; };
-function slugify(s){ return (s||"").toLowerCase().trim().replace(/['']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+function slugify(s){ return (s||"").toLowerCase().trim().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
 
 let CURRENT_GAME=null, IS_FAVED=false, CAN_FAV=false;
 function paintFav(){
@@ -360,7 +363,7 @@ async function contactClick(e){
   }
 }
 
-function videoEmbed(u){ if(!u) return null;
+function videoEmbed(u){ u=SrySafety.web(u); if(!u) return null;
   let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]+)/); if(m) return {type:"iframe",src:`https://www.youtube.com/embed/${m[1]}?autoplay=1`};
   m=u.match(/bilibili\.com\/video\/(BV[\w]+)/); if(m) return {type:"iframe",src:`https://player.bilibili.com/player.html?bvid=${m[1]}&autoplay=1`};
   if(/\.(mp4|webm|mov)(\?.*)?$/i.test(u)) return {type:"video",src:u}; return {type:"iframe",src:u}; }
@@ -370,12 +373,12 @@ function buildMedia(g){ const a=[]; const ve=videoEmbed(g.video);
   (g.screenshots||[]).forEach(s=>{ if(s&&s.trim()) a.push({kind:"image",src:s.trim()}); });
   if(!a.length&&g.cover) a.push({kind:"image",src:g.cover}); return a; }
 function renderMain(){ const m=media[activeIdx]; if(!m) return `<div class="stage-main"></div>`;
-  if(m.kind==="video"){ if(playing){ return m.embed.type==="video"?`<div class="stage-main"><video src="${m.embed.src}" controls autoplay></video></div>`:`<div class="stage-main"><iframe src="${m.embed.src}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; }
-    return `<div class="stage-main"><span class="vtag">${T[lang].trailer}</span>${m.thumb?`<img src="${m.thumb}">`:''}<div class="playbtn" id="pb"><div class="circ"><div class="tri"></div></div></div></div>`; }
-  return `<div class="stage-main"><img src="${m.src}"></div>`; }
+  if(m.kind==="video"){ if(playing){ return m.embed.type==="video"?`<div class="stage-main"><video src="${esc(m.embed.src)}" controls autoplay></video></div>`:`<div class="stage-main"><iframe sandbox="allow-scripts allow-presentation" src="${esc(m.embed.src)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; }
+    return `<div class="stage-main"><span class="vtag">${T[lang].trailer}</span>${m.thumb?`<img src="${esc(m.thumb)}">`:''}<div class="playbtn" id="pb"><div class="circ"><div class="tri"></div></div></div></div>`; }
+  return `<div class="stage-main"><img src="${esc(m.src)}"></div>`; }
 function renderThumbs(){ if(media.length<2) return "";
   const imageLabel={en:"Screenshot",zh:"截图",ko:"스크린샷"}[lang];
-  return `<div class="thumbs">`+media.map((m,i)=>`<button type="button" class="thumb ${i===activeIdx?'on':''}" data-i="${i}" aria-label="${m.kind==='video'?T[lang].trailer:imageLabel+' '+(i+1)}" aria-pressed="${i===activeIdx}">${m.kind==="video"?`${m.thumb?`<img src="${m.thumb}" alt="">`:''}<div class="mini"><div class="tri"></div></div>`:`<img src="${m.src}" alt="">`}</button>`).join("")+`</div>`; }
+  return `<div class="thumbs">`+media.map((m,i)=>`<button type="button" class="thumb ${i===activeIdx?'on':''}" data-i="${i}" aria-label="${m.kind==='video'?T[lang].trailer:imageLabel+' '+(i+1)}" aria-pressed="${i===activeIdx}">${m.kind==="video"?`${m.thumb?`<img src="${esc(m.thumb)}" alt="">`:''}<div class="mini"><div class="tri"></div></div>`:`<img src="${esc(m.src)}" alt="">`}</button>`).join("")+`</div>`; }
 function renderTracker(g){ const cur=STAGES.indexOf(g.stage); let h=`<div class="tracker">`;
   STAGES.forEach((s,i)=>{ const isCur=i===cur, filled=i<=cur && cur>=0;
     const col=isCur?"var(--accent)":(i<cur?"var(--ink-dim)":"var(--ink-faint)");
@@ -402,7 +405,7 @@ function render(){ if(!GAME){ renderNotFound(); return; }
     ${tag?`<p class="tagline cjk-swap">${esc(tag)}</p>`:''}
     ${genres.length?`<div class="head-chips">${genres.map(x=>`<span class="gtag">${L('genre',x)}</span>`).join("")}</div>`:''}
     <div class="extlinks">
-      ${g.steam_url?`<a class="steamlink" href="${esc(g.steam_url)}" target="_blank" rel="noopener">${t.steamBtn}</a>`:''}
+      ${SrySafety.web(g.steam_url)?`<a class="steamlink" href="${esc(SrySafety.web(g.steam_url))}" target="_blank" rel="noopener">${t.steamBtn}</a>`:''}
       <button class="favbtn" id="favbtn" style="display:none" onclick="toggleFav()"></button>
     </div>
 
@@ -445,14 +448,16 @@ $("#lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   renderLoading();
   const id=(new URLSearchParams(location.search).get("id")||"").toLowerCase();
   try{
-    const res=await fetch("/api/games",{cache:"no-cache"});
-    const data=await res.json();
-    if(!Array.isArray(data)) throw new Error("bad payload");
-    GAME = data.find(g=>String(g.id)===id || (g.slug && g.slug.toLowerCase()===id))
-      || data.find(g=>[g.t_en,g.t_zh,g.t_ko].some(title=>title && slugify(title)===id)) || null;
-    if(!GAME && id){
-      const legacy=data.filter(g=>g.slug && g.slug.replace(/-[a-f0-9]{6}$/i,"").toLowerCase()===id);
-      if(legacy.length===1) GAME=legacy[0];
+    const detail = key => loadCatalog('/api/games?id='+encodeURIComponent(key));
+    const direct = id ? await detail(id) : [];
+    GAME = direct.find(g=>String(g.id)===id || g.slug?.toLowerCase()===id) || null;
+    if (!GAME && id) {
+      // Older shared URLs used titles or a slug without its generated suffix.
+      const cards = await loadCatalog('/api/games?view=cards');
+      const byName = cards.find(g=>[g.t_en,g.t_zh,g.t_ko].some(title=>title && slugify(title)===id));
+      const legacy = cards.filter(g=>g.slug && g.slug.replace(/-[a-f0-9]{6}$/i,"").toLowerCase()===id);
+      const match = byName || (legacy.length===1 ? legacy[0] : null);
+      if (match) GAME = (await detail(match.id)).find(g=>g.id===match.id) || null;
     }
   }catch(err){ GAME=null; }
   media = GAME?buildMedia(GAME):[];

@@ -1,6 +1,7 @@
 <!-- SRY Game Hub — Partners 合作方列表页(公开) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/safety.js"></script>
 <title>Partners · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,12 +60,12 @@
   .fchip{ font-family:var(--mono); font-size:11.5px; padding:8px 14px; border:1px solid var(--line); border-radius:20px;
     background:transparent; color:var(--ink-dim); cursor:pointer; }
   .fchip.on{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
-  .fsel{ background:var(--panel2); border:1px solid var(--line); border-radius:20px; color:var(--ink-dim);
+  .fsel{ max-width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:20px; color:var(--ink-dim);
     font-family:var(--mono); font-size:11.5px; padding:8px 14px; outline:none; appearance:none; cursor:pointer; }
 
-  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:16px; }
   .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:13px; transition:border .15s; }
-  .card{ cursor:pointer; }
+  .card{ cursor:pointer; overflow-wrap:anywhere; }
   .card:hover{ border-color:var(--accent); }
   .viewbtn{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); }
   .card:hover .viewbtn{ color:var(--accent); }
@@ -80,7 +81,7 @@
   .cintro{ font-size:13px; line-height:1.65; color:var(--ink-dim);
     display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer; }
   .cintro.open{ -webkit-line-clamp:unset; }
-  .clinks{ display:flex; gap:14px; align-items:center; margin-top:auto; padding-top:12px; border-top:1px solid var(--line-soft); }
+  .clinks{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:auto; padding-top:12px; border-top:1px solid var(--line-soft); }
   .clinks a{ font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--ink-dim); }
   .clinks a:hover{ color:var(--accent); }
   .rbadge{ margin-left:auto; font-family:var(--mono); font-size:10.5px; color:var(--ink-dim);
@@ -108,6 +109,8 @@
   .getbtn{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.05em; padding:8px 13px; border-radius:7px;
     background:var(--accent); color:var(--accent-ink); border:none; cursor:pointer; }
 </style>
+<link rel="stylesheet" href="/assets/navigation.css">
+<script src="/assets/catalog.js"></script>
 
 <nav class="nav">
   <div class="brand">
@@ -222,10 +225,10 @@ function nameOf(r){
 function cardHtml(r){
   const t = T();
   const intro = lang==="zh" ? r.intro_zh : lang==="ko" ? r.intro_ko : r.intro_en;
-  const kinds = (r.kinds||[]).map((k,i)=>`<span class="kpill${k==="investment"?" inv":""}">${KIND_L[lang][k]||k}</span>`).join("");
+  const kinds = (r.kinds||[]).map((k,i)=>`<span class="kpill${k==="investment"?" inv":""}">${esc(KIND_L[lang][k]||k)}</span>`).join("");
   const links = [
-    r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">WEBSITE ↗</a>` : "",
-    r.steam_url ? `<a href="${esc(r.steam_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">STEAM ↗</a>` : "",
+    SrySafety.web(r.website) ? `<a href="${esc(SrySafety.web(r.website))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">WEBSITE ↗</a>` : "",
+    SrySafety.web(r.steam_url) ? `<a href="${esc(SrySafety.web(r.steam_url))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">STEAM ↗</a>` : "",
   ].filter(Boolean).join("");
   return `<div class="card" onclick="location.href='/partner.html?id=${r.id}'">
     <div class="chead">
@@ -262,7 +265,7 @@ function renderRegionFilter(){
   const regions = [...new Set(rows.map(r=>r.region).filter(Boolean))]
     .sort((a,b)=>regionName(a).localeCompare(regionName(b), lang==="zh"?"zh-Hans":lang));
   sel.innerHTML = `<option value="all">${T().fRegionAll}</option>` +
-    regions.map(c=>`<option value="${c}">${flagOf(c)} ${esc(regionName(c))}</option>`).join("");
+    regions.map(c=>`<option value="${esc(c)}">${flagOf(c)} ${esc(regionName(c))}</option>`).join("");
   if(regions.includes(fRegion)) sel.value = fRegion; else { fRegion = "all"; sel.value = "all"; }
 }
 
@@ -304,8 +307,7 @@ $("#lang").addEventListener("click",(e)=>{
   }catch(e){}
   // 合作方数据
   try{
-    const r = await fetch("/api/partners"); const d = await r.json();
-    if(Array.isArray(d)) rows = d;
+    rows = await loadCatalog("/api/partners");
   }catch(e){}
   renderText();
 })();

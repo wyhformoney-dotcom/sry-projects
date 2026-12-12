@@ -1,6 +1,7 @@
 <!-- SRY Game Hub — 游戏提交表单(开发者) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/safety.js"></script>
 <title>Submit Your Game · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -541,7 +542,7 @@ $("#coverfile").onchange = async ()=>{
   try{
     const fd=new FormData(); fd.append("file",f); fd.append("kind","cover");
     const d=await api("/api/games-submit/upload",{method:"POST",body:fd});
-    coverUrl=d.url; $("#coverbox").innerHTML=`<img src="${d.url}">`;
+    coverUrl=d.url; $("#coverbox").innerHTML=`<img src="${SrySafety.escape(d.url)}">`;
   }catch(e){ err(e); }
   finally{ $("#coverfile").value=""; }
 };
@@ -551,7 +552,7 @@ function renderShots(){
   const el=$("#shots"); el.innerHTML="";
   shotUrls.forEach((u,i)=>{
     const d=document.createElement("div"); d.className="shot has";
-    d.innerHTML=`<img src="${u}"><button class="rm" type="button">✕</button>`;
+    d.innerHTML=`<img src="${SrySafety.escape(u)}"><button class="rm" type="button">✕</button>`;
     d.querySelector(".rm").onclick=(e)=>{ e.stopPropagation(); shotUrls.splice(i,1); renderShots(); };
     el.appendChild(d);
   });
@@ -578,7 +579,7 @@ function renderStudioLogoPick(){
   const isUpload = studioLogo && !studioLogo.startsWith("preset:");
   el.innerHTML =
     presets.map(([k,label])=>`<div class="lp${studioLogo==="preset:"+k?" sel":""}" data-preset="${k}"><div class="pic">${PRESET_SVG[k]}</div><div class="cap">${label}</div></div>`).join("") +
-    `<div class="lp${isUpload?" sel":""}" data-upload="1"><div class="pic up">${isUpload?`<img src="${studioLogo}">`:`+<span class="u2">${t.lpUpload}</span>`}</div><div class="cap">${t.lpUpload}</div></div>`;
+    `<div class="lp${isUpload?" sel":""}" data-upload="1"><div class="pic up">${isUpload?`<img src="${SrySafety.escape(studioLogo)}">`:`+<span class="u2">${t.lpUpload}</span>`}</div><div class="cap">${t.lpUpload}</div></div>`;
   el.querySelectorAll(".lp").forEach(node=>{
     if(node.dataset.preset) node.onclick=()=>{ studioLogo="preset:"+node.dataset.preset; renderStudioLogoPick(); };
     if(node.dataset.upload) node.onclick=()=>$("#studio-logofile").click();
@@ -708,7 +709,7 @@ $("#steambtn").onclick = async ()=>{
     (d.genres||[]).forEach(g=>{ if(!selGenres.includes(g)) selGenres.push(g); });
     (d.platforms||[]).forEach(pf=>{ if(!selPlatforms.includes(pf)) selPlatforms.push(pf); });
     // 素材
-    if(d.cover){ coverUrl=d.cover; $("#coverbox").innerHTML=`<img src="${d.cover}">`; }
+    if(d.cover){ coverUrl=d.cover; $("#coverbox").innerHTML=`<img src="${SrySafety.escape(d.cover)}">`; }
     if((d.screenshots||[]).length && !shotUrls.length){ shotUrls=d.screenshots.slice(0,MAX_SHOTS); }
     renderText();
     scheduleDuplicateCheck();

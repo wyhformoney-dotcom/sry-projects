@@ -1,3 +1,4 @@
+import { MAX_UPLOAD, ALLOWED_IMG, readSteamImage, displayImage } from '../../lib/images.js';
 import { steamDescription as stripHtml } from "../../lib/steam-description.js";
 import { completeLanguages, OVERVIEW_LIMIT } from "../../lib/translate.js";
 import {localizedSteamText,translationTargets} from "../../lib/content-language.js";
@@ -11,8 +12,6 @@ import {termsError,recordTermsAcceptance} from "../../lib/terms.js";
 
 const COOKIE = "sry_session";
 const ASSET_HOST = "https://assets.srygamehub.com";
-const MAX_UPLOAD = 5 * 1024 * 1024;
-const ALLOWED_IMG = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 const CODE_TTL_MIN = 10, SEND_COOLDOWN_S = 60, SEND_HOURLY_MAX = 5, SESSION_DAYS = 30;
 const FROM = "SRY Game Hub <noreply@srygamehub.com>";
 
@@ -150,11 +149,11 @@ async function steamApp(appid, l) {
 
 async function saveImgToR2(env, url, aid, tag) {
   const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
-  if (!r.ok) return "";
-  const ct = r.headers.get("content-type") || "image/jpeg";
-  const ext = ct.includes("png") ? "png" : "jpg";
+  const image = await readSteamImage(r);
+  if (!image) return "";
+  const {type: ct, ext} = image;
   const key = `steam/${aid}-${tag}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-  await env.R2.put(key, r.body, {
+  await env.R2.put(key, image.bytes, {
     httpMetadata: { contentType: ct, cacheControl: "public, max-age=31536000" },
   });
   return `${ASSET_HOST}/${key}`;
@@ -226,6 +225,7 @@ async function handleMine(env, s) {
      FROM games WHERE claimed_by = ? ORDER BY id DESC LIMIT 100`
   ).bind(s.aid).all();
   const rows=results||[];
+  for (const row of rows) row.cover = displayImage(row.cover);
   const targets=await canonicalMergeTargets(env.DB,rows.filter(row=>row.status==='merged').map(row=>row.id));
   for(const row of rows)if(row.status==='merged')row.merge_target=targets.get(row.id)||null;
   return json({ ok: true, rows },200,{'cache-control':'private, no-store'});
@@ -371,7 +371,7 @@ async function handleUpload(env, s, request) {
   const kind = String(form.get("kind") || "");
   if (!file || typeof file === "string") return bad("file_required");
   if (kind !== "cover" && kind !== "shot") return bad("kind_invalid");
-  const ext = ALLOWED_IMG[file.type];
+  const ext = Object.hasOwn(ALLOWED_IMG, file.type) && ALLOWED_IMG[file.type];
   if (!ext) return bad("type_not_allowed");
   if (file.size > MAX_UPLOAD) return bad("too_large");
 
@@ -406,6 +406,6 @@ export async function onRequest(context) {
     if (method === "POST" && path === "delete") return await handleGameDeleteMine(env, s, request);
     return bad("not_found", 404);
   } catch (e) {
-    return bad("server_error: " + String(e.message || e).slice(0, 300), 500);
+    return bad("server_error", 500);
   }
 }

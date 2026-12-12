@@ -387,7 +387,7 @@ function render(){
     $("#favs-t").textContent=t.myFavs;
     $("#favgrid").innerHTML = myFavs.map(g=>{
       const nm = lang==="zh" ? (g.t_zh||g.t_en||g.t_ko) : lang==="ko" ? (g.t_ko||g.t_en||g.t_zh) : (g.t_en||g.t_zh||g.t_ko);
-      const slug = g.slug || "";
+      const slug = g.slug || g.id;
       return `<a class="gcard${g.featured?" feat":""}" href="/game.html?id=${encodeURIComponent(slug)}" style="text-decoration:none">
         ${g.cover?`<img class="gcover" src="${esc(g.cover)}">`:`<div class="gcover"></div>`}
         <div class="gbody"><div class="gname">${esc(nm||"—")}</div>

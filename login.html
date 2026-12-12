@@ -1,6 +1,7 @@
 <!-- SRY Game Hub — 登录/注册页(邮箱验证码) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/safety.js"></script>
 <title>Sign In · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,7 +209,7 @@ const I18N = {
 
 const QP = new URLSearchParams(location.search);
 const PICK = QP.get("pick")==="1";
-const NEXT = QP.get("next")||"";
+const NEXT = SrySafety.local(QP.get("next"));
 const ROLE_PRE = (QP.get("role")==="partner"||QP.get("role")==="developer") ? QP.get("role") : "";
 const $ = (s)=>document.querySelector(s);
 let lang = localStorage.getItem("sry_lang") || "en";

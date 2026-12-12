@@ -1,0 +1,30 @@
+/* Keep both live destinations visible when account names or translations grow. */
+@media (max-width: 1150px) {
+  nav.nav {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 62px;
+    gap: 8px 14px;
+    padding: 10px 16px;
+  }
+  nav.nav .brand { flex: 1 0 auto; }
+  nav.nav .nav-spacer, nav.nav .nav-links .soon { display: none; }
+  nav.nav .nav-links {
+    display: flex;
+    order: 1;
+    flex: 1 0 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  nav.nav .nav-links a { padding: 9px 4px; }
+  nav.nav .nav-links a.active::after { left: 4px; right: 4px; }
+  nav.nav .acct { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  nav.nav .lang, nav.nav .cta { flex-shrink: 0; }
+}
+@media (max-width: 600px) {
+  nav.nav .acct { order: -1; }
+  nav.nav .brand { order: -2; }
+  nav.nav .lang { margin-right: auto; }
+  nav.nav .nav-links { flex-basis: auto; }
+}

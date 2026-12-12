@@ -1,6 +1,7 @@
 <!-- SRY Game Hub — 资料填写页 v2(开发者/合作方) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/safety.js"></script>
 <title>Profile · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -517,7 +518,7 @@ function bindUpload(fileEl, btnEl, prevEl, kind, onDone, msgEl){
       const fd = new FormData(); fd.append("file", f); fd.append("kind", kind);
       const d = await api("upload",{ method:"POST", body:fd });
       onDone(d.url);
-      if(prevEl) prevEl.innerHTML = `<img src="${d.url}" alt="">`;
+      if(prevEl) prevEl.innerHTML = `<img src="${SrySafety.escape(d.url)}" alt="">`;
     }catch(e){ err(msgEl,e); }
     finally{ if(btnEl){ btnEl.disabled=false; btnEl.textContent=T().upload; } fileEl.value=""; }
   };
@@ -573,7 +574,7 @@ function renderDevLogoPick(){
         <div class="pic">${PRESET_SVG[k]}</div><div class="cap">${label}</div>
       </div>`).join("") +
     `<div class="lp${isUpload?" sel":""}" data-upload="1">
-       <div class="pic up">${isUpload?`<img src="${devLogoUrl}">`:`+<span class="u2">${t.lpUpload}</span>`}</div>
+       <div class="pic up">${isUpload?`<img src="${SrySafety.escape(devLogoUrl)}">`:`+<span class="u2">${t.lpUpload}</span>`}</div>
        <div class="cap">${t.lpUpload}</div>
      </div>`;
   el.querySelectorAll(".lp").forEach(node=>{
@@ -707,8 +708,8 @@ bindUpload($("#par-logofile"), $("#par-logobtn"), $("#par-logoprev"), "logo", (u
       $("#par-email").value=p.contact_email||"";
       $("#par-public").checked = p.contact_public !== 0; syncPubHint();
       if(p.proof_type) $("#par-prooftype").value=p.proof_type;
-      if(p.proof_image){ parProofUrl=p.proof_image; $("#par-preview").innerHTML=`<img src="${p.proof_image}">`; }
-      if(p.logo){ parLogoUrl=p.logo; $("#par-logoprev").innerHTML=`<img src="${p.logo}">`; }
+      if(p.proof_image){ parProofUrl=p.proof_image; $("#par-preview").innerHTML=`<img src="${SrySafety.escape(p.proof_image)}">`; }
+      if(p.logo){ parLogoUrl=p.logo; $("#par-logoprev").innerHTML=`<img src="${SrySafety.escape(p.logo)}">`; }
       verifiedEmail = p.verified_email || "";
     }
     renderText();
