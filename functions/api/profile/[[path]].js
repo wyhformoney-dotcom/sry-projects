@@ -63,7 +63,7 @@ const arrOf = (v, set, maxLen) => {
   return out;
 };
 
-const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Platformer","Shooter","Survival","Horror","Roguelite","Metroidvania","Souls-like","Visual Novel","Card Game","Open World","Narrative","Comedy","Co-op","Multiplayer"];
+const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Platformer","Shooter","Survival","Horror","Roguelite","Metroidvania","Souls-like","Visual Novel","Card Game","Open World","Narrative","Comedy","Co-op","Multiplayer","Other"];
 const MARKETS = ["Global","China","Overseas"];
 const KINDS = ["publishing","investment"];
 const PARTNER_PROOF = ["work_email","steamworks","other"];
@@ -152,7 +152,7 @@ async function handleSave(env, s, request) {
     const kinds = arrOf(b.kinds, KINDS, 2);
     const region = S(b.region, 2).toUpperCase();
     const intro = S(b.intro, 600);
-    const genres = Array.isArray(b.genres) && b.genres.length ? arrOf(b.genres, GENRES, 20) : [];
+    const genres = Array.isArray(b.genres) && b.genres.length ? arrOf(b.genres, GENRES, GENRES.length) : [];
     const markets = arrOf(b.markets, MARKETS, 3);
     const steam_url = S(b.steam_url, 400);
     const website = S(b.website, 400);

@@ -59,7 +59,7 @@ test('submissions and partner profiles are saved only with consent to the curren
 
   // Studio info carries no separate agreement; partner profiles do.
   assert.equal((await call(profile,'save',{studio_name:'Studio',contact_email:'dev@example.com'},1)).status,200);
-  const partner={name_en:'Publisher',logo:'https://example.com/logo.png',kinds:['publishing'],region:'KR',intro:'We publish puzzle games.',markets:['Global'],contact_email:'bd@example.com',proof_type:'steamworks',proof_image:'https://example.com/proof.png'};
+  const partner={genres:['Other'],name_en:'Publisher',logo:'https://example.com/logo.png',kinds:['publishing'],region:'KR',intro:'We publish puzzle games.',markets:['Global'],contact_email:'bd@example.com',proof_type:'steamworks',proof_image:'https://example.com/proof.png'};
   const refused=await call(profile,'save',partner,2);
   assert.equal(refused.status,400);assert.equal((await refused.json()).error,'terms_required');
   assert.equal((await call(profile,'save',{...partner,terms_version:'2020-01-01'},2)).status,400);
@@ -67,6 +67,7 @@ test('submissions and partner profiles are saved only with consent to the curren
   assert.equal((await call(profile,'save',{...partner,terms_version:TERMS_VERSION.partner},2)).status,200);
   assert.equal((await call(profile,'save',{...partner,intro:'Updated.',terms_version:TERMS_VERSION.partner},2)).status,200);
   assert.equal((await DB.prepare('SELECT intro FROM partner_profiles WHERE account_id=2').first()).intro,'Updated.');
+  assert.deepEqual(JSON.parse((await DB.prepare('SELECT genres FROM partner_profiles WHERE account_id=2').first()).genres),['Other']);
   assert.deepEqual(await accepted(),[{account_id:1,doc:'developer',version:TERMS_VERSION.developer},{account_id:2,doc:'partner',version:TERMS_VERSION.partner}]);
  }finally{await mf.dispose();}
 });
