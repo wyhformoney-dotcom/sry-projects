@@ -34,6 +34,19 @@ const assert = require('node:assert/strict');
         assert.equal(await page.isVisible('#f-stage'),false);
         await page.click('#clear');
         assert.equal(await page.locator('#grid .card').count(),1);
+        assert.equal(await page.locator('#count,.results-line').count(),0);
+        assert.equal(await page.locator('.card.featured').count(),0);
+        // Changing the flag, not the position in the grid, controls the outline.
+        game.featured = true;
+        await page.reload();
+        await page.waitForSelector('.card.featured .feat-badge');
+        assert.ok(await page.locator('.card.featured').evaluate(card=>{
+          const style = getComputedStyle(card);
+          return style.borderTopWidth === '2px' && style.borderTopColor === getComputedStyle(card.querySelector('.feat-badge')).backgroundColor;
+        }));
+        await page.click('#f-featured');
+        assert.equal(await page.locator('#grid .card.featured').count(),1);
+        await page.click('#clear');
       }
       for (const width of [320,360,390,560,768,1024,1152,1440]) {
         await page.setViewportSize({width,height:850});

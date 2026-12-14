@@ -121,7 +121,11 @@
   .deal-k{letter-spacing:normal;font-size:13px}
   .cta-band{border-color:var(--line);background:var(--panel)}
   .cta-band a{font-size:15px}
-  .vtag{top:12px;left:12px}
+  .vtag{top:12px;left:12px;pointer-events:none}
+  .playbtn:focus-visible{outline-offset:-4px}
+  .stage-main video{object-fit:contain}
+  .video-source{display:flex;width:fit-content;align-items:center;min-height:40px;margin:4px 0 0 auto;font-size:14px;color:var(--accent)}
+  .video-source:hover{text-decoration:underline}
 </style>
 <script src="/assets/catalog.js"></script>
 <link rel="stylesheet" href="/assets/description.css">
@@ -315,19 +319,73 @@ async function contactClick(e){
   }
 }
 
-function videoEmbed(u){ u=SrySafety.web(u); if(!u) return null;
-  let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]+)/); if(m) return {type:"iframe",src:`https://www.youtube.com/embed/${m[1]}?autoplay=1`};
-  m=u.match(/bilibili\.com\/video\/(BV[\w]+)/); if(m) return {type:"iframe",src:`https://player.bilibili.com/player.html?bvid=${m[1]}&autoplay=1`};
-  if(/\.(mp4|webm|mov)(\?.*)?$/i.test(u)) return {type:"video",src:u}; return {type:"iframe",src:u}; }
+// Only these two fixed, cross-origin player URLs may run scripts with their own origin.
+// A submitted webpage (including a Steam store page) is never framed directly.
+function videoEmbed(value) {
+  const href = SrySafety.web(value);
+  if (!href) return null;
+  const {hostname, pathname, searchParams} = new URL(href);
+  const path = pathname.split('/').filter(Boolean);
+  const youtube = ['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com','youtube-nocookie.com'];
+  if (hostname === 'youtu.be' || youtube.includes(hostname)) {
+    const id = hostname === 'youtu.be' ? path[0] : path[0] === 'watch' ? searchParams.get('v')
+      : ['embed','shorts','live'].includes(path[0]) ? path[1] : '';
+    if (/^[\w-]{11}$/.test(id || '')) {
+      const seconds = (searchParams.get('start') || searchParams.get('t') || '').match(/^(\d+)s?$/)?.[1];
+      const src = 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1'+(seconds?'&start='+seconds:'');
+      return {type:'iframe', src, platform:'YouTube', href:'https://www.youtube.com/watch?v='+id+(seconds?'&t='+seconds+'s':'')};
+    }
+  }
+  if (['bilibili.com','www.bilibili.com','m.bilibili.com','player.bilibili.com'].includes(hostname)) {
+    const id = path[0] === 'video' ? path[1] : searchParams.get('bvid');
+    if (/^BV[0-9a-zA-Z]{10}$/.test(id || '')) {
+      const part = searchParams.get('p') || searchParams.get('page');
+      const page = /^\d{1,4}$/.test(part) ? part : '1';
+      const src = 'https://player.bilibili.com/player.html?bvid='+id+'&page='+page+'&autoplay=1&danmaku=0';
+      return {type:'iframe', src, platform:'Bilibili', href:'https://www.bilibili.com/video/'+id+'/'+(page==='1'?'':'?p='+page)};
+    }
+  }
+  if (/\.(mp4|webm|mov)$/i.test(pathname)) return {type:'video', src:href, href};
+  return {type:'link', href, platform:hostname==='store.steampowered.com'?'Steam':''};
+}
+function sourceLabel(platform) {
+  if (!platform) return {en:'Open video ↗',zh:'打开原视频 ↗',ko:'원본 영상 열기 ↗'}[lang];
+  const name = platform === 'Bilibili' && lang === 'zh' ? '哔哩哔哩' : platform;
+  return {en:'Watch on '+name+' ↗',zh:'在 '+name+' 观看 ↗',ko:name+'에서 보기 ↗'}[lang];
+}
+function steamAppId(href) {
+  return href?.match(/^https?:\/\/store\.steampowered\.com\/app\/(\d+)(?:[/?#]|$)/i)?.[1];
+}
 const mdToHtml = t => SryDescription.render(t);
-function buildMedia(g){ const a=[]; const ve=videoEmbed(g.video);
-  if(ve) a.push({kind:"video",embed:ve,thumb:g.cover||(g.screenshots&&g.screenshots[0])||""});
-  (g.screenshots||[]).forEach(s=>{ if(s&&s.trim()) a.push({kind:"image",src:s.trim()}); });
-  if(!a.length&&g.cover) a.push({kind:"image",src:g.cover}); return a; }
-function renderMain(){ const m=media[activeIdx]; if(!m) return `<div class="stage-main"></div>`;
-  if(m.kind==="video"){ if(playing){ return m.embed.type==="video"?`<div class="stage-main"><video src="${esc(m.embed.src)}" controls autoplay></video></div>`:`<div class="stage-main"><iframe sandbox="allow-scripts allow-presentation" src="${esc(m.embed.src)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; }
-    return `<div class="stage-main"><span class="vtag">${T[lang].trailer}</span>${m.thumb?`<img src="${esc(m.thumb)}">`:''}<div class="playbtn" id="pb"><div class="circ"><div class="tri"></div></div></div></div>`; }
-  return `<div class="stage-main"><img src="${esc(m.src)}"></div>`; }
+function buildMedia(g) {
+  const items = [], embed = videoEmbed(g.video);
+  if (embed && embed.type !== 'link') {
+    items.push({kind:'video', embed, thumb:g.cover || g.screenshots?.[0] || ''});
+  }
+  for (const src of g.screenshots || []) {
+    if (src && src.trim()) items.push({kind:'image',src:src.trim()});
+  }
+  if (!items.length && g.cover) items.push({kind:'image',src:g.cover});
+  return items;
+}
+function renderMain() {
+  const m = media[activeIdx];
+  if (!m) return '<div class="stage-main"></div>';
+  if (m.kind === 'image') return `<div class="stage-main"><img src="${esc(m.src)}" alt=""></div>`;
+  const {src, href, platform, type} = m.embed;
+  const label = {en:'Play trailer',zh:'播放预告片',ko:'트레일러 재생'}[lang];
+  if (!playing) return `<div class="stage-main">
+    ${m.thumb?`<img src="${esc(m.thumb)}" alt="">`:''}
+    <button type="button" class="playbtn" id="pb" aria-label="${label}"><span class="circ"><span class="tri"></span></span></button>
+    <span class="vtag">${T[lang].trailer}</span></div>`;
+  const player = type === 'video'
+    ? `<video src="${esc(src)}" controls autoplay playsinline></video>`
+    : `<iframe title="${label}" sandbox="allow-scripts allow-same-origin allow-presentation"
+         referrerpolicy="strict-origin-when-cross-origin" src="${esc(src)}"
+         allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  return `<div class="stage-main">${player}</div>
+    <a class="video-source" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${sourceLabel(platform)}</a>`;
+}
 function renderThumbs(){ if(media.length<2) return "";
   const imageLabel={en:"Screenshot",zh:"截图",ko:"스크린샷"}[lang];
   return `<div class="thumbs">`+media.map((m,i)=>`<button type="button" class="thumb ${i===activeIdx?'on':''}" data-i="${i}" aria-label="${m.kind==='video'?T[lang].trailer:imageLabel+' '+(i+1)}" aria-pressed="${i===activeIdx}">${m.kind==="video"?`${m.thumb?`<img src="${esc(m.thumb)}" alt="">`:''}<div class="mini"><div class="tri"></div></div>`:`<img src="${esc(m.src)}" alt="">`}</button>`).join("")+`</div>`; }
@@ -347,6 +405,12 @@ function render(){ if(!GAME){ renderNotFound(); return; }
   const tag=field(g,'d');
   const full=mdToHtml(field(g,'full'));
   const sd=field(g,'studio');
+  const steam=SrySafety.web(g.steam_url);
+  const video=videoEmbed(g.video);
+  const external=video?.type==='link' ? video : null;
+  // Steam can include or omit the game's name after the same app ID.
+  const appId=steamAppId(steam);
+  const sameStore=external && (external.href===steam || (appId && appId===steamAppId(external.href)));
   CURRENT_GAME=g;
   const hasStudio=(g.developer&&g.developer.trim())||(sd&&sd.trim());
   const genres=g.genres||[], needs=g.needs||[], platforms=g.platforms||[];
@@ -357,7 +421,8 @@ function render(){ if(!GAME){ renderNotFound(); return; }
     ${tag?`<p class="tagline cjk-swap">${esc(tag)}</p>`:''}
     ${genres.length?`<div class="head-chips">${genres.map(x=>`<span class="gtag">${L('genre',x)}</span>`).join("")}</div>`:''}
     <div class="extlinks">
-      ${SrySafety.web(g.steam_url)?`<a class="steamlink" href="${esc(SrySafety.web(g.steam_url))}" target="_blank" rel="noopener">${t.steamBtn}</a>`:''}
+      ${external?`<a class="steamlink" href="${esc(external.href)}" target="_blank" rel="noopener noreferrer">${sourceLabel(external.platform)}</a>`:''}
+      ${steam && !sameStore?`<a class="steamlink" href="${esc(steam)}" target="_blank" rel="noopener">${t.steamBtn}</a>`:''}
       <button class="favbtn" id="favbtn" style="display:none" onclick="toggleFav()"></button>
     </div>
 
@@ -389,7 +454,13 @@ function render(){ if(!GAME){ renderNotFound(); return; }
   bindPb();
   document.querySelectorAll(".thumb").forEach(el=>el.addEventListener("click",()=>{activeIdx=+el.dataset.i;playing=false;$("#mainview").innerHTML=renderMain();document.querySelectorAll(".thumb").forEach(x=>{const selected=+x.dataset.i===activeIdx;x.classList.toggle("on",selected);x.setAttribute("aria-pressed",selected);});bindPb();}));
 }
-function bindPb(){ const pb=$("#pb"); if(pb) pb.addEventListener("click",()=>{playing=true;$("#mainview").innerHTML=renderMain();bindPb();}); }
+function bindPb(){
+  $("#pb")?.addEventListener("click",()=>{
+    playing=true;
+    $("#mainview").innerHTML=renderMain();
+    $("#mainview iframe, #mainview video")?.focus({preventScroll:true});
+  });
+}
 
 SryNav.onLanguage(next=>{lang=next;render();});
 

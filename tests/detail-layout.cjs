@@ -86,6 +86,38 @@ const game = {
     assert.equal(await page.locator('.thumb').first().getAttribute('aria-pressed'), 'true');
     await page.locator('#pb').click();
     assert.equal(await page.locator('#mainview video').count(), 1);
+    assert.ok(await page.locator('#mainview video').evaluate(el => el.playsInline));
+
+    // Player pages must have their own origin. Never grant these privileges to a submitted URL.
+    const setTrailer = video => page.evaluate(video => {
+      GAME = { ...GAME, video, steam_url: video.includes('steampowered.com') ? 'https://store.steampowered.com/app/123/' : '' };
+      media = buildMedia(GAME); activeIdx = 0; playing = false; render();
+    }, video);
+    for (const [link, playerUrl, original] of [
+      ['https://www.bilibili.com/video/BV1XTLX6GEZ9/?p=2&vd_source=tracking', 'https://player.bilibili.com/player.html?bvid=BV1XTLX6GEZ9&page=2&autoplay=1&danmaku=0', 'https://www.bilibili.com/video/BV1XTLX6GEZ9/?p=2'],
+      ['https://youtu.be/gVp5IOIgWxA?si=tracking', 'https://www.youtube-nocookie.com/embed/gVp5IOIgWxA?autoplay=1&playsinline=1', 'https://www.youtube.com/watch?v=gVp5IOIgWxA'],
+      ['https://www.youtube.com/watch?feature=shared&v=ZylvqmanQk8&t=484s', 'https://www.youtube-nocookie.com/embed/ZylvqmanQk8?autoplay=1&playsinline=1&start=484', 'https://www.youtube.com/watch?v=ZylvqmanQk8&t=484s'],
+    ]) {
+      await page.route(playerUrl, route => route.fulfill({contentType:'text/html',body:'<p>Test player</p>'}));
+      await setTrailer(link);
+      assert.equal(await page.locator('iframe').count(),0);
+      await page.locator('button#pb').press('Enter');
+      const iframe = page.locator('#mainview iframe');
+      assert.equal(await iframe.getAttribute('src'),playerUrl);
+      assert.equal(await iframe.getAttribute('referrerpolicy'),'strict-origin-when-cross-origin');
+      await page.frameLocator('#mainview iframe').getByText('Test player').waitFor();
+      assert.equal(await page.frames()[1].evaluate(()=>self.origin),new URL(playerUrl).origin);
+      assert.equal(await page.locator('.video-source').getAttribute('href'),original);
+      await page.locator('.thumb').last().click();
+      assert.equal(await page.locator('iframe,.video-source').count(),0);
+    }
+    for (const link of ['https://store.steampowered.com/app/123/Game_Name/', 'https://example.com/youtube.com/watch?v=gVp5IOIgWxA', '/example.html']) {
+      await setTrailer(link);
+      assert.equal(await page.locator('#pb,iframe').count(),0);
+      assert.equal(await page.locator('.extlinks a').getAttribute('href'),new URL(link,base).href);
+    }
+    await setTrailer('javascript:alert(1)');
+    assert.equal(await page.locator('#pb,iframe,.extlinks a').count(),0);
 
     // Optional sections and a single-image gallery remain valid.
     await page.evaluate(() => {

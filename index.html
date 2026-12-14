@@ -38,11 +38,9 @@
     <div class="facet"><button type="button" class="facet-label" aria-controls="f-region" aria-expanded="false" data-en="Target Market" data-zh="目标市场" data-ko="타겟 시장">Target Market</button><div class="chips" id="f-region" hidden></div></div>
   </section>
 
-  <div class="results-line"><span role="status" id="count"></span>
-      <button type="button" class="clear hide" id="clear" data-en="Clear all ✕" data-zh="清除全部 ✕" data-ko="모두 지우기 ✕">Clear all ✕</button>
-  </div>
+  <button type="button" class="clear hide" id="clear" data-en="Clear all ✕" data-zh="清除全部 ✕" data-ko="모두 지우기 ✕">Clear all ✕</button>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none"></div>
+  <div class="empty" role="status" id="empty" style="display:none"></div>
   <div class="pager hide" id="pager"></div>
 </div>
 
@@ -51,13 +49,13 @@ let GAMES = [];
 
 const I18N = {
   en:{ title:"Project Index", lead:"Discover games looking for publishing and investment partners.",
-       search:"Search by name…", count:(n)=>`${n} ${n===1?'game':'games'}`, empty:"No projects match your filters.",
+       search:"Search by name…", empty:"No projects match your filters.",
        note:"Demo detail view — a full detail page will be rebuilt for each title." },
   zh:{ title:"项目索引", lead:"发现正在寻找发行与投资合作的游戏，按品类、开发进度和目标市场筛选。",
-       search:"按名称搜索…", count:(n)=>`${n} 款游戏`, empty:"没有符合筛选条件的项目。",
+       search:"按名称搜索…", empty:"没有符合筛选条件的项目。",
        note:"Demo 详情预览——最终会为每款游戏重建完整详情页。" },
   ko:{ title:"프로젝트 인덱스", lead:"퍼블리싱과 투자 파트너를 찾는 게임을 만나보세요.",
-       search:"이름으로 검색…", count:(n)=>`게임 ${n}개`, empty:"필터 조건에 맞는 프로젝트가 없습니다.",
+       search:"이름으로 검색…", empty:"필터 조건에 맞는 프로젝트가 없습니다.",
        note:"" }
 };
 const ZH = {
@@ -123,7 +121,7 @@ const slugify=s=>(s||"").toLowerCase().trim().replace(/['’]/g,"").replace(/[^a
 
 function cardHTML(g,i,pos){
   const eager = pos<3;
-  return `<a class="card" data-i="${i}" href="game.html?id=${encodeURIComponent(g.slug||g.id||slugify(g.t_en||g.t_zh||g.t_ko))}">
+  return `<a class="card${g.featured?' featured':''}" data-i="${i}" href="game.html?id=${encodeURIComponent(g.slug||g.id||slugify(g.t_en||g.t_zh||g.t_ko))}">
     <div class="cover">
       ${g.featured?`<span class="feat-badge">★ ${L18("featBadge")}</span>`:""}
       <img src="${esc(g.cover)}" alt="" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" width="460" height="215" data-t="${esc(title(g))}"
@@ -187,7 +185,6 @@ document.querySelector('.filters').addEventListener('keydown',event=>{
 });
 function renderGrid(){
   const list=GAMES.map((g,i)=>({g,i})).filter(o=>matches(o.g) && (!onlyFeatured || o.g.featured));
-  $("#count").textContent=I18N[lang].count(list.length);
   const grid=$("#grid"),empty=$("#empty"),pager=$("#pager");
   if(!list.length){grid.innerHTML="";empty.style.display="block";empty.textContent=I18N[lang].empty;pager.innerHTML="";pager.classList.add("hide");return;}
   empty.style.display="none";
