@@ -1,3 +1,4 @@
+import { validMatching, validFunding, matchingFor, saveProfile } from "../../lib/matching.js";
 import { MAX_UPLOAD, ALLOWED_IMG } from '../../lib/images.js';
 // Cloudflare Pages Function —— 账号资料:读取/保存 + 认证材料上传(R2) + 企业邮箱验证
 //   GET  /api/profile/me               → 当前账号的资料(用于回显编辑)
@@ -19,7 +20,7 @@ const FROM = "SRY Game Hub <noreply@srygamehub.com>";
 /* ---------- 基础工具 ---------- */
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
-    status, headers: { "content-type": "application/json; charset=utf-8" },
+    status, headers: { "content-type": "application/json; charset=utf-8", "cache-control":"private, no-store" },
   });
 const bad = (error, status = 400) => json({ ok: false, error }, status);
 
@@ -117,6 +118,7 @@ async function handleMe(env, s) {
       }
     }
   }
+  if (profile) profile.matching = (await matchingFor(env.DB,account.role,[s.aid])).get(s.aid) || null;
   return json({ ok: true, email: account.email, role: account.role, status: account.status, profile });
 }
 
@@ -125,7 +127,10 @@ async function handleSave(env, s, request) {
     .bind(s.aid).first();
   if (!account) return bad("no_account", 401);
 
+  if (account.status==='suspended') return bad('account_suspended',403);
   const b = await request.json().catch(() => ({}));
+
+  if (b.matching!==undefined && !validMatching(account.role,b.matching)) return bad("invalid_matching");
 
   if (account.role === "developer") {
     // 工作室信息:随时可改,保存即生效,不走审核
@@ -136,13 +141,14 @@ async function handleSave(env, s, request) {
     if (!studio_name) return bad("studio_name_required");
     if (!isEmail(contact_email)) return bad("contact_email_invalid");
 
-    await env.DB.prepare(
+    const statement=env.DB.prepare(
       `INSERT INTO developer_profiles (account_id, studio_name, contact_email, intro, logo, updated_at)
        VALUES (?, ?, ?, ?, ?, datetime('now'))
        ON CONFLICT(account_id) DO UPDATE SET
          studio_name=excluded.studio_name, contact_email=excluded.contact_email,
          intro=excluded.intro, logo=excluded.logo, updated_at=datetime('now')`
-    ).bind(s.aid, studio_name, contact_email, intro, logo).run();
+    ).bind(s.aid, studio_name, contact_email, intro, logo);
+    await saveProfile(env.DB,statement,account.role,s.aid,b.matching);
     return json({ ok: true });
   } else {
     const name_en = S(b.name_en, 120);
@@ -184,7 +190,7 @@ async function handleSave(env, s, request) {
     }
 
     await recordTermsAcceptance(env.DB, s.aid, 'partner');
-    await env.DB.prepare(
+    const statement=env.DB.prepare(
       `INSERT INTO partner_profiles (account_id, name_zh, name_en, name_ko, logo, kinds, region, intro, genres, markets,
                                      steam_url, website, contact_email, proof_type, proof_image, contact_public, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
@@ -199,7 +205,8 @@ async function handleSave(env, s, request) {
       s.aid, name_zh, name_en, name_ko, logo, JSON.stringify(kinds), region, intro,
       JSON.stringify(genres), JSON.stringify(markets), steam_url, website,
       contact_email, proof_type, proof_image, b.contact_public === false ? 0 : 1
-    ).run();
+    );
+    await saveProfile(env.DB,statement,account.role,s.aid,b.matching);
   }
 
   if (account.status === "rejected") {
@@ -284,13 +291,16 @@ async function handleVerifyWorkCode(env, s, request) {
 /* ---------- 路由 ---------- */
 async function handlePrefsSave(env, s, request) {
   const b = await request.json().catch(() => ({}));
-  const acc = await env.DB.prepare("SELECT role FROM accounts WHERE id = ?").bind(s.aid).first();
+  const acc = await env.DB.prepare("SELECT role,status FROM accounts WHERE id = ?").bind(s.aid).first();
   if (!acc || acc.role !== "partner") return bad("partner_only", 403);
+  if (acc.status!=='verified') return bad('verification_required',403);
   const arr = (v, max) => JSON.stringify(Array.isArray(v) ? v.map(String).slice(0, max) : []);
-  await env.DB.prepare(
-    `UPDATE partner_profiles SET pref_genres=?, pref_regions=?, pref_budget=?, pref_notes=?,
+  if (b.funding!==undefined && !validFunding(b.funding)) return bad("invalid_matching");
+  const statement=env.DB.prepare(
+    `UPDATE partner_profiles SET pref_genres=?, pref_regions=?, pref_budget=COALESCE(?,pref_budget), pref_notes=?,
        pref_updated_at=datetime('now') WHERE account_id=?`
-  ).bind(arr(b.genres, 20), arr(b.regions, 20), S(b.budget, 60), S(b.notes, 600), s.aid).run();
+  ).bind(arr(b.genres, GENRES.length), arr(b.regions, 20), b.budget===undefined ? null : S(b.budget, 60), S(b.notes, 600), s.aid);
+  await saveProfile(env.DB,statement,'partner',s.aid,b.funding===undefined ? undefined : {funding:b.funding},true);
   return json({ ok: true });
 }
 

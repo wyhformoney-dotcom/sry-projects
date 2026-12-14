@@ -221,6 +221,14 @@
   </div>
 </div>
 
+<dialog id="matching-dialog" class="match-modal" aria-labelledby="matching-name">
+  <h2 id="matching-name"></h2>
+  <div id="matching-form"></div>
+  <p id="matching-result" role="status"></p>
+  <div class="match-actions"><button id="matching-close"></button><button id="matching-save"></button></div>
+</dialog>
+<link rel="stylesheet" href="/assets/matching.css">
+<script src="/assets/matching.js"></script>
 <script>
 const I18N = {
   en:{
@@ -375,6 +383,7 @@ function render(){
         <div class="gbody"><div class="gname">${esc(name)}</div>
           <span class="gpill ${stClass}">${t.gst[g.status]||g.status}</span>
           ${g.status==="rejected"&&g.review_note?`<div class="grej">${esc(g.review_note)}</div>`:""}
+          ${g.status!=='merged'?`<div class="featrow"><button class="featbtn" data-matching="${g.id}">${SryMatch.label('edit',lang)}</button></div>`:''}
           ${mergeHtml}${featHtml}${delHtml}
         </div></div>`;
     }).join("");
@@ -464,6 +473,43 @@ $("#fm-submit").onclick=async ()=>{
   }catch(e){ m.textContent=String(e); m.style.color="var(--danger)"; m.style.display="block"; }
   finally{ $("#fm-submit").disabled=false; }
 };
+
+$("#gamegrid").addEventListener('click',event=>{
+  const button=event.target.closest('[data-matching]');
+  if(!button)return;
+  const game=myGames.find(g=>g.id===Number(button.dataset.matching));
+  if(!game || game.status==='merged')return;
+  const dialog=$('#matching-dialog'),save=$('#matching-save'),close=$('#matching-close'),result=$('#matching-result');
+  const form=SryMatch.mount($('#matching-form'),'game',lang,game.matching);
+  $('#matching-name').textContent=game['t_'+lang]||game.t_en||game.t_zh||game.t_ko;
+  result.textContent='';
+  close.textContent=SryMatch.label('close',lang);
+  close.onclick=()=>dialog.close();
+  save.textContent=SryMatch.label('save',lang);
+  save.onclick=async()=>{
+    const matching=form.read();
+    if(!matching)return;
+    save.disabled=close.disabled=true;
+    result.textContent='';
+    try {
+      const response=await fetch('/api/games-submit/matching',{
+        method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({game_id:game.id,matching})
+      });
+      if(!(await response.json()).ok)throw new Error();
+      game.matching=matching;
+      dialog.close();
+      button.textContent='✓ '+SryMatch.label('saved',lang);
+      setTimeout(()=>button.textContent=SryMatch.label('edit',lang),1600);
+    } catch {
+      result.className='match-error';
+      result.textContent=SryMatch.label('failed',lang);
+    } finally {save.disabled=close.disabled=false;}
+  };
+  dialog.oncancel=e=>{if(save.disabled)e.preventDefault();};
+  dialog.showModal();
+  dialog.scrollTop=0;
+});
 
 $("#m-profile").onclick = ()=>{ location.href="/profile.html"; };
 $("#m-admin").onclick = ()=>{ location.href="/admin.html"; };

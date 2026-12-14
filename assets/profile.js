@@ -21,8 +21,9 @@ const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Pla
 const GENRE_ZH = {"Action":"动作","Adventure":"冒险","RPG":"角色扮演","Strategy":"策略","Simulation":"模拟","Puzzle":"解谜","Platformer":"平台","Shooter":"射击","Survival":"生存","Horror":"恐怖","Roguelite":"肉鸽","Metroidvania":"银河恶魔城","Souls-like":"类魂","Visual Novel":"视觉小说","Card Game":"卡牌","Open World":"开放世界","Narrative":"叙事","Comedy":"喜剧","Co-op":"合作","Multiplayer":"多人","Other":"其他"};
 const GENRE_KO = {"Action":"액션","Adventure":"어드벤처","RPG":"RPG","Strategy":"전략","Simulation":"시뮬레이션","Puzzle":"퍼즐","Platformer":"플랫포머","Shooter":"슈터","Survival":"생존","Horror":"호러","Roguelite":"로그라이트","Metroidvania":"메트로배니아","Souls-like":"소울라이크","Visual Novel":"비주얼 노벨","Card Game":"카드 게임","Open World":"오픈 월드","Narrative":"내러티브","Comedy":"코미디","Co-op":"협동","Multiplayer":"멀티플레이어","Other":"기타"};
 const GENRE_L = { en:Object.fromEntries(GENRES.map(g=>[g,g])), zh:GENRE_ZH, ko:GENRE_KO };
-const MARKETS = ["Global","China","Overseas"];
-const MARKET_L = { en:{Global:"Global",China:"China",Overseas:"Overseas"}, zh:{Global:"全球",China:"中国",Overseas:"海外"}, ko:{Global:"글로벌",China:"중국",Overseas:"해외"} };
+const regionLabels=Object.fromEntries(['en','zh','ko'].map(l=>[l,Object.fromEntries(
+  SryMatch.regions.map(r=>[r,SryMatch.label(r,l)])
+)]));
 const KINDS = ["publishing","investment"];
 const KIND_L = { en:{publishing:"Publishing",investment:"Investment"}, zh:{publishing:"发行",investment:"投资"}, ko:{publishing:"퍼블리싱",investment:"투자"} };
 const PARTNER_PROOF = ["work_email","steamworks","other"];
@@ -61,7 +62,7 @@ const I18N = {
     "p3": "Business Type",
     "p4": "Country / Region",
     "p6": "Genres of Interest",
-    "p7": "Target Markets",
+    "p7": "Publishing or investment territories",
     "p8": "Steam Publisher Page",
     "p9": "Official Website",
     "pubLabel": "Show my email on my partner page",
@@ -164,7 +165,7 @@ const I18N = {
     "p3": "业务类型",
     "p4": "国家或地区",
     "p6": "关注品类",
-    "p7": "关注市场",
+    "p7": "可发行或投资的地区",
     "p8": "Steam 发行页",
     "p9": "公司官网",
     "pubLabel": "在我的合作方页面公开这个邮箱",
@@ -267,7 +268,7 @@ const I18N = {
     "p3": "업무 유형",
     "p4": "국가 / 지역",
     "p6": "관심 장르",
-    "p7": "관심 시장",
+    "p7": "퍼블리싱 또는 투자 가능 지역",
     "p8": "Steam 퍼블리셔 페이지",
     "p9": "공식 웹사이트",
     "pubLabel": "파트너 페이지에 이메일 공개",
@@ -364,6 +365,7 @@ for (const locale of Object.keys(I18N)) {
   Object.assign(I18N[locale].errors, SryTerms.errors('partner', locale));
 }
 const steps = all('.step'), panels = all('.panel');
+let matchingForm;
 const selected = {kinds:new Set(), genres:new Set(), markets:new Set()};
 let account, loadError, step = 0, submitting = false, uploads = 0;
 let devLogo = 'preset:solo', parLogo = '', proof = '', regionCode = '', verifiedEmail = '';
@@ -409,12 +411,18 @@ function chips(key, options, labels) {
   const buttons = options.map(value=>{
     const button = document.createElement('button');
     button.className = 'chip';
+    button.value = value;
     button.textContent = labels[lang][value];
     const values = selected[key];
     button.setAttribute('aria-pressed',values.has(value));
     button.onclick = ()=>{
       clearFieldError(button);
-      if (values.has(value)) values.delete(value);
+      if(key==='markets'){
+        const next=SryMatch.selectRegion([...values],value);
+        values.clear();
+        for(const entry of next)values.add(entry);
+        for(const option of button.parentNode.children) option.setAttribute('aria-pressed',values.has(option.value));
+      } else if (values.has(value)) values.delete(value);
       else values.add(value);
       button.setAttribute('aria-pressed',values.has(value));
     };
@@ -642,6 +650,7 @@ function render() {
     return;
   }
   renderStatus();
+  matchingForm.language(lang);
   if (account.role==='developer') {
     $('#f-dev h2').hidden=!continueToGame;
     $('#title').textContent=continueToGame ? t.dev : t.titleDev;
@@ -656,7 +665,7 @@ function render() {
     if (regionCode) setRegion(regionCode);
     chips('kinds',KINDS,KIND_L);
     chips('genres',GENRES,GENRE_L);
-    chips('markets',MARKETS,MARKET_L);
+    chips('markets',SryMatch.regions,regionLabels);
     const proofType=$('#par-prooftype');
     const current=proofType.value || account.profile?.proof_type;
     proofType.replaceChildren(...PARTNER_PROOF.map(v=>new Option(PARTNER_PROOF_L[lang][v],v)));
@@ -714,6 +723,7 @@ function validate(i) {
     }
   } else if (i===1) {
     if (!selected.kinds.size) return invalid('#par-kinds button','kinds_required');
+    if (!matchingForm.read()) return false;
     if (!selected.markets.size) return invalid('#par-markets button','markets_required');
   } else {
     if (!validEmail(value('#par-email'))) return invalid('#par-email','contact_email_invalid');
@@ -748,6 +758,10 @@ $('#par-save').onclick=async()=>{
   clearErrors();
   // Earlier steps must pass validation before the last panel can open.
   if (step!==2 || !validate(step)) return;
+  const matching=matchingForm.read();
+  matching.regions=[...selected.markets];
+  // Preserve the coarse market taxonomy consumed by existing admin filters.
+  const markets=[...new Set(matching.regions.map(r=>['Global','China'].includes(r)?r:'Overseas'))];
   submitting=true;
   syncBusy();
   renderStep();
@@ -755,7 +769,7 @@ $('#par-save').onclick=async()=>{
     await api('save',{
       name_en:value('#par-name-en'), name_zh:value('#par-name-zh'), name_ko:value('#par-name-ko'),
       logo:parLogo, kinds:[...selected.kinds], region:regionCode, intro:value('#par-intro'),
-      genres:[...selected.genres], markets:[...selected.markets],
+      genres:[...selected.genres], markets, matching,
       steam_url:value('#par-steam'), website:value('#par-web'),
       contact_email:value('#par-email'), contact_public:$('#par-public').checked,
       proof_type:$('#par-prooftype').value, proof_image:proof, terms_version:SryTerms.version.partner
@@ -783,11 +797,13 @@ $('#dev-save').onclick=async()=>{
   clearErrors();
   if (!value('#dev-studio')) return invalid('#dev-studio','studio_name_required');
   if (!validEmail(value('#dev-email'))) return invalid('#dev-email','contact_email_invalid');
+  const matching=matchingForm.read();
+  if(!matching)return;
   submitting=true;
   syncBusy();
   try {
     await api('save',{studio_name:value('#dev-studio'),contact_email:value('#dev-email'),
-      intro:value('#dev-intro'),logo:devLogo});
+      intro:value('#dev-intro'),logo:devLogo,matching});
     message($('#dev-msg'),T().savedDev,'ok');
     if (continueToGame) location.assign('/submit-game.html');
   } catch(e) {error($('#dev-msg'),e);}
@@ -800,6 +816,8 @@ async function init() {
   catch(e) {loadError=e;render();return;}
   const p=account.profile || {};
   const dev=account.role==='developer';
+  matchingForm=SryMatch.mount($(dev?'#studio-matching':'#partner-matching'),account.role,lang,p.matching,CC);
+  if(!dev && p.pref_budget) matchingForm.set(p.matching,p.pref_budget);
   if (dev) {
     continueToGame=!p.studio_name || new URLSearchParams(location.search).get('next')==='submit';
     $('#dev-studio').value=p.studio_name || '';
@@ -809,7 +827,9 @@ async function init() {
     devLogo=p.logo || 'preset:solo';
   } else {
     hasCompany=!!p.name_en;
-    for(const key of ['kinds','genres','markets']) selected[key]=new Set(p[key] || []);
+    for(const key of ['kinds','genres']) selected[key]=new Set(p[key] || []);
+    selected.markets=new Set(p.matching?.regions?.length ? p.matching.regions : p.markets || []);
+    if(selected.markets.has('Global')) selected.markets=new Set(['Global']);
     for(const l of ['en','zh','ko']) $('#par-name-'+l).value=p['name_'+l] || '';
     $('#par-web').value=p.website || '';
     $('#par-steam').value=p.steam_url || '';

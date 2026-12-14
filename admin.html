@@ -258,6 +258,7 @@
   <div class="ngmsg" id="merge-msg" role="status"></div>
 </div></div>
 
+<script src="/assets/matching.js"></script>
 <script>
 const KIND_ZH = { publishing:"发行", investment:"投资" };
 const MARKET_ZH = { Global:"全球", China:"中国", Overseas:"海外" };
@@ -319,6 +320,13 @@ function proofHtml(r){
 
 function showLightbox(src){ $("#lightbox-img").src = src; $("#lightbox").classList.add("on"); }
 
+function matchingHtml(data,role,legacy=''){
+  const rows=SryMatch.summary(data,role,'zh');
+  if(legacy && (!data?.funding || data.funding.mode==='unspecified')) rows.push(['历史预算记录',legacy]);
+  if(!rows.length)return '';
+  return kvHtml(role==='developer'?'工作室默认偏好 · 内部可见':'合作与资金 · 内部可见',
+    rows.map(([k,v])=>`<div style="margin-bottom:6px;overflow-wrap:anywhere"><b>${esc(k)}</b>　${esc(v)}</div>`).join(''),true);
+}
 function rowHtml(r){
   const name = r.name_en || r.name_zh || r.name_ko || "(未填名称)";
   const zhko = [r.name_zh, r.name_ko].filter(Boolean).join(" / ");
@@ -339,6 +347,7 @@ function rowHtml(r){
       <div class="grid">
         ${kvHtml("国家/地区", `${flagOf(r.region)} ${esc(regionName(r.region))}`)}
         ${kvHtml("业务类型", chipsHtml(r.kinds, KIND_ZH))}
+        ${matchingHtml(r.matching,'partner',r.pref_budget)}
         ${kvHtml("关注市场", chipsHtml(r.markets, MARKET_ZH))}
         ${kvHtml("关注品类", chipsHtml(r.genres, GENRE_ZH))}
         ${kvHtml("Steam 发行页", linkHtml(r.steam_url))}
@@ -436,6 +445,7 @@ function acctRowHtml(r){
       <span class="arrow">▾</span>
     </div>
     <div class="detail">
+      ${matchingHtml(r.matching,'developer')}
       <div class="acts">
         ${r.status!=="suspended"
           ? `<button class="abtn no" onclick="acctAction(${r.id},'suspend',this)">停用账号(禁止登录)</button>`
@@ -483,6 +493,7 @@ function gameDetailHtml(r){
     const target=r.merge_target;
     return `<div class="note">此申请已合并，原始资料保留供查阅。</div><div class="grid">
       ${kvHtml('保留的申请',target?esc((target.t_en||target.t_zh||target.t_ko||'')+' · #'+target.id+' · '+(GSTATUS_ZH[target.status]||target.status)):'原目标已移除',true)}
+      ${matchingHtml(r.matching,'game')}
       ${kvHtml('合并时间',r.merged_at?esc(new Date(r.merged_at.replace(' ','T')+'Z').toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})):'—')}${kvHtml('合并备注',esc(r.merge_note))}
       ${kvHtml('合并前状态',esc(GSTATUS_ZH[r.merged_from_status]||r.merged_from_status))}${kvHtml('开发阶段',esc(STAGE_ZH[r.stage]||r.stage))}
       ${kvHtml('品类',chipsHtml(r.genres,GENRE_ZH))}${kvHtml('平台',chipsHtml(r.platforms,PLATFORM_ZH))}${kvHtml('合作需求',chipsHtml(r.needs,NEED_ZH),true)}
@@ -502,6 +513,8 @@ function gameDetailHtml(r){
             <input id="gc-${r.id}" value="${esc(r.dev_contact||r.legacy_contact||"")}" placeholder="dev@studio.com" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:13px;padding:9px 11px;font-family:var(--mono);outline:none">
             <button class="abtn ok" style="padding:7px 14px;width:fit-content" onclick="saveContact('game',${r.id},this)">保存联系方式</button>
           </div></div>
+        ${matchingHtml(r.matching,'game')}
+        ${matchingHtml(r.studio_matching,'developer')}
         ${kvHtml("开发者署名", esc(r.developer))}
         ${kvHtml("开发阶段", esc(STAGE_ZH[r.stage]||r.stage))}
         ${kvHtml("目标市场", esc({Global:"全球",China:"中国",Overseas:"海外"}[r.region]||r.region))}

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profile · SRY Game Hub</title>
 <link rel="stylesheet" href="/assets/profile.css">
+<link rel="stylesheet" href="/assets/matching.css">
+<script defer src="/assets/matching.js"></script>
 <script defer src="/assets/terms.js"></script>
 <script defer src="/assets/profile.js"></script>
 </head>
@@ -65,6 +67,7 @@
         <label for="dev-intro"><span data-t="studioIntro"></span><small data-t="optional"></small></label>
         <div class="text"><textarea id="dev-intro" maxlength="200" data-ph="d6n"></textarea><span><b id="dev-introcnt">0</b> / 200</span></div>
       </div>
+      <div id="studio-matching"></div>
       <div class="msg" role="status" id="dev-msg"></div>
       <div class="footer">
         <div id="save-hint"></div>
@@ -131,6 +134,7 @@
           <div class="label"><span id="kinds-label" data-t="p3"></span><em>*</em><small data-t="multi"></small></div>
           <div id="par-kinds" class="chips" role="group" aria-labelledby="kinds-label"></div>
         </div>
+        <div id="partner-matching"></div>
         <div class="field">
           <div class="label"><span id="genres-label" data-t="p6"></span><small data-t="optional"></small><small data-t="multi"></small></div>
           <div id="par-genres" class="chips" role="group" aria-labelledby="genres-label"></div>

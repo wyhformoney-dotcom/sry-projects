@@ -43,12 +43,8 @@
   .sec .st{ font-family:var(--mono); font-size:15px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#fff; }
   .sec .rule{ flex:1; height:1px; background:var(--line-soft); }
 
-  /* 题号:每个字段自动编号,漏填一眼可见 */
-  .card{ counter-reset:q; }
   .f{ margin-bottom:28px; }
   .f > label{ display:flex; align-items:baseline; gap:9px; font-size:14px; font-weight:800; margin:0 0 5px; }
-  .f > label::before{ counter-increment:q; content:counter(q,decimal-leading-zero);
-    font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--accent); flex:none; opacity:.85; }
   label{ display:block; font-size:13px; font-weight:700; margin:0 0 4px; }
   label .req{ color:var(--accent); }
   label .multi{ font-family:var(--mono); font-size:10px; font-weight:400; color:var(--ink-faint); margin-left:6px; }
@@ -148,6 +144,10 @@
   .locked p{ color:var(--ink-dim); font-size:13.5px; line-height:1.8; }
   .locked a{ color:var(--accent); }
   #form{ display:none; }
+  #form .sec .st{font-weight:650;line-height:1.45;letter-spacing:normal;text-transform:none;font-family:inherit;font-size:18px}
+  #form .f>label{font-size:16px;font-weight:600;flex-wrap:wrap;gap:5px}
+  #form .multi,#form .sub,#form .overview-tips{font:inherit;font-size:14px;line-height:1.65;color:#bcc5d0}
+  #form .chip{font:inherit;font-size:14px;min-height:40px}
 </style>
 <link rel="stylesheet" href="/assets/description.css">
 <script src="/assets/description.js"></script>
@@ -206,7 +206,6 @@
       <div class="logopick" id="studio-logopick"></div>
       <input type="file" id="studio-logofile" accept="image/jpeg,image/png,image/webp" hidden></div>
 
-    <div class="sec"><span class="num">02</span><span class="st" id="s1"></span><span class="rule"></span></div>
     <div class="f"><label><span id="g1"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="g1n"></p>
       <div id="tp"><input type="text" id="t-en" maxlength="120"></div>
@@ -218,6 +217,14 @@
       <strong id="duplicate-title"></strong><p id="duplicate-hint"></p><ul id="duplicate-list"></ul>
       <label><input type="checkbox" id="duplicate-confirm"><span id="duplicate-confirm-label"></span></label>
     </div>
+    <div class="f"><label><span id="g4"></span> <span class="req">*</span></label>
+      <div class="chips" id="stage"></div></div>
+    <div class="f"><label><span id="g5"></span> <span class="req">*</span><span class="multi" id="g5m"></span></label>
+      <div class="chips" id="genres"></div></div>
+    <div class="f"><label><span id="g6"></span> <span class="req">*</span><span class="multi" id="g6m"></span></label>
+      <div class="chips" id="platforms"></div></div>
+
+    <div class="sec"><span class="num">02</span><span class="st" id="s1"></span><span class="rule"></span></div>
     <div class="f"><label for="content-language" id="content-language-label"></label>
       <select id="content-language" style="padding:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px"><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option></select>
       <p class="sub cjk-swap" id="translation-hint"></p>
@@ -237,17 +244,12 @@
       <div class="cnt"><span id="full-cnt">0</span>/500</div></div>
 
     <div class="sec"><span class="num">03</span><span class="st" id="s2"></span><span class="rule"></span></div>
-    <div class="f"><label><span id="g4"></span> <span class="req">*</span></label>
-      <div class="chips" id="stage"></div></div>
-    <div class="f"><label><span id="g5"></span> <span class="req">*</span><span class="multi" id="g5m"></span></label>
-      <div class="chips" id="genres"></div></div>
-    <div class="f"><label><span id="g6"></span> <span class="req">*</span><span class="multi" id="g6m"></span></label>
-      <div class="chips" id="platforms"></div></div>
     <div class="f"><label><span id="g7"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="g7n"></p>
       <div class="chips" id="market"></div></div>
     <div class="f"><label><span id="g8"></span> <span class="req">*</span><span class="multi" id="g8m"></span></label>
       <div class="chips" id="needs"></div></div>
+    <div id="game-matching"></div>
 
     <div class="sec"><span class="num">04</span><span class="st" id="s3"></span><span class="rule"></span></div>
 
@@ -255,7 +257,6 @@
       <p class="sub cjk-swap" id="g10n"></p>
       <input type="url" id="video" placeholder="https://youtube.com/watch?v=..."></div>
 
-    <div class="sec"><span class="num">05</span><span class="st" id="s4"></span><span class="rule"></span></div>
     <div class="f"><label><span id="g11"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="g11n"></p>
       <div class="coverup" id="coverbox">+</div>
@@ -282,6 +283,8 @@
   <a class="back" href="/" id="back"></a>
 </div>
 
+<link rel="stylesheet" href="/assets/matching.css">
+<script src="/assets/matching.js"></script>
 <script>
 const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Platformer","Shooter","Survival","Horror","Roguelite","Metroidvania","Souls-like","Visual Novel","Card Game","Open World","Narrative","Comedy","Co-op","Multiplayer"];
 const GENRE_ZH = {"Action":"动作","Adventure":"冒险","RPG":"角色扮演","Strategy":"策略","Simulation":"模拟","Puzzle":"解谜","Platformer":"平台","Shooter":"射击","Survival":"生存","Horror":"恐怖","Roguelite":"肉鸽","Metroidvania":"银河恶魔城","Souls-like":"类魂","Visual Novel":"视觉小说","Card Game":"卡牌","Open World":"开放世界","Narrative":"叙事","Comedy":"喜剧","Co-op":"合作","Multiplayer":"多人"};
@@ -307,7 +310,7 @@ const I18N = {
     lead:"List your game and get discovered by publishers and investors. Once approved, you can reach out directly to the partners you want to work with. Review usually takes 1–2 business days.",
     locked:'Please <a href="/login.html">sign in</a> with a developer account first.',
     lockedRole:'Game submission is for developer accounts. You are signed in as a partner.',
-    s0:"Studio Info", s1:"Basic Info", s2:"Game Details", s3:"Links", s4:"Media",
+    s0:"Studio & game", s1:"Project overview", s2:"Partnership & funding", s3:"Media",
     w1:"Studio / Developer Name", w1n:"Shown on your game card. This is saved to your account for future submissions.",
     w2:"Studio Logo", w2n:"Pick a default or upload your own.", lpSolo:"Solo Developer", lpTeam:"Small Team", lpStudio:"Studio", lpUpload:"Upload",
     switchRole:"Looking to find games instead? → Switch role", ge1:"Your Email", ge1n:"We'll create your account automatically — no password needed. Enter your email to start.",
@@ -320,7 +323,7 @@ const I18N = {
     g2:"One-line Pitch", g2n:"Shown on your game card. If Steam has no pitch, leave this blank to generate a short pitch from your project overview for review.",
     ph_d:"e.g. A hand-drawn narrative puzzle game about restoring forgotten bronze-age myths.",
     g3:"Project Overview for Publishers & Investors", g3n:"Write this overview yourself to help publishers and investors assess a partnership. Maximum 500 characters, including spaces, punctuation and Markdown. Use a short paragraph or 2–3 focused points.",
-    overviewTips:["Positioning and differentiation: describe the core gameplay, target players and specific differences from comparable games.","Progress and evidence: outline your playable build, next milestone and team strengths. Include genuine test or market results if available.","Partnership needs: explain the publishing, funding or marketing support you seek, with a concrete scope or use where known."],
+    overviewTips:["Positioning and differentiation: describe the core gameplay, target players and specific differences from comparable games.","Progress and evidence: outline your playable build, next milestone and team strengths. Include genuine test or market results if available.","Describe the partnership you seek. This overview is public. Enter funding amounts and non-public terms in section 03 only."],
     ph_full:"Positioning / unique strengths: …\nProgress / team: …\nPartnership needs: …",
     g4:"Development Stage", g5:"Genres", g6:"Platforms", g7:"Target Market",
     g7n:"Where do you want this game to go?",
@@ -349,7 +352,7 @@ const I18N = {
     lead:"展示你的游戏,被发行商和投资人发现。审核通过后,你就能主动联系想合作的发行商与投资方。审核通常 1–2 个工作日。",
     locked:'请先用开发者账号<a href="/login.html">登录</a>。',
     lockedRole:"游戏提交仅面向开发者账号,你当前是合作方身份。",
-    s0:"工作室信息", s1:"基本信息", s2:"游戏属性", s3:"相关链接", s4:"素材",
+    s0:"工作室与游戏信息", s1:"项目介绍", s2:"合作与资金需求", s3:"视频与图片",
     w1:"工作室 / 开发商名称", w1n:"显示在游戏卡片上,并会保存到你的账号,下次提交自动带出。",
     w2:"工作室 Logo", w2n:"选一个默认头像,或上传自己的。", lpSolo:"独立开发者", lpTeam:"小团队", lpStudio:"工作室", lpUpload:"上传",
     switchRole:"想找游戏合作?→ 切换身份", ge1:"你的邮箱", ge1n:"我们会自动为你创建账号,无需密码。填入邮箱即可开始。",
@@ -362,7 +365,7 @@ const I18N = {
     g2:"一句话简介", g2n:"显示在项目库的游戏卡片上。如果 Steam 未提供，可留空，系统会根据你填写的项目概览生成简短介绍，供后台审核。",
     ph_d:"例:一款手绘风叙事解谜游戏,修复被遗忘的青铜时代神话。",
     g3:"面向发行商和投资者的项目概览", g3n:"请自行撰写，帮助发行商和投资者判断合作机会。最多 500 字符，含空格、标点及排版符号；建议用短段落或 2–3 条要点说明。",
-    overviewTips:["定位与独特性：核心玩法、目标玩家，以及与同类游戏相比的具体差异。","进度与验证：可玩版本、下一步计划和团队优势；有测试或市场数据时可简要写出真实结果。","合作需求：希望获得哪些发行、资金或推广支持；已有明确的支持范围或资金用途时可简要说明。"],
+    overviewTips:["定位与独特性：核心玩法、目标玩家，以及与同类游戏相比的具体差异。","进度与验证：可玩版本、下一步计划和团队优势；有测试或市场数据时可简要写出真实结果。","说明希望获得哪些发行或推广支持。项目概览会公开展示，请把金额和非公开的授权要求填在第 03 部分的私密选项中。"],
     ph_full:"定位 / 独特卖点：…\n进度 / 团队：…\n合作需求：…",
     g4:"开发阶段", g5:"品类", g6:"平台", g7:"目标市场",
     g7n:"你希望这款游戏去哪个市场?",
@@ -391,7 +394,7 @@ const I18N = {
     lead:"게임을 등록하고 퍼블리셔와 투자자에게 발견되세요. 승인되면 원하는 파트너에게 직접 연락할 수 있습니다. 심사는 보통 1–2 영업일 소요됩니다.",
     locked:'먼저 개발자 계정으로 <a href="/login.html">로그인</a>하세요.',
     lockedRole:"게임 제출은 개발자 계정 전용입니다. 현재 파트너 계정으로 로그인되어 있습니다.",
-    s0:"스튜디오 정보", s1:"기본 정보", s2:"게임 정보", s3:"링크", s4:"미디어",
+    s0:"스튜디오 및 게임", s1:"프로젝트 소개", s2:"협업 및 자금 수요", s3:"영상 및 이미지",
     w1:"스튜디오 / 개발사 이름", w1n:"게임 카드에 표시되며 계정에 저장되어 다음 제출 시 자동으로 입력됩니다.",
     w2:"스튜디오 로고", w2n:"기본 아이콘을 선택하거나 직접 업로드하세요.", lpSolo:"1인 개발자", lpTeam:"소규모 팀", lpStudio:"스튜디오", lpUpload:"업로드",
     switchRole:"게임을 찾으시나요? → 신분 전환", ge1:"이메일", ge1n:"비밀번호 없이 계정이 자동으로 생성됩니다. 이메일을 입력하여 시작하세요.",
@@ -404,7 +407,7 @@ const I18N = {
     g2:"한 줄 소개", g2n:"게임 카드에 표시됩니다. Steam 소개가 없다면 비워 두세요. 작성한 프로젝트 개요를 바탕으로 짧은 소개를 생성해 검토합니다.",
     ph_d:"예: 잊혀진 청동기 신화를 복원하는 손그림 내러티브 퍼즐 게임.",
     g3:"퍼블리셔·투자자를 위한 프로젝트 개요", g3n:"퍼블리셔와 투자자가 협업을 검토할 수 있도록 직접 작성하세요. 공백, 문장 부호, 마크다운을 포함해 최대 500자입니다. 짧은 문단 또는 핵심 항목 2–3개를 권장합니다.",
-    overviewTips:["포지셔닝과 차별점: 핵심 플레이, 목표 이용자, 유사 게임과의 구체적인 차이를 설명하세요.","진척과 검증: 플레이 가능한 빌드, 다음 목표, 팀의 강점을 소개하세요. 실제 테스트나 시장 데이터가 있다면 간략히 제시하세요.","협업 요구: 필요한 퍼블리싱, 투자, 마케팅 지원과 구체적인 범위나 자금 용도를 설명하세요."],
+    overviewTips:["포지셔닝과 차별점: 핵심 플레이, 목표 이용자, 유사 게임과의 구체적인 차이를 설명하세요.","진척과 검증: 플레이 가능한 빌드, 다음 목표, 팀의 강점을 소개하세요. 실제 테스트나 시장 데이터가 있다면 간략히 제시하세요.","필요한 협업을 설명하세요. 프로젝트 소개는 공개됩니다. 자금 액수와 비공개 계약 조건은 03번의 비공개 항목에만 입력하세요."],
     ph_full:"포지셔닝 / 차별점: …\n진척 / 팀: …\n협업 요구: …",
     g4:"개발 단계", g5:"장르", g6:"플랫폼", g7:"목표 시장",
     g7n:"이 게임을 어느 시장에 내고 싶나요?",
@@ -440,6 +443,7 @@ const presetUri = (k)=> "data:image/svg+xml," + encodeURIComponent(PRESET_SVG[k]
 
 const $ = (s)=>document.querySelector(s);
 let lang = localStorage.getItem("sry_lang") || "en";
+const gameMatching=SryMatch.mount($('#game-matching'),'game',lang);
 let selStage=[], selGenres=[], selPlatforms=[], selMarket=[], selNeeds=[];
 let coverUrl="", shotUrls=[];
 let gateCodeSent=false, gateVerified=false, gateCooldown=0, gateTimer=null;
@@ -597,6 +601,7 @@ $("#studio-logofile") && ($("#studio-logofile").onchange = async ()=>{
 });
 
 function renderText(){
+  gameMatching.language(lang);
   const ed=EDITOR_TEXT[lang];
   $("#content-language-label").textContent=ed.source;$("#translation-hint").textContent=ed.hint;
   document.querySelectorAll("[data-format]").forEach(b=>b.textContent=ed[b.dataset.format]);
@@ -606,7 +611,7 @@ function renderText(){
   document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
   const t=T();
   $("#kicker").textContent=t.kicker; $("#title").textContent=t.title; $("#lead").textContent=t.lead; applyBack();
-  $("#s0").textContent=t.s0; $("#s1").textContent=t.s1; $("#s2").textContent=t.s2; $("#s3").textContent=t.s3; $("#s4").textContent=t.s4;
+  $("#s0").textContent=t.s0; $("#s1").textContent=t.s1; $("#s2").textContent=t.s2; $("#s3").textContent=t.s3;
   $("#w1").textContent=t.w1; $("#w1n").textContent=t.w1n; $("#w2").textContent=t.w2; $("#w2n").textContent=t.w2n;
   renderStudioLogoPick();
   $("#switchrole").textContent=t.switchRole; $("#ge1").textContent=t.ge1; $("#ge1n").textContent=t.ge1n; $("#ge2").textContent=t.ge2;
@@ -655,6 +660,8 @@ $("#submit").onclick = async ()=>{
   if(!selPlatforms.length) return err("platforms_required");
   if(!selMarket.length) return err("market_required");
   if(!selNeeds.length) return err("needs_required");
+  const matching=gameMatching.read();
+  if(!matching)return;
   if(!isUrl($("#steam").value.trim())||!isUrl($("#video").value.trim())) return err("url_invalid");
   if(!coverUrl) return err("cover_required");
   if(!shotUrls.length) return err("shots_required");
@@ -670,7 +677,7 @@ $("#submit").onclick = async ()=>{
         d_source:$("#d-en").value, full_source:$("#full-en").value,
         ...submittedTranslations(),
         stage:selStage[0], genres:selGenres, platforms:selPlatforms,
-        region:selMarket[0], needs:selNeeds,
+        region:selMarket[0], needs:selNeeds, matching,
         steam_url:$("#steam").value.trim(), video:$("#video").value.trim(),
         cover:coverUrl, screenshots:shotUrls,
         terms_version:SryTerms.version.developer
@@ -735,6 +742,7 @@ async function prefillStudio(){
   try{
     const pr=await fetch("/api/profile/me"); const pd=await pr.json();
     if(pd.ok && pd.profile){
+      if(pd.profile.matching?.funding) gameMatching.set({funding:pd.profile.matching.funding});
       if(pd.profile.studio_name) $("#studio").value=pd.profile.studio_name;
       if(pd.profile.logo) studioLogo=pd.profile.logo;
       renderStudioLogoPick();

@@ -1,3 +1,4 @@
+import { validMatching, matchingFor, prepareMatching } from "../../lib/matching.js";
 import { MAX_UPLOAD, ALLOWED_IMG, readSteamImage, displayImage } from '../../lib/images.js';
 import { steamDescription as stripHtml } from "../../lib/steam-description.js";
 import { completeLanguages, OVERVIEW_LIMIT } from "../../lib/translate.js";
@@ -211,7 +212,7 @@ async function handleSteamFetch(env, s, request) {
 
 async function requireDeveloper(env, s) {
   const account = await env.DB.prepare(
-    "SELECT id, role FROM accounts WHERE id = ?"
+    "SELECT id, role, status FROM accounts WHERE id = ?"
   ).bind(s.aid).first();
   if (!account) return null;
   if (account.role !== "developer") return null;
@@ -225,7 +226,11 @@ async function handleMine(env, s) {
      FROM games WHERE claimed_by = ? ORDER BY id DESC LIMIT 100`
   ).bind(s.aid).all();
   const rows=results||[];
-  for (const row of rows) row.cover = displayImage(row.cover);
+  const details=await matchingFor(env.DB,'game',rows.map(row=>row.id));
+  for (const row of rows) {
+    row.cover = displayImage(row.cover);
+    row.matching = details.get(row.id) || null;
+  }
   const targets=await canonicalMergeTargets(env.DB,rows.filter(row=>row.status==='merged').map(row=>row.id));
   for(const row of rows)if(row.status==='merged')row.merge_target=targets.get(row.id)||null;
   return json({ ok: true, rows },200,{'cache-control':'private, no-store'});
@@ -240,6 +245,7 @@ async function handleDuplicates(env,s,request){
 async function handleCreate(env, s, request) {
   const b = await request.json().catch(() => ({}));
 
+  if (b.matching!==undefined && !validMatching('game',b.matching)) return bad('invalid_matching');
   let submissionKey=b.submission_key||null;
   if(submissionKey && (typeof submissionKey!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(submissionKey)))return bad('invalid_submission_key');
   if(submissionKey)submissionKey=submissionKey.toLowerCase();
@@ -311,23 +317,46 @@ async function handleCreate(env, s, request) {
   const developer = studioInput;
   await recordTermsAcceptance(env.DB, s.aid, 'developer');
 
-  const inserted=await env.DB.prepare(
+  const slug=slugify(t_en || t_zh || t_ko);
+  const insert=env.DB.prepare(
     `INSERT INTO games (slug, t_en, t_zh, t_ko, d_en, d_zh, d_ko, full_en, full_zh, full_ko, developer, studio_logo, stage,
                         genres, needs, platforms, region, cover, screenshots, video, steam_url,
                         claimed_by, deep_coop, submission_key,submission_hash,visible, status, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'pending', datetime('now'))
      ON CONFLICT(submission_key) DO NOTHING`
   ).bind(
-    slugify(t_en || t_zh || t_ko), content.t_en, content.t_zh, content.t_ko, content.d_en, content.d_zh, content.d_ko, content.full_en, content.full_zh, content.full_ko, developer, studioLogo || "preset:solo", stage,
+    slug, content.t_en, content.t_zh, content.t_ko, content.d_en, content.d_zh, content.d_ko, content.full_en, content.full_zh, content.full_ko, developer, studioLogo || "preset:solo", stage,
     JSON.stringify(genres), JSON.stringify(needs), JSON.stringify(platforms), region,
     cover, JSON.stringify(screenshots), video, steam_url, s.aid, deepCoop,submissionKey,signature
-  ).run();
+  );
+  let inserted;
+  if (b.matching) {
+    await prepareMatching(env.DB,'game');
+    // The random unique slug only resolves if this batch inserted the game.
+    // A retry with the same submission key cannot replace a previous project's data.
+    [inserted]=await env.DB.batch([insert,env.DB.prepare(
+      'INSERT INTO game_matching(id,data) SELECT id,? FROM games WHERE slug=? AND claimed_by=? AND submission_hash=?'
+    ).bind(JSON.stringify(b.matching),slug,s.aid,signature)]);
+  } else inserted=await insert.run();
   if(!inserted.meta.changes && submissionKey){
     const previous=await env.DB.prepare('SELECT id,claimed_by,submission_hash FROM games WHERE submission_key=?').bind(submissionKey).first();
     if(!previous || previous.claimed_by!==s.aid || previous.submission_hash!==signature)return bad('submission_key_conflict',409);
     return json({ok:true,id:previous.id,replayed:true,translation_status:translation.status});
   }
   return json({ ok: true,id:inserted.meta.last_row_id, translation_status: translation.status });
+}
+
+async function updateMatching(env,s,request) {
+  const {game_id,matching}=await request.json().catch(()=>({}));
+  if(!Number.isSafeInteger(game_id) || !validMatching('game',matching)) return bad('invalid_matching');
+  await prepareMatching(env.DB,'game');
+  const result=await env.DB.prepare(`
+    INSERT INTO game_matching(id,data)
+    SELECT id,? FROM games WHERE id=? AND claimed_by=? AND status!='merged'
+    ON CONFLICT(id) DO UPDATE SET data=excluded.data,updated_at=CURRENT_TIMESTAMP
+  `).bind(JSON.stringify(matching),game_id,s.aid).run();
+  if(!result.meta.changes) return bad('not_found',404);
+  return json({ok:true});
 }
 
 async function handleGameDeleteMine(env, s, request) {
@@ -396,8 +425,10 @@ export async function onRequest(context) {
     if (!s) return bad("not_logged_in", 401);
     const dev = await requireDeveloper(env, s);
     if (!dev) return bad("developer_only", 403);
+    if (dev.status==='suspended') return bad('account_suspended',403);
 
     if (method === "GET" && path === "mine") return await handleMine(env, s);
+    if (method === "POST" && path === "matching") return await updateMatching(env,s,request);
     if (method === "POST" && path === "create") return await handleCreate(env, s, request);
     if (method === "POST" && path === "duplicates") return await handleDuplicates(env, s, request);
     if (method === "POST" && path === "upload") return await handleUpload(env, s, request);

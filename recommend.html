@@ -42,22 +42,18 @@
     padding:12px 14px; font-size:12.5px; color:var(--ink-dim); line-height:1.7; margin-bottom:26px; }
   .freenote b{ color:var(--accent); }
 
-  .card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px 24px 26px; counter-reset:q; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px 24px 26px; }
   .f{ margin-bottom:28px; }
-  .f > label{ display:flex; align-items:baseline; gap:9px; font-size:14px; font-weight:800; margin:22px 0 5px; }
-  .f > label::before{ counter-increment:q; content:counter(q,decimal-leading-zero);
-    font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--accent); opacity:.85; }
-  .sub{ font-size:11.5px; color:var(--ink-faint); line-height:1.55; margin:0 0 10px; }
+  .f > label{ display:flex; align-items:baseline; gap:9px; font-size:16px; font-weight:600; margin:22px 0 5px; }
+  .sub{ font-size:14px; color:#bcc5d0; line-height:1.55; margin:0 0 10px; }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chip{ font-family:var(--mono); font-size:11.5px; padding:7px 12px; border:1px solid var(--line); border-radius:20px;
+  .chip{ font:inherit; font-size:14px; min-height:40px; padding:7px 12px; border:1px solid var(--line); border-radius:20px;
     background:transparent; color:var(--ink-dim); cursor:pointer; }
   .chip.on{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
   input[type=text], textarea{ width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:8px;
     color:var(--ink); font-size:14px; padding:11px 13px; outline:none; font-family:inherit; }
   input:focus, textarea:focus{ border-color:var(--accent); }
   textarea{ min-height:80px; resize:vertical; line-height:1.6; }
-  .budgetrow{ display:flex; align-items:center; gap:10px; }
-  .budgetrow .cur{ font-family:var(--mono); font-size:13px; color:var(--ink-faint); flex:none; }
   .btn{ width:100%; margin-top:10px; padding:14px 0; border:none; border-radius:8px; cursor:pointer;
     background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.08em; }
   .btn:disabled{ opacity:.45; cursor:default; }
@@ -67,6 +63,14 @@
   .locked{ text-align:center; padding:70px 10px; display:none; color:var(--ink-dim); font-size:13.5px; line-height:1.8; }
   .locked a{ color:var(--accent); }
   #form{ display:none; }
+  @media(max-width:520px){
+    .nav{padding:14px 12px;gap:4px}
+    .logo{font-size:14px;gap:5px}
+    .poweredby{padding-left:0}
+    .lang button{padding:7px}
+    .wrap{padding:32px 12px 60px}
+    .card{padding:6px 14px 22px}
+  }
 </style>
 
 <nav class="nav">
@@ -97,9 +101,7 @@
       <p class="sub cjk-swap" id="q2n"></p>
       <div class="chips" id="regions"></div></div>
 
-    <div class="f"><label id="q3"></label>
-      <p class="sub cjk-swap" id="q3n"></p>
-      <div class="budgetrow"><span class="cur">USD $</span><input type="text" id="budget" placeholder="50,000 – 200,000"></div></div>
+    <div id="preferences-funding"></div>
 
     <div class="f"><label id="q4"></label>
       <p class="sub cjk-swap" id="q4n"></p>
@@ -112,6 +114,8 @@
   <a class="back" href="/account.html" id="back"></a>
 </div>
 
+<link rel="stylesheet" href="/assets/matching.css">
+<script src="/assets/matching.js"></script>
 <script>
 const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Platformer","Shooter","Survival","Horror","Roguelite","Metroidvania","Souls-like","Visual Novel","Card Game","Open World","Narrative","Comedy","Co-op","Multiplayer","Other"];
 const GENRE_L = {
@@ -119,12 +123,10 @@ const GENRE_L = {
   zh: {"Action":"动作","Adventure":"冒险","RPG":"角色扮演","Strategy":"策略","Simulation":"模拟","Puzzle":"解谜","Platformer":"平台","Shooter":"射击","Survival":"生存","Horror":"恐怖","Roguelite":"肉鸽","Metroidvania":"银河恶魔城","Souls-like":"类魂","Visual Novel":"视觉小说","Card Game":"卡牌","Open World":"开放世界","Narrative":"叙事","Comedy":"喜剧","Co-op":"合作","Multiplayer":"多人","Other":"其他"},
   ko: {"Action":"액션","Adventure":"어드벤처","RPG":"RPG","Strategy":"전략","Simulation":"시뮬레이션","Puzzle":"퍼즐","Platformer":"플랫포머","Shooter":"슈터","Survival":"생존","Horror":"호러","Roguelite":"로그라이트","Metroidvania":"메트로배니아","Souls-like":"소울라이크","Visual Novel":"비주얼 노벨","Card Game":"카드 게임","Open World":"오픈 월드","Narrative":"내러티브","Comedy":"코미디","Co-op":"협동","Multiplayer":"멀티플레이어","Other":"기타"}
 };
-const REGIONS = ["China","Korea","Japan","SEA","North America","Europe","Global"];
-const REGION_L = {
-  en: Object.fromEntries(REGIONS.map(r=>[r,r])),
-  zh: {"China":"中国","Korea":"韩国","Japan":"日本","SEA":"东南亚","North America":"北美","Europe":"欧洲","Global":"全球"},
-  ko: {"China":"중국","Korea":"한국","Japan":"일본","SEA":"동남아","North America":"북미","Europe":"유럽","Global":"글로벌"}
-};
+const REGIONS = SryMatch.regions;
+const REGION_L = Object.fromEntries(['en','zh','ko'].map(l=>[l,Object.fromEntries(
+  REGIONS.map(r=>[r,SryMatch.label(r,l)])
+)]));
 
 const I18N = {
   en:{ kicker:"PARTNER // RECOMMENDATIONS", title:"Monthly Game Recommendations",
@@ -133,7 +135,6 @@ const I18N = {
     poweredBy:"powered by SRY Interactive ↗",
     q1:"Genres you're looking for", q1n:"Pick as many as apply.",
     q2:"Regions you publish or invest in", q2n:"Where you can take a project.",
-    q3:"Budget range per project", q3n:"MG, investment ticket or total spend — a rough range is fine.",
     q4:"Anything else", q4n:"Stage, team size, platform, things you never take — anything that helps us filter.",
     save:"SAVE PREFERENCES", saving:"SAVING…", ok:"Saved. You'll get your first digest in the next monthly run.",
     back:"← Back to My Account",
@@ -147,7 +148,6 @@ const I18N = {
     poweredBy:"由 SRY Interactive 出品 ↗",
     q1:"你在找什么类型的游戏", q1n:"符合的都可以选。",
     q2:"你能发行 / 投资的区域", q2n:"你有能力把项目带去的市场。",
-    q3:"单个项目的预算区间", q3n:"MG、单笔投资额或总投入均可,填个大致范围就行。",
     q4:"其他要求", q4n:"阶段、团队规模、平台、绝对不碰的类型——任何有助于我们筛选的信息。",
     save:"保存偏好", saving:"保存中…", ok:"已保存。下一次月度推送就会按这个偏好给你发。",
     back:"← 返回账号中心",
@@ -161,7 +161,6 @@ const I18N = {
     poweredBy:"SRY Interactive 제공 ↗",
     q1:"찾고 있는 장르", q1n:"해당하는 것을 모두 선택하세요.",
     q2:"퍼블리싱·투자 가능 지역", q2n:"프로젝트를 가져갈 수 있는 시장.",
-    q3:"프로젝트당 예산 범위", q3n:"MG, 투자 규모 또는 총 지출 — 대략적인 범위면 충분합니다.",
     q4:"기타 요청 사항", q4n:"단계, 팀 규모, 플랫폼, 취급하지 않는 장르 등 선별에 도움이 되는 정보.",
     save:"설정 저장", saving:"저장 중…", ok:"저장되었습니다. 다음 월간 발송부터 반영됩니다.",
     back:"← 내 계정으로",
@@ -174,6 +173,7 @@ const I18N = {
 const $ = (s)=>document.querySelector(s);
 let lang = localStorage.getItem("sry_lang") || "en";
 let selGenres = [], selRegions = [];
+const fundingForm=SryMatch.mount($('#preferences-funding'),'prefs',lang);
 function T(){ return I18N[lang]; }
 
 function chips(el, list, labels, selected){
@@ -181,7 +181,13 @@ function chips(el, list, labels, selected){
   list.forEach(v=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"+(selected.includes(v)?" on":""); b.textContent=labels[lang][v]||v;
-    b.onclick=()=>{ const i=selected.indexOf(v); if(i>=0) selected.splice(i,1); else selected.push(v); chips(el,list,labels,selected); };
+    b.setAttribute('aria-pressed',selected.includes(v));
+    b.onclick=()=>{
+      if(list===REGIONS)selected.splice(0,selected.length,...SryMatch.selectRegion(selected,v));
+      else if(selected.includes(v))selected.splice(selected.indexOf(v),1);
+      else selected.push(v);
+      chips(el,list,labels,selected);
+    };
     el.appendChild(b);
   });
 }
@@ -195,7 +201,7 @@ function render(){
   $("#poweredby").textContent=t.poweredBy; $("#back").textContent=t.back;
   $("#q1").textContent=t.q1; $("#q1n").textContent=t.q1n;
   $("#q2").textContent=t.q2; $("#q2n").textContent=t.q2n;
-  $("#q3").textContent=t.q3; $("#q3n").textContent=t.q3n;
+  fundingForm.language(lang);
   $("#q4").textContent=t.q4; $("#q4n").textContent=t.q4n;
   $("#save").textContent=t.save;
   chips($("#genres"), GENRES, GENRE_L, selGenres);
@@ -209,10 +215,12 @@ $("#lang").addEventListener("click",(e)=>{
 
 $("#save").onclick = async ()=>{
   const t=T(), m=$("#msg"); m.style.display="none";
+  const data=fundingForm.read();
+  if (!data) return;
   $("#save").disabled=true; $("#save").textContent=t.saving;
   try{
     const r=await fetch("/api/profile/prefs",{ method:"POST", headers:{"content-type":"application/json"},
-      body:JSON.stringify({ genres:selGenres, regions:selRegions, budget:$("#budget").value, notes:$("#notes").value }) });
+      body:JSON.stringify({ genres:selGenres, regions:selRegions, funding:data.funding, notes:$("#notes").value }) });
     const d=await r.json();
     if(d.ok){ m.textContent=t.ok; m.style.color="var(--accent)"; m.style.display="block"; }
     else { m.textContent=t.err; m.style.color="var(--danger)"; m.style.display="block"; }
@@ -230,7 +238,11 @@ $("#save").onclick = async ()=>{
     const p=d.profile||{};
     try{ selGenres=JSON.parse(p.pref_genres||"[]")||[]; }catch(e){ selGenres=[]; }
     try{ selRegions=JSON.parse(p.pref_regions||"[]")||[]; }catch(e){ selRegions=[]; }
-    $("#budget").value=p.pref_budget||"";
+    fundingForm.set(p.matching,p.pref_budget);
+    if(!p.pref_updated_at){
+      selGenres=[...(p.genres||[])];
+      selRegions=[...(p.matching?.regions||p.markets||[])];
+    }
     $("#notes").value=p.pref_notes||"";
     $("#form").style.display="block";
     render();

@@ -1,3 +1,4 @@
+import { matchingFor } from "../../lib/matching.js";
 import { readSteamImage } from '../../lib/images.js';
 import { steamDescription as aStrip } from "../../lib/steam-description.js";
 import { completeLanguages } from "../../lib/translate.js";
@@ -57,7 +58,7 @@ async function handleList(env, request) {
   const { results } = await env.DB.prepare(
     `SELECT a.id, a.email AS login_email, a.status, a.created_at,
             p.name_zh, p.name_en, p.name_ko, p.logo, p.kinds, p.region, p.intro, p.intro_en, p.intro_zh, p.intro_ko, p.contact_public,
-            p.genres, p.markets, p.steam_url, p.website, p.contact_email,
+            p.genres, p.markets, p.pref_budget, p.steam_url, p.website, p.contact_email,
             p.proof_type, p.proof_image, p.verified_email, p.review_note, p.updated_at
      FROM accounts a
      LEFT JOIN partner_profiles p ON p.account_id = a.id
@@ -65,7 +66,9 @@ async function handleList(env, request) {
      ORDER BY a.created_at DESC LIMIT 200`
   ).bind(...binds).all();
 
+  const extras=await matchingFor(env.DB,'partner',(results||[]).map(r=>r.id));
   const rows = (results || []).map((r) => {
+    r.matching=extras.get(r.id) || null;
     for (const k of ["kinds", "genres", "markets"]) {
       try { r[k] = JSON.parse(r[k] || "[]"); } catch { r[k] = []; }
     }
@@ -137,6 +140,8 @@ async function handleGameDetail(env, request) {
   if (!Number.isSafeInteger(id) || id<=0) return bad("invalid_id");
   const row=await env.DB.prepare(GAME_DETAIL_SELECT+" WHERE g.id = ?").bind(id).first();
   if (!row) return bad("game_not_found",404);
+  row.matching=(await matchingFor(env.DB,'game',[id])).get(id) || null;
+  if(row.claimed_by) row.studio_matching=(await matchingFor(env.DB,'developer',[row.claimed_by])).get(row.claimed_by) || null;
   if(row.status==='merged')row.merge_target=await canonicalMergeTarget(env.DB,id);
   return json({ok:true,row:parseGameArrays(row)});
 }
@@ -314,6 +319,8 @@ async function handleAccountsList(env, request) {
     "SELECT role, COUNT(*) AS c FROM accounts GROUP BY role"
   ).all();
   const counts = {}; (cnt || []).forEach((x) => { counts[x.role] = x.c; });
+  const studios=await matchingFor(env.DB,'developer',(results||[]).filter(r=>r.role==='developer').map(r=>r.id));
+  for (const row of results||[]) if(row.role==='developer') row.matching=studios.get(row.id) || null;
   return json({ ok: true, rows: results || [], counts });
 }
 

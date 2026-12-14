@@ -1,0 +1,50 @@
+.matching{color:#f6f7fa;margin:22px 0;font:15px/1.5 "Noto Sans CJK SC","Noto Sans KR","PingFang SC",system-ui,sans-serif;min-width:0;overflow-wrap:anywhere}
+.matching [hidden]{display:none!important}
+.matching .match-box{background:#171a1e;border:1px solid #434954;padding:18px;border-radius:14px}
+.matching h3,.matching h4{font-size:17px;font-weight:650;margin:0 0 6px;color:#f6f7fa;letter-spacing:normal}
+.matching h4{font-size:15px;margin-top:18px;font-weight:500}
+.matching p{color:#b5bdc8;margin:5px 0 10px;font-size:14px;line-height:1.6}
+.matching .match-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.matching .match-options button,.match-actions button{
+  padding:9px 14px;background:#252930;color:#edf1f6;border:1px solid #555e69;
+  border-radius:9px;min-height:44px;font:inherit;font-size:14px;cursor:pointer
+}
+.matching .match-box>.match-options button{flex:1 1 auto}
+.matching .match-options button[aria-pressed=true]{background:#303d22;color:#c5f554;border-color:#c5f554}
+.matching button:hover,.matching button:focus-visible,.match-actions button:focus-visible{border-color:#c5f554}
+.matching .match-range{margin-top:16px}
+.matching .match-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.matching label{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:0;font-size:15px;font-weight:500;color:inherit}
+.matching details label{margin-top:16px}
+.matching input:not([type=checkbox]),.matching select,.matching textarea{
+  width:100%;min-width:0;display:block;background:#252930;color:#f6f7fa;font:inherit;font-size:16px;
+  border-radius:10px;border:1px solid #616a77;outline:none;padding:10px 12px;height:48px;color-scheme:dark
+}
+.matching input:focus,.matching select:focus,.matching textarea:focus{border-color:#c5f554;box-shadow:0 0 0 3px #b7fa4512}
+.matching input::placeholder{color:#98a1ad}
+.matching textarea{height:86px;min-height:86px;resize:vertical}
+.matching .match-error,.match-error{color:#ff9a90}
+.matching .match-presets button{font-size:14px;min-height:38px;padding:7px 10px;font-variant-numeric:tabular-nums}
+.matching details{margin-top:16px}
+.matching summary{cursor:pointer;font-size:16px;font-weight:550;color:#c5f554;padding:8px 0}
+dialog.match-modal{color:#f6f7fa;background:#1b1e23;border:1px solid #434954;border-radius:16px;margin:auto;width:min(92%,660px);max-height:90dvh;padding:24px;overflow:auto}
+dialog.match-modal::backdrop{background:#050609b8}
+.match-modal h2{font-size:21px;overflow-wrap:anywhere}
+.match-actions{display:flex;gap:12px;justify-content:flex-end;position:sticky;bottom:-24px;padding:14px 0;background:#1b1e23;border-top:1px solid #434954}
+.match-actions button:last-child{color:#12180b;background:#c5f554;font-weight:bold;padding-inline:22px}
+.match-actions button:disabled{opacity:.5}
+@media(max-width:560px){
+ .matching .match-box{padding:14px}
+ .matching .match-pair{gap:8px}
+ .matching .match-pair label{font-size:14px}
+ .matching .match-presets{display:grid;grid-template-columns:1fr 1fr}
+ .matching .match-presets button{font-size:13px;padding:6px 2px}
+ .matching .match-box>.match-options{display:grid;grid-template-columns:1fr 1fr}
+ .matching .match-box>.match-options button{padding-inline:5px}
+ dialog.match-modal{padding:16px}
+ .match-actions{bottom:-16px}
+}
+@media(max-width:380px){
+ .matching .match-pair{grid-template-columns:1fr}
+ .matching .match-presets{display:flex}
+}
