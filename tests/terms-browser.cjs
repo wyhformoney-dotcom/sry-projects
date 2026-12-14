@@ -49,7 +49,7 @@ const base=process.env.TERMS_BASE_URL||'http://127.0.0.1:8811';
   role='partner';await page.goto(base+'/profile.html');await page.locator('#f-par').waitFor({state:'visible'});
   await page.locator('#next').click();await page.locator('#next').click();
   for(const [language,agreement] of [['en','Partner Agreement'],['ko','파트너 약관'],['zh','合作方协议']]){
-   await page.selectOption('#lang',language);
+   await page.click(`#lang [data-l="${language}"]`);
    assert.equal(await page.locator('#par-terms-label a').textContent(),agreement);
    assert.equal(await page.locator('#par-terms-label a').getAttribute('href'),'/terms.html#partner');
   }

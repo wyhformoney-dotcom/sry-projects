@@ -23,6 +23,17 @@ const assert = require('node:assert/strict');
         assert.equal(await page.locator('.fallback').textContent(),title);
         assert.equal(await page.locator('.card-title').textContent(),title);
         assert.equal(await page.locator('.card-desc').textContent(),'Hello <World>');
+        await page.click('#f-featured');
+        assert.equal(await page.getAttribute('#f-featured','aria-pressed'),'true');
+        assert.equal(await page.isVisible('#empty'),true);
+        await page.click('#clear');
+        await page.click('[aria-controls="f-stage"]');
+        await page.locator('#f-stage button').first().press('Space');
+        assert.equal(await page.isVisible('#empty'),true);
+        await page.keyboard.press('Escape');
+        assert.equal(await page.isVisible('#f-stage'),false);
+        await page.click('#clear');
+        assert.equal(await page.locator('#grid .card').count(),1);
       }
       for (const width of [320,360,390,560,768,1024,1152,1440]) {
         await page.setViewportSize({width,height:850});

@@ -358,8 +358,7 @@ const I18N = {
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-let lang = localStorage.getItem('sry_lang');
-if (!['zh','en','ko'].includes(lang)) lang = 'en';
+let lang = SryNav.language;
 const T = () => I18N[lang];
 for (const locale of Object.keys(I18N)) {
   Object.assign(I18N[locale].errors, SryTerms.errors('partner', locale));
@@ -617,6 +616,7 @@ function renderStep() {
   panels.forEach((panel,i)=>{panel.hidden=i!==step;});
   steps.forEach((button,i)=>{
     button.classList.toggle('active',i===step);
+    button.classList.toggle('completed',i<step);
     if(i===step) button.setAttribute('aria-current','step');
     else button.removeAttribute('aria-current');
   });
@@ -637,8 +637,9 @@ function renderStatus() {
 }
 function render() {
   const t=T();
-  document.documentElement.lang=lang;
-  $('#lang').value=lang;
+  SryNav.viewer(account);
+  const roles={en:['PARTNER','DEVELOPER'],zh:['合作方','开发者'],ko:['파트너','개발자']};
+  $('#kicker').textContent=account ? 'SRY GAME HUB / '+roles[lang][account.role==='partner'?0:1] : 'SRY GAME HUB';
   all('[data-t]').forEach(node=>{node.textContent=t[node.dataset.t];});
   all('[data-ph]').forEach(node=>{node.placeholder=t[node.dataset.ph];});
   if (!account) {
@@ -678,12 +679,7 @@ function render() {
   }
   document.title=$('#title').textContent+' · SRY Game Hub';
 }
-$('#lang').onchange=e=>{
-  lang=e.target.value;
-  localStorage.setItem('sry_lang',lang);
-  render();
-};
-
+SryNav.onLanguage(next=>{lang=next;render();});
 function clearErrors(){
   all('[aria-invalid]').forEach(node=>node.removeAttribute('aria-invalid'));
   all('.inline-error').forEach(node=>node.remove());

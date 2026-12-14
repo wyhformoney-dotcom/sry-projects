@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { onRequestGet as games } from '../functions/api/games.js';
 import { onRequestGet as partners } from '../functions/api/partners.js';
-import { MAX_UPLOAD, readSteamImage } from '../functions/lib/images.js';
+import { MAX_UPLOAD, readSteamImage, displayImage } from '../functions/lib/images.js';
 
 test('cards, pagination, detail visibility and original image paths', async t => {
   const db = new DatabaseSync(':memory:');
@@ -47,4 +47,17 @@ test('Steam imports enforce size on actual bytes even without a length header', 
   assert.equal((await readSteamImage(image(MAX_UPLOAD))).bytes.byteLength,MAX_UPLOAD);
   assert.equal(await readSteamImage(image(MAX_UPLOAD+1)),null);
   assert.equal(await readSteamImage(new Response('not an image')),null);
+});
+
+test('retired PNGs have direct WebP replacements and old links still resolve',()=>{
+  const redirects=readFileSync(new URL('../_redirects',import.meta.url),'utf8').trim().split('\n');
+  for(const name of ['monopoly_empires/cover',...[2,3,4].map(i=>'kings-chess/screenshot-'+i)]){
+    const old='/images/games/'+name+'.png',webp='/images/games/'+name+'.webp';
+    assert.ok(redirects.includes(old+' '+webp+' 301'));
+    assert.equal(displayImage(old),webp);
+    assert.equal(displayImage(old.slice(1)+'?v=1'),webp+'?v=1');
+    const bytes=readFileSync(new URL('..'+webp,import.meta.url));
+    assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    assert.ok(bytes.length<MAX_UPLOAD);
+  }
 });

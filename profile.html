@@ -4,30 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profile · SRY Game Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/profile.css">
 <link rel="stylesheet" href="/assets/matching.css">
 <script defer src="/assets/matching.js"></script>
 <script defer src="/assets/terms.js"></script>
 <script defer src="/assets/profile.js"></script>
+<link rel="stylesheet" href="/assets/navigation.css">
+<link rel="stylesheet" href="/assets/forms.css">
 </head>
 <body>
-<header>
-  <nav class="bar">
-    <a class="logo" href="/"><i></i><b>SRY GAME HUB</b></a>
-    <div class="right">
-      <a class="right home" href="/"><i data-icon="back"></i><span data-t="home"></span></a>
-      <div class="language">
-        <i data-icon="world"></i>
-        <select id="lang" aria-label="Language">
-          <option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option>
-        </select>
-        <i data-icon="down"></i>
-      </div>
-    </div>
-  </nav>
-</header>
-<main>
-  <div class="hero"><h1 id="title"></h1><p id="lead"></p><p id="statusbar" hidden></p></div>
+<nav class="nav" data-page="profile"></nav>
+<script src="/assets/navigation.js"></script>
+<main class="wrap">
+  <div class="hero"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p id="lead"></p><p id="statusbar" hidden></p></div>
   <p id="locked" hidden></p>
   <div class="box dev" id="f-dev" hidden>
     <aside>

@@ -1,3 +1,4 @@
+<!doctype html>
 <!-- SRY Game Hub — 账号中心(登录后的承接页) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -6,35 +7,11 @@
 <script src="/assets/messages.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
-  :root{
-    --bg:#0c0d0a; --panel:#121310; --panel2:#16170f;
-    --line:#2c2e26; --line-soft:#1e1f19;
-    --ink:#e7e7df; --ink-dim:#9a9b92; --ink-faint:#6b6d62;
-    --accent:#c6f24e; --accent-ink:#0c0d0a; --danger:#f26d5b; --warn:#f2c94c;
-    --mono:'Space Mono',monospace; --sans:'Archivo',sans-serif; --cjk:'Noto Sans SC',sans-serif; --kr:'Noto Sans KR',sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  a{text-decoration:none;color:inherit;}
-  body{
-    background:var(--bg); color:var(--ink); font-family:var(--sans);
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:46px 46px; -webkit-font-smoothing:antialiased; min-height:100vh;
-  }
-  body[lang="zh"] .cjk-swap{ font-family:var(--cjk); }
-  body[lang="ko"] .cjk-swap{ font-family:var(--kr); }
-
-  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--line-soft); }
-  .logo{ display:flex; align-items:center; gap:9px; font-weight:900; font-size:17px; }
-  .logo .mark{ width:11px; height:11px; background:var(--accent); display:inline-block; }
-  .lang{ display:flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
-  .lang button{ font-family:var(--mono); font-size:11px; padding:6px 11px; background:transparent; color:var(--ink-dim); border:none; cursor:pointer; }
-  .lang button.on{ background:var(--accent); color:var(--accent-ink); font-weight:700; }
-
   .wrap{ max-width:560px; margin:0 auto; padding:48px 20px 90px; }
-  .kicker{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
+  .kicker{ font-family:var(--sans); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
   h1{ font-size:28px; font-weight:900; letter-spacing:-.02em; margin-bottom:24px; }
 
   .idcard{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; gap:16px; align-items:center; margin-bottom:14px; }
@@ -43,9 +20,9 @@
   .idcard .avatar img{ width:100%; height:100%; object-fit:cover; }
   .idcard .who{ flex:1; min-width:0; }
   .idcard .nm{ font-weight:800; font-size:17px; }
-  .idcard .em{ font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:3px; word-break:break-all; }
+  .idcard .em{ font-family:var(--sans); font-size:11.5px; color:var(--ink-faint); margin-top:3px; word-break:break-all; }
   .idcard .tags{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
-  .pill{ font-family:var(--mono); font-size:10px; padding:3px 9px; border-radius:12px; border:1px solid var(--line); color:var(--ink-dim); }
+  .pill{ font-family:var(--sans); font-size:10px; padding:3px 9px; border-radius:12px; border:1px solid var(--line); color:var(--ink-dim); }
   .pill.role{ color:var(--ink); }
   .pill.pending{ color:var(--warn); border-color:var(--warn); }
   .pill.verified{ color:var(--accent); border-color:var(--accent); }
@@ -62,14 +39,14 @@
   .mi{ display:flex; align-items:center; gap:12px; padding:15px 18px; border-bottom:1px solid var(--line-soft); cursor:pointer; width:100%; background:transparent; border-left:none; border-right:none; border-top:none; color:var(--ink); font-family:inherit; font-size:14px; text-align:left; }
   .mi:last-child{ border-bottom:none; }
   .mi:hover{ background:rgba(198,242,78,.04); }
-  .mi .ic{ font-family:var(--mono); color:var(--accent); width:18px; text-align:center; }
+  .mi .ic{ font-family:var(--sans); color:var(--accent); width:18px; text-align:center; }
   .mi .tx{ flex:1; }
   .mi .sub{ display:block; font-size:11px; color:var(--ink-faint); margin-top:2px; }
-  .mi .arr{ font-family:var(--mono); color:var(--ink-faint); font-size:12px; }
+  .mi .arr{ font-family:var(--sans); color:var(--ink-faint); font-size:12px; }
   .mi.soon{ cursor:default; color:var(--ink-faint); }
   .mi.soon:hover{ background:transparent; }
   .mi.soon .ic{ color:var(--ink-faint); }
-  .mi.soon .soon-tag{ font-family:var(--mono); font-size:9px; color:var(--accent); border:1px solid var(--line); border-radius:4px; padding:2px 6px; letter-spacing:.1em; }
+  .mi.soon .soon-tag{ font-family:var(--sans); font-size:9px; color:var(--accent); border:1px solid var(--line); border-radius:4px; padding:2px 6px; letter-spacing:.1em; }
   .mi.out{ color:var(--danger); }
   .mi.out .ic{ color:var(--danger); }
 
@@ -79,17 +56,17 @@
   .ci:last-child{ border-bottom:none; }
   .ci .cin{ flex:1; min-width:0; }
   .ci .cnm{ font-weight:700; font-size:13px; }
-  .ci .cdt{ font-family:var(--mono); font-size:10px; color:var(--ink-faint); margin-top:2px; }
-  .ci .cct{ font-family:var(--mono); font-size:12px; color:var(--accent); word-break:break-all; text-align:right; }
-  .ci .ctag{ font-family:var(--mono); font-size:9px; color:var(--ink-faint); border:1px solid var(--line); border-radius:10px; padding:2px 7px; flex:none; }
-  .cfoot{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); padding:11px 18px; border-top:1px solid var(--line-soft); }
+  .ci .cdt{ font-family:var(--sans); font-size:10px; color:var(--ink-faint); margin-top:2px; }
+  .ci .cct{ font-family:var(--sans); font-size:12px; color:var(--accent); word-break:break-all; text-align:right; }
+  .ci .ctag{ font-family:var(--sans); font-size:9px; color:var(--ink-faint); border:1px solid var(--line); border-radius:10px; padding:2px 7px; flex:none; }
+  .cfoot{ font-family:var(--sans); font-size:10.5px; color:var(--ink-faint); padding:11px 18px; border-top:1px solid var(--line-soft); }
   .gcard.feat{ border-color:var(--accent); border-width:2px; }
   .featrow{ margin-top:8px; }
   .featbtn{ width:100%; padding:6px 0; border:1px solid var(--line); border-radius:6px; background:transparent;
-    color:var(--ink-dim); font-family:var(--mono); font-size:9.5px; letter-spacing:.05em; cursor:pointer; }
+    color:var(--ink-dim); font-family:var(--sans); font-size:9.5px; letter-spacing:.05em; cursor:pointer; }
   .featbtn:hover{ border-color:var(--accent); color:var(--accent); }
   .featbtn.delbtn:hover{ border-color:var(--danger); color:var(--danger); }
-  .featstat{ display:block; font-family:var(--mono); font-size:9px; letter-spacing:.05em; padding:4px 0 0; }
+  .featstat{ display:block; font-family:var(--sans); font-size:9px; letter-spacing:.05em; padding:4px 0 0; }
   .featstat.on{ color:var(--accent); } .featstat.pend{ color:var(--warn); } .featstat.rej{ color:var(--danger); }
   .fmask{ position:fixed; inset:0; background:rgba(0,0,0,.72); z-index:200; display:none; align-items:center; justify-content:center; padding:20px; }
   .fmodal{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; max-width:440px; width:100%; }
@@ -100,16 +77,16 @@
     color:var(--ink); font-size:13px; padding:10px 12px; outline:none; font-family:inherit; }
   .fmodal textarea{ min-height:80px; resize:vertical; line-height:1.6; }
   .fmodal .fbtn{ width:100%; margin-top:16px; padding:12px 0; border:none; border-radius:8px; background:var(--accent);
-    color:var(--accent-ink); font-family:var(--mono); font-weight:700; font-size:12px; letter-spacing:.08em; cursor:pointer; }
+    color:var(--accent-ink); font-family:var(--sans); font-weight:700; font-size:12px; letter-spacing:.08em; cursor:pointer; }
   .fmodal .fcancel{ width:100%; margin-top:9px; padding:10px 0; border:1px solid var(--line); border-radius:8px;
-    background:transparent; color:var(--ink-dim); font-family:var(--mono); font-size:11.5px; cursor:pointer; }
+    background:transparent; color:var(--ink-dim); font-family:var(--sans); font-size:11.5px; cursor:pointer; }
   .fmodal .fmsg{ font-size:12px; margin-top:10px; display:none; }
   .gamegrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-bottom:14px; }
   .gcard{ background:var(--panel); border:1px solid var(--line); border-radius:11px; overflow:hidden; display:flex; flex-direction:column; }
   .gcard .gcover{ aspect-ratio:460/215; background:var(--panel2); object-fit:cover; object-position:center; width:100%; }
   .gcard .gbody{ padding:10px 11px; }
   .gcard .gname{ font-weight:700; font-size:12.5px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .gcard .gpill{ display:inline-block; margin-top:6px; font-family:var(--mono); font-size:9px; padding:2px 7px; border-radius:10px; border:1px solid var(--line); color:var(--ink-dim); }
+  .gcard .gpill{ display:inline-block; margin-top:6px; font-family:var(--sans); font-size:9px; padding:2px 7px; border-radius:10px; border:1px solid var(--line); color:var(--ink-dim); }
   .gcard .gpill.pending{ color:var(--warn); border-color:var(--warn); }
   .gcard .gpill.verified{ color:var(--accent); border-color:var(--accent); }
   .gcard .gpill.rejected{ color:var(--danger); border-color:var(--danger); }
@@ -121,25 +98,24 @@
     gap:6px; cursor:pointer; color:var(--ink-dim); min-height:120px; transition:all .15s; }
   .gadd:hover{ border-color:var(--accent); color:var(--accent); }
   .gadd .plus{ font-size:26px; }
-  .gadd .lbl{ font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-align:center; padding:0 8px; }
+  .gadd .lbl{ font-family:var(--sans); font-size:10.5px; letter-spacing:.05em; text-align:center; padding:0 8px; }
   .gi .thumb{ width:58px; height:33px; border-radius:5px; background:var(--panel2); border:1px solid var(--line);
     object-fit:cover; flex:none; }
   .gi .gt{ flex:1; min-width:0; }
   .gi .gn{ font-weight:700; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .gi .gs{ font-size:11px; color:var(--danger); margin-top:2px; line-height:1.4; }
-  .mhead{ font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-faint); padding:12px 18px 4px; }
+  .mhead{ font-family:var(--sans); font-size:10.5px; letter-spacing:.12em; color:var(--ink-faint); padding:12px 18px 4px; }
   .locked{ text-align:center; padding:60px 10px; display:none; }
   .locked p{ color:var(--ink-dim); font-size:13.5px; line-height:1.8; }
   .locked a{ color:var(--accent); }
   #main{ display:none; }
 </style>
 
-<nav class="nav">
-  <a class="logo" href="/"><span class="mark"></span>SRY GAME HUB</a>
-  <div class="lang" id="lang">
-    <button data-l="en" class="on">EN</button><button data-l="zh">中文</button><button data-l="ko">한국어</button>
-  </div>
-</nav>
+<link rel="stylesheet" href="/assets/navigation.css">
+<link rel="stylesheet" href="/assets/matching.css">
+<link rel="stylesheet" href="/assets/forms.css">
+<nav class="nav" data-page="account"></nav>
+<script src="/assets/navigation.js"></script>
 
 <div class="fmask" id="fmask"><div class="fmodal">
   <h3 id="fm-title"></h3>
@@ -154,7 +130,7 @@
 </div></div>
 
 <div class="wrap">
-  <div class="kicker" id="kicker">ACCOUNT // HOME</div>
+  <div class="kicker" id="kicker">ACCOUNT / HOME</div>
   <h1 id="title"></h1>
 
   <div class="locked" id="locked"><p class="cjk-swap" id="locked-text"></p></div>
@@ -227,12 +203,11 @@
   <p id="matching-result" role="status"></p>
   <div class="match-actions"><button id="matching-close"></button><button id="matching-save"></button></div>
 </dialog>
-<link rel="stylesheet" href="/assets/matching.css">
 <script src="/assets/matching.js"></script>
 <script>
 const I18N = {
   en:{
-    kicker:"ACCOUNT // HOME", title:"My Account",
+    kicker:"ACCOUNT / HOME", title:"My Account",
     locked:'You are not signed in. <a href="/login.html">Sign in</a> first.',
     roleDev:"DEVELOPER", rolePar:"PARTNER",
     st:{ pending:"PENDING REVIEW", verified:"VERIFIED", rejected:"REJECTED", suspended:"SUSPENDED", active:"ACTIVE" },
@@ -258,7 +233,7 @@ const I18N = {
     mRecommend:"Monthly Recommendations", mRecommendSub:"Tell us what you're looking for — free for now", mAdmin:"Review Console", mAdminSub:"Partner & game review, account management", mLogout:"Sign Out"
   },
   zh:{
-    kicker:"账号 // 主页", title:"账号中心",
+    kicker:"账号 / 主页", title:"账号中心",
     locked:'尚未登录,请先<a href="/login.html">登录</a>。',
     roleDev:"开发者", rolePar:"合作方",
     st:{ pending:"待审核", verified:"已认证", rejected:"未通过", suspended:"已停用", active:"已激活" },
@@ -284,7 +259,7 @@ const I18N = {
     mRecommend:"每月项目推荐", mRecommendSub:"告诉我们你在找什么,目前免费开放", mAdmin:"审核后台", mAdminSub:"合作方 / 游戏审核、账号管理", mLogout:"退出登录"
   },
   ko:{
-    kicker:"계정 // 홈", title:"내 계정",
+    kicker:"계정 / 홈", title:"내 계정",
     locked:'로그인되어 있지 않습니다. 먼저 <a href="/login.html">로그인</a>하세요.',
     roleDev:"개발자", rolePar:"파트너",
     st:{ pending:"심사 대기", verified:"인증 완료", rejected:"반려됨", suspended:"정지됨", active:"활성화됨" },
@@ -314,7 +289,7 @@ const I18N = {
 const PRESET_SVG={solo:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#16170f"/><circle cx="24" cy="19" r="7" fill="none" stroke="#c6f24e" stroke-width="2.4"/><path d="M12 38c0-7 5.4-11 12-11s12 4 12 11" fill="none" stroke="#c6f24e" stroke-width="2.4" stroke-linecap="round"/></svg>',team:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#16170f"/><circle cx="18" cy="18" r="5" fill="none" stroke="#c6f24e" stroke-width="2.2"/><circle cx="32" cy="20" r="4" fill="none" stroke="#c6f24e" stroke-width="2"/><path d="M9 37c0-6 4-9.5 9-9.5s9 3.5 9 9.5" fill="none" stroke="#c6f24e" stroke-width="2.2" stroke-linecap="round"/><path d="M29 31.5c1-.9 2.4-1.5 4-1.5 4 0 6.5 2.8 6.5 7" fill="none" stroke="#c6f24e" stroke-width="2" stroke-linecap="round"/></svg>',studio:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#16170f"/><rect x="13" y="14" width="22" height="21" rx="2" fill="none" stroke="#c6f24e" stroke-width="2.2"/><path d="M19 35v-6h4v6M25 35v-6h4v6M18 20h3M27 20h3M18 24.5h3M27 24.5h3" stroke="#c6f24e" stroke-width="2" stroke-linecap="round"/></svg>'};
 function logoSrc(v){ return (typeof v==="string"&&v.startsWith("preset:")) ? "data:image/svg+xml,"+encodeURIComponent(PRESET_SVG[v.slice(7)]||PRESET_SVG.solo) : v; }
 const $ = (s)=>document.querySelector(s);
-let lang = localStorage.getItem("sry_lang") || "en";
+let lang = SryNav.language;
 let role="", status="", email="", profile=null, myGames=[], myContacts=null, isAdmin=false, myFavs=[];
 
 function T(){ return I18N[lang]; }
@@ -322,7 +297,6 @@ const esc = (s)=>String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;","
 
 function render(){
   document.body.setAttribute("lang",lang);
-  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
   const t=T();
   $("#kicker").textContent=t.kicker; $("#title").textContent=t.title;
   $("#locked-text").innerHTML=t.locked;
@@ -387,7 +361,7 @@ function render(){
           ${mergeHtml}${featHtml}${delHtml}
         </div></div>`;
     }).join("");
-    const addCard = `<div class="gadd" onclick="location.href='/submit-game.html'"><div class="plus">+</div><div class="lbl">${t.submitCard}</div></div>`;
+    const addCard = `<a class="gadd" href="/submit-game.html"><div class="plus">+</div><div class="lbl">${t.submitCard}</div></a>`;
     $("#gamegrid").innerHTML = cards + addCard;
   } else { $("#games-section").style.display="none"; }
   // 收藏的游戏(已认证合作方)
@@ -400,7 +374,7 @@ function render(){
       return `<a class="gcard${g.featured?" feat":""}" href="/game.html?id=${encodeURIComponent(slug)}" style="text-decoration:none">
         ${g.cover?`<img class="gcover" src="${esc(g.cover)}">`:`<div class="gcover"></div>`}
         <div class="gbody"><div class="gname">${esc(nm||"—")}</div>
-          <div style="font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:4px">${esc(g.developer||"")}</div>
+          <div style="font-family:var(--sans);font-size:10px;color:var(--ink-faint);margin-top:4px">${esc(g.developer||"")}</div>
         </div></a>`;
     }).join("");
   } else { $("#favs-section").style.display="none"; }
@@ -519,15 +493,13 @@ $("#m-logout").onclick = async ()=>{
   try{ await fetch("/api/auth/logout",{method:"POST"}); }catch{}
   location.href="/";
 };
-$("#lang").addEventListener("click",(e)=>{
-  const b=e.target.closest("button"); if(!b) return;
-  lang=b.dataset.l; localStorage.setItem("sry_lang",lang); render();
-});
+SryNav.onLanguage(next=>{lang=next;render();});
 
 (async ()=>{
   render();
   try{
     const r1 = await fetch("/api/auth/me"); const a = await r1.json();
+    SryNav.viewer(a);
     isAdmin = !!a.isAdmin;
     if(!a.loggedIn){ $("#locked").style.display="block"; return; }
     if(a.needsRole){ location.href="/login.html"; return; }
@@ -537,7 +509,7 @@ $("#lang").addEventListener("click",(e)=>{
     if(role==="developer"){
       try{ const r3=await fetch("/api/games-submit/mine"); const g=await r3.json(); if(g.ok) myGames=g.rows||[]; }catch(e){}
     }
-    try{ const r4=await fetch("/api/contacts/mine"); const c=await r4.json(); if(c.ok) myContacts=c; }catch(e){}
+    try{ const r4=await fetch("/api/contacts/mine"); const c=await r4.json(); if(c.ok && Array.isArray(c.rows)) myContacts=c; }catch(e){}
     if(role==="partner" && status==="verified"){
       try{ const r5=await fetch("/api/favorites/mine"); const f=await r5.json(); if(f.ok) myFavs=f.rows||[]; }catch(e){}
     }

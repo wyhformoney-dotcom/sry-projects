@@ -1,41 +1,15 @@
+<!doctype html>
 <!-- SRY Game Hub — 合作方推荐订阅(每月按偏好邮件推荐项目) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recommendations · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
-  :root{
-    --bg:#0c0d0a; --panel:#121310; --panel2:#16170f;
-    --line:#2c2e26; --line-soft:#1e1f19;
-    --ink:#e7e7df; --ink-dim:#9a9b92; --ink-faint:#6b6d62;
-    --accent:#c6f24e; --accent-ink:#0c0d0a; --danger:#f26d5b;
-    --mono:'Space Mono',monospace; --sans:'Archivo',sans-serif; --cjk:'Noto Sans SC',sans-serif; --kr:'Noto Sans KR',sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  a{text-decoration:none;color:inherit;}
-  body{ background:var(--bg); color:var(--ink); font-family:var(--sans);
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:46px 46px; -webkit-font-smoothing:antialiased; min-height:100vh; }
-  body[lang="zh"] .cjk-swap{ font-family:var(--cjk); }
-  body[lang="ko"] .cjk-swap{ font-family:var(--kr); }
-
-  .nav{ display:flex; align-items:center; gap:22px; padding:16px 28px; border-bottom:1px solid var(--line-soft); }
-  .brand{ display:flex; flex-direction:column; justify-content:center; gap:2px; }
-  .logo{ display:flex; align-items:center; gap:9px; font-weight:900; font-size:17px; letter-spacing:-.01em; }
-  .logo .mark{ width:11px; height:11px; background:var(--accent); display:inline-block; }
-  .logo b{ color:var(--ink-dim); font-weight:700; } .logo .hub{ color:#fff; }
-  .poweredby{ font-family:var(--mono); font-size:9.5px; color:var(--ink-faint); padding-left:20px; }
-  .poweredby:hover{ color:var(--accent); }
-  .nav-spacer{ flex:1; }
-  .lang{ display:flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
-  .lang button{ font-family:var(--mono); font-size:11px; padding:6px 11px; background:transparent; color:var(--ink-dim); border:none; cursor:pointer; }
-  .lang button.on{ background:var(--accent); color:var(--accent-ink); font-weight:700; }
-
   .wrap{ max-width:600px; margin:0 auto; padding:44px 20px 90px; }
-  .kicker{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
+  .kicker{ font-family:var(--sans); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
   h1{ font-size:28px; font-weight:900; letter-spacing:-.02em; margin-bottom:8px; }
   .lead{ color:var(--ink-dim); font-size:13.5px; line-height:1.7; margin-bottom:14px; }
   .freenote{ border:1px solid var(--accent); background:rgba(198,242,78,.07); border-radius:10px;
@@ -55,34 +29,25 @@
   input:focus, textarea:focus{ border-color:var(--accent); }
   textarea{ min-height:80px; resize:vertical; line-height:1.6; }
   .btn{ width:100%; margin-top:10px; padding:14px 0; border:none; border-radius:8px; cursor:pointer;
-    background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.08em; }
+    background:var(--accent); color:var(--accent-ink); font-family:var(--sans); font-weight:700; font-size:13px; letter-spacing:.08em; }
   .btn:disabled{ opacity:.45; cursor:default; }
   .msg{ font-size:12.5px; margin-top:12px; display:none; }
-  .back{ display:inline-block; margin-top:22px; font-family:var(--mono); font-size:11.5px; color:var(--ink-dim); }
+  .back{ display:inline-block; margin-top:22px; font-family:var(--sans); font-size:11.5px; color:var(--ink-dim); }
   .back:hover{ color:var(--accent); }
   .locked{ text-align:center; padding:70px 10px; display:none; color:var(--ink-dim); font-size:13.5px; line-height:1.8; }
   .locked a{ color:var(--accent); }
   #form{ display:none; }
   @media(max-width:520px){
-    .nav{padding:14px 12px;gap:4px}
-    .logo{font-size:14px;gap:5px}
-    .poweredby{padding-left:0}
-    .lang button{padding:7px}
     .wrap{padding:32px 12px 60px}
     .card{padding:6px 14px 22px}
   }
 </style>
 
-<nav class="nav">
-  <div class="brand">
-    <a class="logo" href="/"><span class="mark"></span><b>SRY</b> <span class="hub">GAME HUB</span></a>
-    <a class="poweredby" id="poweredby" href="https://sryinteractive.com" target="_blank" rel="noopener">powered by SRY Interactive ↗</a>
-  </div>
-  <div class="nav-spacer"></div>
-  <div class="lang" id="lang">
-    <button data-l="en" class="on">EN</button><button data-l="zh">中文</button><button data-l="ko">한국어</button>
-  </div>
-</nav>
+<link rel="stylesheet" href="/assets/navigation.css">
+<link rel="stylesheet" href="/assets/matching.css">
+<link rel="stylesheet" href="/assets/forms.css">
+<nav class="nav" data-page="recommend"></nav>
+<script src="/assets/navigation.js"></script>
 
 <div class="wrap">
   <div class="kicker" id="kicker"></div>
@@ -114,7 +79,6 @@
   <a class="back" href="/account.html" id="back"></a>
 </div>
 
-<link rel="stylesheet" href="/assets/matching.css">
 <script src="/assets/matching.js"></script>
 <script>
 const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Platformer","Shooter","Survival","Horror","Roguelite","Metroidvania","Souls-like","Visual Novel","Card Game","Open World","Narrative","Comedy","Co-op","Multiplayer","Other"];
@@ -129,7 +93,7 @@ const REGION_L = Object.fromEntries(['en','zh','ko'].map(l=>[l,Object.fromEntrie
 )]));
 
 const I18N = {
-  en:{ kicker:"PARTNER // RECOMMENDATIONS", title:"Monthly Game Recommendations",
+  en:{ kicker:"PARTNER / RECOMMENDATIONS", title:"Monthly Game Recommendations",
     lead:"Tell us what you're looking for. Each month we go through new and updated projects in the library and email you the ones that fit — whether or not developers have reached out to you.",
     free:"This service is currently <b>free for all verified partners</b> — an early-partner benefit.",
     poweredBy:"powered by SRY Interactive ↗",
@@ -142,7 +106,7 @@ const I18N = {
     lockedDev:'This is a partner feature. You are signed in as a developer.',
     lockedPending:'Your partner profile is still under review. Once verified, you can set up recommendations here.',
     err:"Couldn't save. Please try again." },
-  zh:{ kicker:"合作方 // 推荐订阅", title:"每月项目推荐",
+  zh:{ kicker:"合作方 / 推荐订阅", title:"每月项目推荐",
     lead:"告诉我们你在找什么。我们每月梳理一遍库里新增和更新的项目,把符合你要求的用邮件发给你——不管开发者有没有主动联系过你。",
     free:"该服务目前对所有已认证合作方<b>免费开放</b>(早期合作方权益)。",
     poweredBy:"由 SRY Interactive 出品 ↗",
@@ -155,7 +119,7 @@ const I18N = {
     lockedDev:"这是合作方功能,你当前是开发者身份。",
     lockedPending:"你的合作方资料还在审核中,通过认证后即可在这里设置推荐偏好。",
     err:"保存失败,请重试。" },
-  ko:{ kicker:"파트너 // 추천 구독", title:"월간 프로젝트 추천",
+  ko:{ kicker:"파트너 / 추천 구독", title:"월간 프로젝트 추천",
     lead:"찾으시는 조건을 알려주세요. 매월 신규·업데이트된 프로젝트를 검토해 조건에 맞는 게임을 메일로 보내드립니다. 개발자의 연락 여부와 무관합니다.",
     free:"이 서비스는 현재 인증된 모든 파트너에게 <b>무료로 제공</b>됩니다(얼리 파트너 혜택).",
     poweredBy:"SRY Interactive 제공 ↗",
@@ -171,7 +135,7 @@ const I18N = {
 };
 
 const $ = (s)=>document.querySelector(s);
-let lang = localStorage.getItem("sry_lang") || "en";
+let lang = SryNav.language;
 let selGenres = [], selRegions = [];
 const fundingForm=SryMatch.mount($('#preferences-funding'),'prefs',lang);
 function T(){ return I18N[lang]; }
@@ -186,7 +150,11 @@ function chips(el, list, labels, selected){
       if(list===REGIONS)selected.splice(0,selected.length,...SryMatch.selectRegion(selected,v));
       else if(selected.includes(v))selected.splice(selected.indexOf(v),1);
       else selected.push(v);
-      chips(el,list,labels,selected);
+      for(const [i,option] of Array.from(el.children).entries()){
+        const on=selected.includes(list[i]);
+        option.classList.toggle('on',on);
+        option.setAttribute('aria-pressed',on);
+      }
     };
     el.appendChild(b);
   });
@@ -194,11 +162,10 @@ function chips(el, list, labels, selected){
 
 function render(){
   document.body.setAttribute("lang",lang);
-  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
   const t=T();
   $("#kicker").textContent=t.kicker; $("#title").textContent=t.title;
   $("#lead").textContent=t.lead; $("#freenote").innerHTML=t.free;
-  $("#poweredby").textContent=t.poweredBy; $("#back").textContent=t.back;
+  $("#back").textContent=t.back;
   $("#q1").textContent=t.q1; $("#q1n").textContent=t.q1n;
   $("#q2").textContent=t.q2; $("#q2n").textContent=t.q2n;
   fundingForm.language(lang);
@@ -208,10 +175,7 @@ function render(){
   chips($("#regions"), REGIONS, REGION_L, selRegions);
 }
 
-$("#lang").addEventListener("click",(e)=>{
-  const b=e.target.closest("button"); if(!b) return;
-  lang=b.dataset.l; localStorage.setItem("sry_lang",lang); render();
-});
+SryNav.onLanguage(next=>{lang=next;render();});
 
 $("#save").onclick = async ()=>{
   const t=T(), m=$("#msg"); m.style.display="none";
@@ -232,6 +196,7 @@ $("#save").onclick = async ()=>{
   render();
   try{
     const r=await fetch("/api/profile/me"); const d=await r.json();
+    SryNav.viewer(d);
     if(!d.ok){ $("#locked").innerHTML=T().lockedGuest; $("#locked").style.display="block"; return; }
     if(d.role!=="partner"){ $("#locked").textContent=T().lockedDev; $("#locked").style.display="block"; return; }
     if(d.status!=="verified"){ $("#locked").textContent=T().lockedPending; $("#locked").style.display="block"; return; }

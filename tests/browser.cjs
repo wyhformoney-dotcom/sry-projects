@@ -30,6 +30,9 @@ await page.evaluate(()=>{selStage=['Demo'];selGenres=['Adventure'];selPlatforms=
 await page.locator('#terms-agree').check();await page.locator('#submit').click();await page.waitForFunction(()=>document.querySelector('#msg').classList.contains('ok'));
 assert.equal(submitted.source_language,'zh');assert.equal(submitted.t_en,'');assert.equal(submitted.t_zh,'只有中文名的测试游戏');assert.equal(submitted.d_source,'中文简介');
 await page.goto('http://127.0.0.1:8811/game.html?id=a-quoted-developers-game');
+// The game page inherits Korean from the questionnaire. The sample overview is in English.
+assert.equal(await page.getAttribute('#lang [data-l=ko]','aria-pressed'),'true');
+await page.click('#lang [data-l=en]');
 // Use the same slug computation the app uses, including punctuation.
 await page.evaluate((name)=>{GAME={...GAME,...{t_en:name,full_en:'## Features\n\nA short intro.\n\n- First\n- **Second**',screenshots:[],cover:'/images/studiologo.png'}};media=buildMedia(GAME);render();},name);
 assert.equal(await page.locator('.overview li').count(),2);

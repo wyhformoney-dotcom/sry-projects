@@ -1,0 +1,93 @@
+/* Shared questionnaire surfaces, controls and actions */
+body .wrap{width:min(760px,100% - 2 * var(--gutter));max-width:none;margin:auto;padding-inline:0}
+body[data-page=login] .wrap{width:min(470px,100% - 2 * var(--gutter))}
+body[data-page=profile] .wrap,body[data-page=submit-game]:has(#form[data-open]) .wrap{width:min(1060px,100% - 2 * var(--gutter))}
+.wrap .card{padding:28px 32px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.wrap :is(input:not([type=checkbox],[type=file]),select,textarea),dialog.match-modal :is(input,select,textarea){
+  display:block;width:100%;max-width:100%;min-height:48px;color:var(--ink);background:var(--input);
+  border:1px solid var(--edge);border-radius:var(--control);padding:11px 14px;
+  font:400 16px/1.5 var(--sans);outline:none;color-scheme:dark
+}
+.wrap input.code{font-size:23px;font-weight:700}
+.wrap :is(input,textarea)::placeholder{color:var(--ink-faint);opacity:1}
+.wrap textarea{resize:vertical;min-height:100px}
+.wrap :is(input:not([type=checkbox],[type=file]),textarea,select):focus,dialog.match-modal :is(input,select,textarea):focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px #c2f65c17
+}
+.wrap :is(.btn,.parsebtn),.fmodal .fbtn,.match-actions button:last-child{
+  background:var(--accent);color:var(--accent-ink);font:700 16px/1.4 var(--sans);letter-spacing:0;
+  text-transform:none;min-height:48px;border:0;border-radius:var(--control);box-shadow:none
+}
+.wrap :is(.btn,.parsebtn):hover:not(:disabled,.ghost),.match-actions button:last-child:hover{background:#d1ff7c}
+.wrap .btn.ghost{background:transparent;color:var(--body);border:1px solid var(--edge)}
+.wrap :is(.f>label,.step label,.role .rt){font:600 16px/1.5 var(--sans);letter-spacing:0;text-transform:none}
+.wrap :is(.msg,.rolehint,.hint,.role .rd,.sub,.notice,.termsrow,.lead,.cnt,.guidelines){font:400 14px/1.65 var(--sans);letter-spacing:0}
+.wrap .cnt{font-size:13px;font-variant-numeric:tabular-nums}
+.wrap .chips{display:flex;flex-wrap:wrap;gap:9px}
+.wrap .locked{font-size:16px;padding:36px 16px;background:var(--panel);border-radius:var(--radius);border:1px solid var(--line)}
+.wrap :is(.freenote,.guidelines,.overview-tips,.steambox,.deepbox,.rolehint){
+  background:#181e18;border:1px solid #3a4a30;border-radius:12px;color:var(--ink-dim);box-shadow:none;font-size:14px
+}
+.wrap .guidelines strong,.wrap .sb-title{font-size:17px;font-weight:700}
+.wrap .guidelines a{font-size:14px}
+.wrap .f:first-child>label,.wrap .guidelines:first-child{margin-top:0}
+.wrap #switchrole{display:inline-block;font-size:14px;font-weight:500;color:var(--accent);margin:-12px 0 22px}
+#switchrole:hover{text-decoration:underline;text-underline-offset:4px}
+.wrap #content-language{width:auto}
+.wrap .steambox{background:var(--panel2);border-color:var(--line);padding:20px}
+.wrap .steamrow input{background:var(--panel)}
+.wrap .lp .cap{font-size:13px}
+.wrap .lp .pic.up .u2{display:none}
+.wrap .lp.sel .pic{box-shadow:none}
+.wrap .shot .rm{width:30px;height:30px;background:#14171cde;color:var(--ink);font-size:14px}
+.wrap .coverup,.wrap .shot:not(.has){width:100%;border-color:var(--edge);color:var(--accent);font-size:26px}
+.wrap .coverup:hover,.wrap .shot:hover{border-color:var(--accent)}
+.wrap .coverup{max-width:460px}
+.wrap #form .sec{margin-top:36px;border-top:1px solid var(--line);padding-top:30px;scroll-margin-top:10px}
+.wrap #form .sec .rule{display:none}
+.wrap #form .sec .st{font-size:22px;font-weight:700}
+.wrap #form .sec .num{background:var(--tint);color:var(--accent);border-radius:8px;padding:5px 10px;font-size:14px}
+.wrap #form[data-open]{display:grid;grid-template-columns:270px minmax(0,1fr);padding:0}
+.submission-nav{border-right:1px solid var(--line);border-radius:var(--radius) 0 0 var(--radius);background:#15181b;padding:30px 18px}
+.submission-nav>div{position:sticky;top:100px;display:grid;gap:10px}
+.submission-nav button{display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink-dim);font-size:15px;font-weight:500;padding:12px;border-radius:var(--control)}
+.submission-nav b{font-size:14px;font-variant-numeric:tabular-nums}
+.submission-nav button:hover{background:var(--panel2)}
+.submission-nav button[aria-current]{background:var(--tint);color:var(--accent)}
+.submission-body{min-width:0;padding:32px 36px}
+.wrap #main{margin-top:24px}
+.wrap .mi{font-size:15px;padding-block:18px}
+.wrap .mi .sub,.wrap .idcard .em{font-size:14px;letter-spacing:0}
+.wrap .mhead{font-size:16px;letter-spacing:0;font-weight:600}
+.wrap .gcard .gname{font-size:15px}
+.wrap .gcard .gpill,.wrap .idcard .pill{font-size:12px;letter-spacing:0}
+.wrap .gcard .featbtn{font-size:13px;min-height:36px;letter-spacing:0}
+.wrap .gamegrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.wrap .meta,.wrap .tabs a{font-size:14px;letter-spacing:0}
+@media(max-width:920px){
+  .wrap #form[data-open]{display:block}
+  .submission-nav{border:0;border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;padding:12px}
+  .submission-nav>div{grid-template-columns:1fr 1fr;gap:4px}
+  .submission-nav button{font-size:14px;gap:8px;padding:10px}
+  .submission-body{padding:24px}
+}
+@media(max-width:600px){
+  body .wrap,body[data-page=profile] .wrap,body[data-page=submit-game]:has(#form[data-open]) .wrap{width:calc(100% - 28px);padding-bottom:44px}
+  .wrap .card,.submission-body{padding:20px 16px}
+  .wrap .steambox{padding:15px}
+  .wrap .steamrow{flex-direction:column}
+  .wrap #form .sec .st{font-size:19px}
+  .wrap .logopick{gap:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wrap .lp .pic{width:min(100%,58px);height:auto;aspect-ratio:1}
+  .wrap .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .submission-nav button{font-size:13px;padding:8px;gap:6px;min-height:42px}
+  .wrap .gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrap .gi,.wrap .ci{flex-wrap:wrap}
+}
+#form .field-error{font-size:14px;color:var(--danger);margin:-18px 0 22px}
+#form .termsrow+.field-error{margin:4px 0 14px}
+#form [aria-invalid=true]{border-color:var(--danger)}
+#form .sec:focus{outline:none}
+.wrap .sb-title{color:var(--ink)}
+.wrap .mi .tx,.wrap .gcard{min-width:0;overflow-wrap:anywhere}
+.wrap .idcard .nm{overflow-wrap:anywhere}

@@ -55,7 +55,7 @@ const base=process.env.MATCHING_BASE_URL||'http://127.0.0.1:8811';
     await p.click('#par-markets button[value=Global]');
     await p.click('#par-markets button[value=Japan]');
     for(const lang of ['ko','en','zh']){
-      await p.selectOption('#lang',lang);
+      await p.click(`#lang [data-l="${lang}"]`);
       await layout('partner '+lang);
       assert.equal(await p.inputValue(max),'180,000');
     }
@@ -121,6 +121,8 @@ const base=process.env.MATCHING_BASE_URL||'http://127.0.0.1:8811';
     assert.equal(game.matching.wishlists,'10k-50k');
     assert.equal(profile.matching.funding.min,50000);
     await visit('account');
+    await p.waitForSelector('[data-matching="17"]');
+    assert.equal(await p.isVisible('#locked'),false);
     await p.click('[data-matching="17"]');
     assert.equal(await p.locator('[data-matching="18"]').count(),0);
     assert.equal(await p.inputValue(min),'25,000');

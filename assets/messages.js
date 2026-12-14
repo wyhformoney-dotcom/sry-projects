@@ -69,7 +69,12 @@
   }
   async function loadInbox(append=false){
     if(loading)return;loading=true;failure=null;renderInbox();
-    try{const data=await api('mine'+(append?'?before='+cursor:''));rows=append?[...rows,...data.rows]:data.rows;unread=data.unread;cursor=data.next_cursor;}
+    try{
+      const data=await api('mine'+(append?'?before='+cursor:''));
+      if(!Array.isArray(data.rows))throw new Error('invalid_response');
+      rows=append?[...rows,...data.rows]:data.rows;
+      unread=data.unread;cursor=data.next_cursor;
+    }
     catch(error){failure=errorText(error);}finally{loading=false;renderInbox();}
   }
   async function readMessage(id){

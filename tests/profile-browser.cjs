@@ -22,7 +22,7 @@ const base = process.env.PROFILE_BASE_URL || 'http://127.0.0.1:8811';
     const width=w=>page.setViewportSize({width:w,height:880});
     async function layout(name){
       for(const lang of ['en','ko','zh']){
-        await page.selectOption('#lang',lang);
+        await page.click(`#lang [data-l="${lang}"]`);
         for(const w of [320,375,390,768,821,1024,1360]){
           await width(w);
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);

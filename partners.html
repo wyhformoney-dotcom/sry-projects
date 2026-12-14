@@ -1,3 +1,4 @@
+<!doctype html>
 <!-- SRY Game Hub — Partners 合作方列表页(公开) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -5,69 +6,30 @@
 <title>Partners · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
-  :root{
-    --bg:#0c0d0a; --panel:#121310; --panel2:#16170f;
-    --line:#2c2e26; --line-soft:#1e1f19;
-    --ink:#e7e7df; --ink-dim:#9a9b92; --ink-faint:#6b6d62;
-    --accent:#c6f24e; --accent-ink:#0c0d0a;
-    --mono:'Space Mono',monospace; --sans:'Archivo',sans-serif; --cjk:'Noto Sans SC',sans-serif; --kr:'Noto Sans KR',sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  a{text-decoration:none;color:inherit;}
-  body{
-    background:var(--bg); color:var(--ink); font-family:var(--sans);
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:46px 46px; -webkit-font-smoothing:antialiased; min-height:100vh;
-  }
-  body[lang="zh"] .cjk-swap{ font-family:var(--cjk); }
-  body[lang="ko"] .cjk-swap{ font-family:var(--kr); }
-
-  .nav{ display:flex; align-items:center; gap:22px; padding:16px 28px; border-bottom:1px solid var(--line-soft); }
-  .brand{ display:flex; flex-direction:column; justify-content:center; gap:2px; }
-  .logo{ display:flex; align-items:center; gap:9px; font-family:var(--sans); font-weight:900; font-size:17px; letter-spacing:-.01em; }
-  .logo .mark{ width:11px; height:11px; background:var(--accent); display:inline-block; }
-  .logo b{ color:var(--ink-dim); font-weight:700; } .logo .hub{ color:#fff; }
-  .poweredby{ font-family:var(--mono); font-size:9.5px; letter-spacing:.03em; color:var(--ink-faint); transition:color .15s; padding-left:20px; }
-  .poweredby:hover{ color:var(--accent); }
-  .nav-links{ display:flex; align-items:center; gap:4px; }
-  .nav-links a{ position:relative; font-size:13px; color:var(--ink-dim); padding:8px 12px; }
-  .nav-links a:hover{ color:#fff; }
-  .nav-links a.active{ color:#fff; }
-  .nav-links a.active::after{ content:""; position:absolute; left:12px; right:12px; bottom:2px; height:2px; background:var(--accent); }
-  .nav-links a.soon{ cursor:default; color:var(--ink-faint); }
-  .nav-links .soon-tag{ font-family:var(--mono); font-size:8.5px; color:var(--accent); border:1px solid var(--line); border-radius:4px; padding:1px 5px; margin-left:5px; letter-spacing:.1em; vertical-align:2px; }
-  .nav-spacer{ flex:1; }
-  .lang{ display:flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
-  .lang button{ font-family:var(--mono); font-size:11px; padding:6px 11px; background:transparent; color:var(--ink-dim); border:none; cursor:pointer; }
-  .lang button.on{ background:var(--accent); color:var(--accent-ink); font-weight:700; }
-  .acct{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:7px 12px; border:1px solid var(--line); border-radius:7px; color:var(--ink-dim); white-space:nowrap; }
-  .acct:hover{ color:var(--accent); border-color:var(--accent); }
-  @media (max-width:640px){ .nav-links{ display:none; } }
-
   .wrap{ max-width:1060px; margin:0 auto; padding:44px 24px 90px; }
-  .kicker{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
+  .kicker{ font-family:var(--sans); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
   h1{ font-size:32px; font-weight:900; letter-spacing:-.02em; margin-bottom:8px; }
   .lead{ color:var(--ink-dim); font-size:14px; line-height:1.6; margin-bottom:26px; max-width:640px; }
   .lead a{ color:var(--accent); }
 
-  .soonhero{ text-align:center; padding:90px 20px 70px; }
-  .soonbig{ font-family:var(--mono); font-size:34px; font-weight:700; letter-spacing:.3em; color:var(--accent); margin-bottom:18px; }
+  .soonhero{ text-align:center; padding:64px 20px; background:var(--panel); border:1px solid var(--line);border-radius:var(--radius); }
+  .soonbig{ font-family:var(--sans); font-size:24px; font-weight:700; letter-spacing:-.02em; color:var(--accent); margin-bottom:18px; }
   .soontext{ color:var(--ink-dim); font-size:14px; line-height:1.8; max-width:460px; margin:0 auto; }
   .filters{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:26px; }
-  .fchip{ font-family:var(--mono); font-size:11.5px; padding:8px 14px; border:1px solid var(--line); border-radius:20px;
+  .fchip{ font-family:var(--sans); font-size:14px; padding:8px 14px; border:1px solid var(--line); border-radius:20px;
     background:transparent; color:var(--ink-dim); cursor:pointer; }
   .fchip.on{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
   .fsel{ max-width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:20px; color:var(--ink-dim);
-    font-family:var(--mono); font-size:11.5px; padding:8px 14px; outline:none; appearance:none; cursor:pointer; }
+    font-family:var(--sans); font-size:14px; padding:8px 14px; outline:none; appearance:none; cursor:pointer; }
 
   .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:16px; }
   .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:13px; transition:border .15s; }
   .card{ cursor:pointer; overflow-wrap:anywhere; }
   .card:hover{ border-color:var(--accent); }
-  .viewbtn{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); }
+  .viewbtn{ font-family:var(--sans); font-size:13px; color:var(--ink-faint); }
   .card:hover .viewbtn{ color:var(--accent); }
   .chead{ display:flex; gap:14px; align-items:center; }
   .clogo{ width:52px; height:52px; border-radius:10px; background:var(--panel2); border:1px solid var(--line);
@@ -75,16 +37,16 @@
   .clogo img{ width:100%; height:100%; object-fit:cover; }
   .cname{ font-weight:800; font-size:16.5px; line-height:1.3; }
   .ckinds{ display:flex; gap:6px; flex-wrap:wrap; }
-  .kpill{ font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.06em; padding:4px 10px;
+  .kpill{ font-family:var(--sans); font-size:10px; font-weight:700; letter-spacing:.06em; padding:4px 10px;
     border-radius:12px; background:var(--accent); color:var(--accent-ink); }
   .kpill.inv{ background:transparent; color:var(--accent); border:1px solid var(--accent); }
   .cintro{ font-size:13px; line-height:1.65; color:var(--ink-dim);
     display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer; }
   .cintro.open{ -webkit-line-clamp:unset; }
   .clinks{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:auto; padding-top:12px; border-top:1px solid var(--line-soft); }
-  .clinks a{ font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--ink-dim); }
+  .clinks a{ font-family:var(--sans); font-size:11px; letter-spacing:.05em; color:var(--ink-dim); }
   .clinks a:hover{ color:var(--accent); }
-  .rbadge{ margin-left:auto; font-family:var(--mono); font-size:10.5px; color:var(--ink-dim);
+  .rbadge{ margin-left:auto; font-family:var(--sans); font-size:13px; color:var(--ink-dim);
     border:1px solid var(--line); border-radius:6px; padding:4px 9px; white-space:nowrap; }
 
   .empty{ text-align:center; color:var(--ink-faint); padding:70px 0; font-size:14px; line-height:1.8; }
@@ -94,40 +56,27 @@
   .cta-strip .tx{ flex:1; min-width:220px; }
   .cta-strip .t1{ font-weight:800; font-size:15px; }
   .cta-strip .t2{ font-size:12.5px; color:var(--ink-dim); margin-top:4px; line-height:1.5; }
-  .cta-strip a{ font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.06em; padding:11px 20px;
+  .cta-strip a{ font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.06em; padding:11px 20px;
     border-radius:8px; background:var(--accent); color:var(--accent-ink); white-space:nowrap; }
   .cmodal-mask{ position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; display:none; align-items:center; justify-content:center; padding:20px; }
   .cmodal{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; max-width:420px; width:100%; }
   .cmodal .ct{ font-weight:900; font-size:17px; margin-bottom:6px; }
   .cmodal .cn{ font-size:13px; color:var(--ink-dim); margin-bottom:16px; }
-  .cmodal .cbox{ background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:14px; font-family:var(--mono); font-size:14px; word-break:break-all; display:flex; align-items:center; gap:10px; }
+  .cmodal .cbox{ background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:14px; font-family:var(--sans); font-size:14px; word-break:break-all; display:flex; align-items:center; gap:10px; }
   .cmodal .cbox a{ color:var(--accent); flex:1; }
-  .cmodal .copybtn{ background:transparent; border:1px solid var(--line); border-radius:6px; color:var(--ink-dim); font-family:var(--mono); font-size:10.5px; padding:6px 10px; cursor:pointer; }
+  .cmodal .copybtn{ background:transparent; border:1px solid var(--line); border-radius:6px; color:var(--ink-dim); font-family:var(--sans); font-size:13px; padding:6px 10px; cursor:pointer; }
   .cmodal .copybtn:hover{ border-color:var(--accent); color:var(--accent); }
-  .cmodal .cq{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); margin-top:14px; }
-  .cmodal .cclose{ margin-top:16px; width:100%; padding:11px 0; background:var(--accent); color:var(--accent-ink); border:none; border-radius:8px; font-family:var(--mono); font-weight:700; font-size:12px; letter-spacing:.08em; cursor:pointer; }
-  .getbtn{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.05em; padding:8px 13px; border-radius:7px;
+  .cmodal .cq{ font-family:var(--sans); font-size:11px; color:var(--ink-faint); margin-top:14px; }
+  .cmodal .cclose{ margin-top:16px; width:100%; padding:11px 0; background:var(--accent); color:var(--accent-ink); border:none; border-radius:8px; font-family:var(--sans); font-weight:700; font-size:12px; letter-spacing:.08em; cursor:pointer; }
+  .getbtn{ font-family:var(--sans); font-size:11px; font-weight:700; letter-spacing:.05em; padding:8px 13px; border-radius:7px;
     background:var(--accent); color:var(--accent-ink); border:none; cursor:pointer; }
 </style>
-<link rel="stylesheet" href="/assets/navigation.css">
 <script src="/assets/catalog.js"></script>
 
-<nav class="nav">
-  <div class="brand">
-    <a class="logo" href="/"><span class="mark"></span><b>SRY</b> <span class="hub">GAME HUB</span></a>
-    <a class="poweredby" id="poweredby" href="https://sryinteractive.com" target="_blank" rel="noopener">powered by SRY Interactive ↗</a>
-  </div>
-  <div class="nav-links">
-    <a href="/" id="nl-projects">Projects</a>
-    <a href="/partners.html" class="active" id="nl-partners">Partners</a>
-    <a class="soon" id="nl-events">Events<span class="soon-tag">SOON</span></a>
-  </div>
-  <div class="nav-spacer"></div>
-  <div class="lang" id="lang">
-    <button data-l="en" class="on">EN</button><button data-l="zh">中文</button><button data-l="ko">한국어</button>
-  </div>
-  <a class="acct" id="acct" href="/login.html">Sign In</a>
-</nav>
+<link rel="stylesheet" href="/assets/navigation.css">
+<link rel="stylesheet" href="/assets/catalog.css">
+<nav class="nav" data-page="partners"></nav>
+<script src="/assets/navigation.js"></script>
 
 <div class="wrap">
   <div class="kicker" id="kicker"></div>
@@ -135,7 +84,7 @@
   <p class="lead cjk-swap" id="lead"></p>
 
   <div class="soonhero" id="soonhero" style="display:none">
-    <div class="soonbig">COMING SOON</div>
+    <h2 class="soonbig"></h2>
     <p class="soontext cjk-swap" id="soontext"></p>
   </div>
 
@@ -168,7 +117,7 @@ function logoSrc(v){ return (typeof v==="string"&&v.startsWith("preset:")) ? "da
 const flagOf = (cc)=>/^[A-Z]{2}$/.test(cc||"") ? String.fromCodePoint(...[...cc].map(c=>0x1F1A5+c.charCodeAt(0))) : "";
 
 const I18N = {
-  en:{ kicker:"NETWORK // PARTNERS", title:"Partners", nlProjects:"Projects", nlPartners:"Partners",
+  en:{ kicker:"NETWORK / PARTNERS", title:"Partners", nlProjects:"Projects", nlPartners:"Partners",
     poweredBy:"powered by SRY Interactive ↗", lead:"Verified publishers and investors in the SRY network. Every partner here has passed our verification.",
     fAll:"ALL", fPub:"PUBLISHING", fInv:"INVESTMENT", fRegionAll:"ALL REGIONS",
     empty:"No partners match the filters yet.", soon:"We are verifying our first batch of publishers and investors. The partner directory will open soon — developers who list games now will be first in line.",
@@ -179,18 +128,18 @@ const I18N = {
     cmOver:(u,q)=>`Monthly limit reached (${u}/${q}). Your quota resets on the 1st of next month.`,
     cmClose:"CLOSE", cmCopied:"COPIED ✓",
     genreLabel:(g)=>g, marketOf:(m)=>MARKET_L.en[m]||m },
-  zh:{ kicker:"网络 // 合作方", title:"合作发行商与投资方", nlProjects:"项目", nlPartners:"合作发行商",
+  zh:{ kicker:"网络 / 合作方", title:"合作发行商与投资方", nlProjects:"项目", nlPartners:"合作发行商",
     poweredBy:"由 SRY Interactive 出品 ↗", lead:"SRY 网络中经过认证的发行商与投资方,每一家都通过了我们的资质审核。",
     fAll:"全部", fPub:"发行", fInv:"投资", fRegionAll:"全部地区",
-    empty:"当前筛选下暂无合作方。", soon:"我们正在认证首批发行商与投资方,合作方名录即将开放。现在提交游戏的开发者,将最先被他们看到。",
-    cta1:"你是发行商或投资方?", cta2:"加入网络、完成认证,与独立开发者建立联系。",
+    empty:"当前筛选下暂无合作方。", soon:"首批发行商与投资方正在认证中。开发者现在就可以提交游戏，供通过认证的合作方查看。",
+    cta1:"你是发行商或投资方?", cta2:"完成认证，与独立开发者建立联系。",
     ctabtn:"成为合作方 →", signin:"登录", getContact:"获取联系方式", viewDetail:"查看详情 →",
     cmTitle:"合作方联系方式", cmAlready:"(此前已解锁,不占额度)",
     cmQuota:(u,q)=>`本月已解锁 ${u}/${q} 个联系人,每月 1 日重置。`,
     cmOver:(u,q)=>`本月额度已用完(${u}/${q}),下月 1 日重置。`,
     cmClose:"关闭", cmCopied:"已复制 ✓",
     genreLabel:(g)=>GENRE_ZH[g]||g, marketOf:(m)=>MARKET_L.zh[m]||m },
-  ko:{ kicker:"네트워크 // 파트너", title:"파트너", nlProjects:"프로젝트", nlPartners:"파트너",
+  ko:{ kicker:"네트워크 / 파트너", title:"파트너", nlProjects:"프로젝트", nlPartners:"파트너",
     poweredBy:"SRY Interactive 제공 ↗", lead:"SRY 네트워크의 인증된 퍼블리셔와 투자자입니다. 모든 파트너는 자격 심사를 통과했습니다.",
     fAll:"전체", fPub:"퍼블리싱", fInv:"투자", fRegionAll:"모든 지역",
     empty:"필터에 해당하는 파트너가 없습니다.", soon:"첫 번째 퍼블리셔·투자자를 인증하는 중입니다. 파트너 디렉터리가 곧 열립니다. 지금 게임을 등록하는 개발자가 가장 먼저 노출됩니다.",
@@ -204,7 +153,7 @@ const I18N = {
 };
 
 const $ = (s)=>document.querySelector(s);
-let lang = localStorage.getItem("sry_lang") || "en";
+let lang = SryNav.language;
 let rows = [], fKind = "all", fRegion = "all";
 let regionName = (cc)=>cc;
 
@@ -230,7 +179,7 @@ function cardHtml(r){
     SrySafety.web(r.website) ? `<a href="${esc(SrySafety.web(r.website))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">WEBSITE ↗</a>` : "",
     SrySafety.web(r.steam_url) ? `<a href="${esc(SrySafety.web(r.steam_url))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">STEAM ↗</a>` : "",
   ].filter(Boolean).join("");
-  return `<div class="card" onclick="location.href='/partner.html?id=${r.id}'">
+  return `<div class="card">
     <div class="chead">
       <div class="clogo">${r.logo?`<img src="${esc(logoSrc(r.logo))}" alt="">`:"▢"}</div>
       <div>
@@ -239,12 +188,13 @@ function cardHtml(r){
     </div>
     <div class="ckinds">${kinds}</div>
     ${intro?`<div class="cintro cjk-swap">${esc(intro)}</div>`:""}
-    <div class="clinks">${links}<span class="viewbtn">${t.viewDetail}</span><span class="rbadge">${flagOf(r.region)} ${esc(regionName(r.region))}</span></div>
+    <div class="clinks">${links}<a class="viewbtn" href="/partner.html?id=${encodeURIComponent(r.id)}" aria-label="${esc(nameOf(r))}">${t.viewDetail}</a><span class="rbadge">${flagOf(r.region)} ${esc(regionName(r.region))}</span></div>
   </div>`;
 }
 
 function renderGrid(){
   if(!rows.length){
+    $(".soonbig").textContent=({en:"Directory coming soon",zh:"合作方名录即将开放",ko:"파트너 목록 공개 예정"})[lang];
     $("#soonhero").style.display="block"; $("#soontext").textContent=T().soon;
     $("#filters").style.display="none"; $("#grid").style.display="none"; $("#empty").style.display="none";
     return;
@@ -271,40 +221,27 @@ function renderRegionFilter(){
 
 function renderText(){
   document.body.setAttribute("lang",lang);
-  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
   buildRegionNames();
   const t = T();
   $("#kicker").textContent=t.kicker; $("#title").textContent=t.title; $("#lead").textContent=t.lead;
-  $("#poweredby").textContent=t.poweredBy; $("#nl-projects").textContent=t.nlProjects; $("#nl-partners").textContent=t.nlPartners;
+
   $("#f-all").textContent=t.fAll; $("#f-pub").textContent=t.fPub; $("#f-inv").textContent=t.fInv;
   $("#cta1").textContent=t.cta1; $("#cta2").textContent=t.cta2; $("#ctabtn").textContent=t.ctabtn;
-  const a=$("#acct"); if(!a.dataset.logged) a.textContent=t.signin;
   renderRegionFilter();
   renderGrid();
 }
 
 document.querySelectorAll(".fchip").forEach(b=>{
+  b.setAttribute('aria-pressed',String(b.classList.contains('on')));
   b.onclick=()=>{ fKind=b.dataset.k;
-    document.querySelectorAll(".fchip").forEach(x=>x.classList.toggle("on",x===b));
+    document.querySelectorAll(".fchip").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});
     renderGrid(); };
 });
 $("#f-region").addEventListener("change",()=>{ fRegion=$("#f-region").value; renderGrid(); });
-$("#lang").addEventListener("click",(e)=>{
-  const b=e.target.closest("button"); if(!b) return;
-  lang=b.dataset.l; localStorage.setItem("sry_lang",lang); renderText();
-});
+SryNav.onLanguage(next=>{lang=next;renderText();});
 
 (async ()=>{
   renderText();
-  // 顶栏账号状态
-  try{
-    const r = await fetch("/api/auth/me"); const d = await r.json();
-    if(d && d.loggedIn && !d.needsRole){
-      const a=$("#acct"); a.dataset.logged="1";
-      a.textContent="▸ "+(d.email||"").split("@")[0].slice(0,14);
-      a.href="/account.html";
-    }
-  }catch(e){}
   // 合作方数据
   try{
     rows = await loadCatalog("/api/partners");

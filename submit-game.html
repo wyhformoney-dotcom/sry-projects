@@ -1,3 +1,4 @@
+<!doctype html>
 <!-- SRY Game Hub — 游戏提交表单(开发者) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -5,49 +6,25 @@
 <title>Submit Your Game · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
-  :root{
-    --bg:#0c0d0a; --panel:#121310; --panel2:#16170f;
-    --line:#2c2e26; --line-soft:#1e1f19;
-    --ink:#e7e7df; --ink-dim:#9a9b92; --ink-faint:#6b6d62;
-    --accent:#c6f24e; --accent-ink:#0c0d0a; --danger:#f26d5b;
-    --mono:'Space Mono',monospace; --sans:'Archivo',sans-serif; --cjk:'Noto Sans SC',sans-serif; --kr:'Noto Sans KR',sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  a{text-decoration:none;color:inherit;}
-  body{
-    background:var(--bg); color:var(--ink); font-family:var(--sans);
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:46px 46px; -webkit-font-smoothing:antialiased; min-height:100vh;
-  }
-  body[lang="zh"] .cjk-swap{ font-family:var(--cjk); }
-  body[lang="ko"] .cjk-swap{ font-family:var(--kr); }
-
-  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--line-soft); }
-  .logo{ display:flex; align-items:center; gap:9px; font-weight:900; font-size:17px; }
-  .logo .mark{ width:11px; height:11px; background:var(--accent); display:inline-block; }
-  .lang{ display:flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
-  .lang button{ font-family:var(--mono); font-size:11px; padding:6px 11px; background:transparent; color:var(--ink-dim); border:none; cursor:pointer; }
-  .lang button.on{ background:var(--accent); color:var(--accent-ink); font-weight:700; }
-
   .wrap{ max-width:600px; margin:0 auto; padding:48px 20px 90px; }
-  .kicker{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
+  .kicker{ font-family:var(--sans); font-size:11px; letter-spacing:.14em; color:var(--accent); margin-bottom:10px; }
   h1{ font-size:28px; font-weight:900; letter-spacing:-.02em; margin-bottom:8px; }
   .lead{ color:var(--ink-dim); font-size:13.5px; line-height:1.6; margin-bottom:24px; }
 
   .card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px 24px 26px; }
   .sec{ display:flex; align-items:center; gap:12px; margin:44px 0 24px; }
-  .sec .num{ font-family:var(--mono); font-size:13px; font-weight:700; color:var(--accent-ink); background:var(--accent); padding:5px 11px; border-radius:5px; }
-  .sec .st{ font-family:var(--mono); font-size:15px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#fff; }
+  .sec .num{ font-family:var(--sans); font-size:13px; font-weight:700; color:var(--accent-ink); background:var(--accent); padding:5px 11px; border-radius:5px; }
+  .sec .st{ font-family:var(--sans); font-size:15px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#fff; }
   .sec .rule{ flex:1; height:1px; background:var(--line-soft); }
 
   .f{ margin-bottom:28px; }
   .f > label{ display:flex; align-items:baseline; gap:9px; font-size:14px; font-weight:800; margin:0 0 5px; }
   label{ display:block; font-size:13px; font-weight:700; margin:0 0 4px; }
   label .req{ color:var(--accent); }
-  label .multi{ font-family:var(--mono); font-size:10px; font-weight:400; color:var(--ink-faint); margin-left:6px; }
+  label .multi{ font-family:var(--sans); font-size:10px; font-weight:400; color:var(--ink-faint); margin-left:6px; }
   .sub{ font-size:11.5px; color:var(--ink-faint); line-height:1.55; margin:0 0 9px; }
   #g3n{ font-size:13px; color:var(--ink-dim); line-height:1.7; }
   .overview-tips{ margin:0 0 14px; padding:12px 18px 12px 34px; border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--panel); color:var(--ink-dim); font-size:13px; line-height:1.7; }
@@ -67,12 +44,12 @@
   input::placeholder, textarea::placeholder{ color:var(--ink-faint); }
   input:focus, textarea:focus{ border-color:var(--accent); }
   textarea{ min-height:110px; resize:vertical; line-height:1.6; }
-  .cnt{ font-family:var(--mono); font-size:10px; color:var(--ink-faint); text-align:right; margin-top:4px; }
+  .cnt{ font-family:var(--sans); font-size:10px; color:var(--ink-faint); text-align:right; margin-top:4px; }
   .row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   @media (max-width:520px){ .row2{ grid-template-columns:1fr; } }
 
   .chips{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chip{ font-family:var(--mono); font-size:11.5px; padding:7px 12px; border:1px solid var(--line); border-radius:20px;
+  .chip{ font-family:var(--sans); font-size:11.5px; padding:7px 12px; border:1px solid var(--line); border-radius:20px;
     background:transparent; color:var(--ink-dim); cursor:pointer; transition:all .12s; }
   .chip.on{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
 
@@ -97,10 +74,10 @@
     display:flex; align-items:center; justify-content:center; overflow:hidden; transition:border .15s; }
   .lp .pic img, .lp .pic svg{ width:100%; height:100%; object-fit:cover; }
   .lp.sel .pic{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
-  .lp .cap{ font-family:var(--mono); font-size:9.5px; letter-spacing:.04em; color:var(--ink-faint); text-align:center; }
+  .lp .cap{ font-family:var(--sans); font-size:9.5px; letter-spacing:.04em; color:var(--ink-faint); text-align:center; }
   .lp.sel .cap{ color:var(--accent); }
   .lp .pic.up{ color:var(--ink-faint); font-size:20px; flex-direction:column; }
-  .lp .pic.up .u2{ font-family:var(--mono); font-size:8px; margin-top:2px; }
+  .lp .pic.up .u2{ font-family:var(--sans); font-size:8px; margin-top:2px; }
   .steambox{ margin:22px 0 6px; padding:18px; border:1px solid var(--accent); border-radius:12px;
     background:linear-gradient(180deg, rgba(198,242,78,.08), rgba(198,242,78,.02));
     box-shadow:0 0 24px rgba(198,242,78,.07); }
@@ -108,18 +85,18 @@
   .steamrow{ display:flex; gap:10px; }
   .steamrow input{ flex:1; }
   .parsebtn{ flex:none; padding:0 24px; border:none; border-radius:8px; cursor:pointer;
-    background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-weight:700; font-size:12.5px; letter-spacing:.08em; white-space:nowrap;
+    background:var(--accent); color:var(--accent-ink); font-family:var(--sans); font-weight:700; font-size:12.5px; letter-spacing:.08em; white-space:nowrap;
     box-shadow:0 0 14px rgba(198,242,78,.35); }
   .parsebtn:hover{ filter:brightness(1.06); }
   .parsebtn:disabled{ opacity:.5; cursor:default; box-shadow:none; }
   #gate-email, #gate-code{ width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:8px;
-    color:var(--ink); font-size:14px; padding:12px 13px; outline:none; font-family:var(--mono); }
+    color:var(--ink); font-size:14px; padding:12px 13px; outline:none; font-family:var(--sans); }
   #gate-email:focus, #gate-code:focus{ border-color:var(--accent); }
   .deepbox{ margin:26px 0 6px; border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--panel2); }
   .deeprow{ display:flex !important; align-items:center; gap:10px; font-size:13.5px; font-weight:700; cursor:pointer; margin:0 !important; }
   .deeprow input{ width:16px; height:16px; accent-color:var(--accent); cursor:pointer; flex:none; }
   .qmark{ flex:none; width:18px; height:18px; border-radius:50%; border:1px solid var(--ink-faint); background:transparent;
-    color:var(--ink-faint); font-family:var(--mono); font-size:11px; line-height:1; cursor:pointer; padding:0; }
+    color:var(--ink-faint); font-family:var(--sans); font-size:11px; line-height:1; cursor:pointer; padding:0; }
   .qmark:hover{ border-color:var(--accent); color:var(--accent); }
   .deephint{ font-size:12px; color:var(--ink-dim); line-height:1.75; margin:11px 0 0; padding-top:11px; border-top:1px solid var(--line); }
   .guidelines{ margin:22px 0 0; padding:14px 16px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; background:var(--panel2); font-size:12.5px; line-height:1.65; color:var(--ink-dim); }
@@ -127,18 +104,18 @@
   .guidelines ul{ padding-left:18px; }
   .guidelines li{ margin:4px 0; }
   .guidelines li::marker{ color:var(--accent); }
-  .guidelines a{ display:inline-block; margin-top:6px; color:var(--accent); font-family:var(--mono); font-size:11px; }
+  .guidelines a{ display:inline-block; margin-top:6px; color:var(--accent); font-family:var(--sans); font-size:11px; }
   .termsrow{ display:flex !important; align-items:flex-start; gap:10px; margin:18px 0 6px !important; font-size:13px; font-weight:500; line-height:1.6; cursor:pointer; }
   .termsrow input{ width:16px; height:16px; margin-top:2px; accent-color:var(--accent); cursor:pointer; flex:none; }
   .termsrow a{ color:var(--accent); text-decoration:underline; }
   .btn{ width:100%; margin-top:8px; padding:14px 0; border:none; border-radius:8px; cursor:pointer;
-    background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-weight:700; font-size:13px;
+    background:var(--accent); color:var(--accent-ink); font-family:var(--sans); font-weight:700; font-size:13px;
     letter-spacing:.08em; text-transform:uppercase; }
   .btn:disabled{ opacity:.45; cursor:default; }
   .msg{ font-size:12.5px; margin-top:12px; display:none; }
   .msg.err{ display:block; color:var(--danger); }
   .msg.ok{ display:block; color:var(--accent); }
-  .back{ display:inline-block; margin-top:22px; font-family:var(--mono); font-size:11.5px; color:var(--ink-dim); }
+  .back{ display:inline-block; margin-top:22px; font-family:var(--sans); font-size:11.5px; color:var(--ink-dim); }
   .back:hover{ color:var(--accent); }
   .locked{ text-align:center; padding:60px 10px; display:none; }
   .locked p{ color:var(--ink-dim); font-size:13.5px; line-height:1.8; }
@@ -153,52 +130,53 @@
 <script src="/assets/description.js"></script>
 <script src="/assets/terms.js"></script>
 
-<nav class="nav">
-  <a class="logo" href="/"><span class="mark"></span>SRY GAME HUB</a>
-  <div class="lang" id="lang">
-    <button data-l="en" class="on">EN</button><button data-l="zh">中文</button><button data-l="ko">한국어</button>
-  </div>
-</nav>
+<link rel="stylesheet" href="/assets/navigation.css">
+<link rel="stylesheet" href="/assets/matching.css">
+<link rel="stylesheet" href="/assets/forms.css">
+<nav class="nav" data-page="submit-game"></nav>
+<script src="/assets/navigation.js"></script>
 
 <div class="wrap">
-  <div class="kicker" id="kicker">DEVELOPER // SUBMIT GAME</div>
+  <div class="kicker" id="kicker">DEVELOPER / SUBMIT GAME</div>
   <h1 id="title"></h1>
   <p class="lead cjk-swap" id="lead"></p>
-  <a href="/login.html?pick=1" id="switchrole" style="display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--accent);border:1px solid var(--accent);background:rgba(198,242,78,.07);border-radius:7px;padding:7px 12px;margin-bottom:20px"></a>
+  <a href="/login.html?pick=1" id="switchrole"></a>
 
   <div class="locked" id="locked"><p class="cjk-swap" id="locked-text"></p></div>
 
   <!-- 邮箱验证:未登录开发者上来先过这一步,验证即自动建号 -->
   <div class="card" id="gate" style="display:none;padding:24px">
     <div class="f" style="margin-bottom:0">
-      <label><span id="ge1"></span> <span class="req">*</span></label>
+      <label for="gate-email"><span id="ge1"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="ge1n"></p>
       <input type="email" id="gate-email" autocomplete="email" placeholder="you@studio.com">
       <div id="gate-coderow" style="display:none;margin-top:12px">
-        <label><span id="ge2"></span> <span class="req">*</span></label>
-        <input type="text" id="gate-code" inputmode="numeric" maxlength="6" style="letter-spacing:8px;text-align:center;font-family:var(--mono);font-size:20px">
+        <label for="gate-code"><span id="ge2"></span> <span class="req">*</span></label>
+        <input type="text" id="gate-code" inputmode="numeric" maxlength="6" style="letter-spacing:8px;text-align:center;font-family:var(--sans);font-size:20px">
       </div>
       <button class="btn" id="gate-btn"></button>
       <button class="btn" id="gate-resend" style="display:none;background:transparent;color:var(--ink-dim);border:1px solid var(--line);margin-top:10px"></button>
-      <div class="msg" id="gate-msg"></div>
+      <div class="msg" id="gate-msg" role="status"></div>
       <p class="sub cjk-swap" id="gate-hint" style="margin-top:14px"></p>
     </div>
   </div>
 
   <div class="card" id="form">
+    <nav class="submission-nav" aria-labelledby="title"><div id="section-links"></div></nav>
+    <div class="submission-body">
     <div class="guidelines cjk-swap" id="guidelines"></div>
     <div class="steambox">
       <div class="sb-title cjk-swap" id="g9"></div>
       <p class="sub cjk-swap" id="g9n" style="margin-bottom:12px"></p>
       <div class="steamrow">
-        <input type="url" id="steam" placeholder="https://store.steampowered.com/app/...">
+        <input type="url" id="steam" aria-labelledby="g9" placeholder="https://store.steampowered.com/app/...">
         <button type="button" class="parsebtn" id="steambtn"></button>
       </div>
       <div class="msg" id="steammsg"></div>
     </div>
 
-    <div class="sec"><span class="num">01</span><span class="st" id="s0"></span><span class="rule"></span></div>
-    <div class="f"><label><span id="w1"></span> <span class="req">*</span></label>
+    <div class="sec" role="heading" aria-level="2" tabindex="-1"><span class="num">01</span><span class="st" id="s0"></span><span class="rule"></span></div>
+    <div class="f"><label for="studio"><span id="w1"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="w1n"></p>
       <input type="text" id="studio" maxlength="120"></div>
     <div class="f"><label id="w2"></label>
@@ -206,7 +184,7 @@
       <div class="logopick" id="studio-logopick"></div>
       <input type="file" id="studio-logofile" accept="image/jpeg,image/png,image/webp" hidden></div>
 
-    <div class="f"><label><span id="g1"></span> <span class="req">*</span></label>
+    <div class="f"><label for="t-en"><span id="g1"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="g1n"></p>
       <div id="tp"><input type="text" id="t-en" maxlength="120"></div>
       <div class="row2" style="margin-top:8px" id="to">
@@ -224,12 +202,12 @@
     <div class="f"><label><span id="g6"></span> <span class="req">*</span><span class="multi" id="g6m"></span></label>
       <div class="chips" id="platforms"></div></div>
 
-    <div class="sec"><span class="num">02</span><span class="st" id="s1"></span><span class="rule"></span></div>
+    <div class="sec" role="heading" aria-level="2" tabindex="-1"><span class="num">02</span><span class="st" id="s1"></span><span class="rule"></span></div>
     <div class="f"><label for="content-language" id="content-language-label"></label>
-      <select id="content-language" style="padding:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px"><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option></select>
+      <select id="content-language"><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option></select>
       <p class="sub cjk-swap" id="translation-hint"></p>
     </div>
-    <div class="f"><label><span id="g2"></span></label>
+    <div class="f"><label for="d-en"><span id="g2"></span></label>
       <p class="sub cjk-swap" id="g2n"></p>
       <input type="text" id="d-en" maxlength="300">
       <div class="cnt"><span id="d-cnt">0</span>/300</div></div>
@@ -243,7 +221,7 @@
       <div id="description-preview" class="description-preview game-description" hidden></div>
       <div class="cnt"><span id="full-cnt">0</span>/500</div></div>
 
-    <div class="sec"><span class="num">03</span><span class="st" id="s2"></span><span class="rule"></span></div>
+    <div class="sec" role="heading" aria-level="2" tabindex="-1"><span class="num">03</span><span class="st" id="s2"></span><span class="rule"></span></div>
     <div class="f"><label><span id="g7"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="g7n"></p>
       <div class="chips" id="market"></div></div>
@@ -251,15 +229,15 @@
       <div class="chips" id="needs"></div></div>
     <div id="game-matching"></div>
 
-    <div class="sec"><span class="num">04</span><span class="st" id="s3"></span><span class="rule"></span></div>
+    <div class="sec" role="heading" aria-level="2" tabindex="-1"><span class="num">04</span><span class="st" id="s3"></span><span class="rule"></span></div>
 
-    <div class="f"><label id="g10"></label>
+    <div class="f"><label for="video" id="g10"></label>
       <p class="sub cjk-swap" id="g10n"></p>
       <input type="url" id="video" placeholder="https://youtube.com/watch?v=..."></div>
 
     <div class="f"><label><span id="g11"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="g11n"></p>
-      <div class="coverup" id="coverbox">+</div>
+      <button type="button" class="coverup" id="coverbox" aria-labelledby="g11">+</button>
       <input type="file" id="coverfile" accept="image/jpeg,image/png,image/webp" hidden></div>
     <div class="f"><label><span id="g12"></span> <span class="req">*</span></label>
       <p class="sub cjk-swap" id="g12n"></p>
@@ -277,13 +255,13 @@
 
     <label class="termsrow cjk-swap"><input type="checkbox" id="terms-agree"><span id="terms-label"></span></label>
     <button class="btn" id="submit"></button>
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="status"></div>
+    </div>
   </div>
 
   <a class="back" href="/" id="back"></a>
 </div>
 
-<link rel="stylesheet" href="/assets/matching.css">
 <script src="/assets/matching.js"></script>
 <script>
 const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Platformer","Shooter","Survival","Horror","Roguelite","Metroidvania","Souls-like","Visual Novel","Card Game","Open World","Narrative","Comedy","Co-op","Multiplayer"];
@@ -306,7 +284,7 @@ const MAX_SHOTS = 5;
 
 const I18N = {
   en:{
-    kicker:"DEVELOPER // SUBMIT GAME", title:"Submit Your Game",
+    kicker:"DEVELOPER / SUBMIT GAME", title:"Submit Your Game",
     lead:"List your game and get discovered by publishers and investors. Once approved, you can reach out directly to the partners you want to work with. Review usually takes 1–2 business days.",
     locked:'Please <a href="/login.html">sign in</a> with a developer account first.',
     lockedRole:'Game submission is for developer accounts. You are signed in as a partner.',
@@ -328,7 +306,7 @@ const I18N = {
     g4:"Development Stage", g5:"Genres", g6:"Platforms", g7:"Target Market",
     g7n:"Where do you want this game to go?",
     g8:"What are you looking for?",
-    g9:"⚡ One-click Auto-fill from Steam", g9n:"Paste your Steam link to fill titles, short pitches, images, studio and basic game details. Write the publisher / investor project overview yourself.",
+    g9:"Import from Steam", g9n:"Paste your Steam link to fill titles, short pitches, images, studio and basic game details. Write the publisher / investor project overview yourself.",
     parse:"AUTO-FILL", parsing:"FETCHING…",
     parseOk:"Steam details filled. Review the genres and stage, then write your project overview for publishers and investors (up to 500 characters).",
     g10:"Trailer / Gameplay Video", g10n:"YouTube, Bilibili or a direct link.",
@@ -348,14 +326,14 @@ const I18N = {
       not_logged_in:"Please sign in first.", invalid_email:"Please enter a valid email.", invalid_input:"Please enter the 6-digit code.", cooldown:"Please wait a moment before requesting another code.", hourly_limit:"Too many codes. Try again in an hour.", wrong_or_expired_code:"Wrong or expired code.", account_suspended:"This account has been suspended. Contact us if you believe this is a mistake.", not_a_developer:"This email is registered as a partner account. Please use a different email to submit games.", studio_required:"Please enter your studio / developer name.", network:"Network error. Please try again.", server:"Server error. Please try again later." }
   },
   zh:{
-    kicker:"开发者 // 提交游戏", title:"提交你的游戏",
-    lead:"展示你的游戏,被发行商和投资人发现。审核通过后,你就能主动联系想合作的发行商与投资方。审核通常 1–2 个工作日。",
+    kicker:"开发者 / 提交游戏", title:"提交你的游戏",
+    lead:"向发行商和投资人展示你的游戏。审核通常需要 1–2 个工作日，通过后即可主动联系合作方。",
     locked:'请先用开发者账号<a href="/login.html">登录</a>。',
     lockedRole:"游戏提交仅面向开发者账号,你当前是合作方身份。",
     s0:"工作室与游戏信息", s1:"项目介绍", s2:"合作与资金需求", s3:"视频与图片",
     w1:"工作室 / 开发商名称", w1n:"显示在游戏卡片上,并会保存到你的账号,下次提交自动带出。",
     w2:"工作室 Logo", w2n:"选一个默认头像,或上传自己的。", lpSolo:"独立开发者", lpTeam:"小团队", lpStudio:"工作室", lpUpload:"上传",
-    switchRole:"想找游戏合作?→ 切换身份", ge1:"你的邮箱", ge1n:"我们会自动为你创建账号,无需密码。填入邮箱即可开始。",
+    switchRole:"切换合作方身份 →", ge1:"你的邮箱", ge1n:"我们会自动为你创建账号,无需密码。填入邮箱即可开始。",
     ge2:"验证码",
     gateSend:"发送验证码", gateVerify:"验证并继续", gateResend:"重新发送", gateSending:"发送中…", gateVerifying:"验证中…",
     gateSent:(e)=>`验证码已发送至 ${e},请查收(注意垃圾邮件)。`,
@@ -370,7 +348,7 @@ const I18N = {
     g4:"开发阶段", g5:"品类", g6:"平台", g7:"目标市场",
     g7n:"你希望这款游戏去哪个市场?",
     g8:"你在寻找什么?",
-    g9:"⚡ 一键抓取：用 Steam 链接自动填表", g9n:"可自动填充游戏名称、简短简介、封面、截图、工作室和基础属性。面向发行商与投资者的项目概览请自行撰写。",
+    g9:"从 Steam 导入游戏资料", g9n:"可自动填充游戏名称、简短简介、封面、截图、工作室和基础属性。面向发行商与投资者的项目概览请自行撰写。",
     parse:"自动填充", parsing:"解析中…",
     parseOk:"Steam 基础资料已填充。请检查品类和阶段，并自行填写面向发行商和投资者的项目概览（最多 500 字符）。",
     g10:"预告片 / 实机视频", g10n:"YouTube、B 站或直链均可。",
@@ -390,7 +368,7 @@ const I18N = {
       not_logged_in:"请先登录。", invalid_email:"请填写有效邮箱。", invalid_input:"请输入 6 位验证码。", cooldown:"操作太频繁,请稍候再试。", hourly_limit:"发送次数过多,请一小时后再试。", wrong_or_expired_code:"验证码错误或已过期。", account_suspended:"该账号已被停用,如有疑问请联系我们。", not_a_developer:"该邮箱已注册为合作方账号,请换一个邮箱提交游戏。", studio_required:"请填写工作室/开发商名称。", network:"网络错误,请重试。", server:"服务器错误,请稍后再试。" }
   },
   ko:{
-    kicker:"개발자 // 게임 제출", title:"게임 제출",
+    kicker:"개발자 / 게임 제출", title:"게임 제출",
     lead:"게임을 등록하고 퍼블리셔와 투자자에게 발견되세요. 승인되면 원하는 파트너에게 직접 연락할 수 있습니다. 심사는 보통 1–2 영업일 소요됩니다.",
     locked:'먼저 개발자 계정으로 <a href="/login.html">로그인</a>하세요.',
     lockedRole:"게임 제출은 개발자 계정 전용입니다. 현재 파트너 계정으로 로그인되어 있습니다.",
@@ -412,7 +390,7 @@ const I18N = {
     g4:"개발 단계", g5:"장르", g6:"플랫폼", g7:"목표 시장",
     g7n:"이 게임을 어느 시장에 내고 싶나요?",
     g8:"무엇을 찾고 있나요?",
-    g9:"⚡ Steam 링크로 원클릭 자동 입력", g9n:"게임 이름, 짧은 소개, 이미지, 스튜디오 및 기본 정보를 가져옵니다. 퍼블리셔·투자자를 위한 프로젝트 개요는 직접 작성하세요.",
+    g9:"Steam에서 게임 정보 가져오기", g9n:"게임 이름, 짧은 소개, 이미지, 스튜디오 및 기본 정보를 가져옵니다. 퍼블리셔·투자자를 위한 프로젝트 개요는 직접 작성하세요.",
     parse:"자동 입력", parsing:"가져오는 중…",
     parseOk:"Steam 기본 정보를 입력했습니다. 장르와 단계를 확인한 뒤 퍼블리셔·투자자를 위한 프로젝트 개요를 직접 작성하세요(최대 500자).",
     g10:"트레일러 / 게임플레이 영상", g10n:"YouTube, Bilibili 또는 직접 링크.",
@@ -442,7 +420,7 @@ const PRESET_SVG = {
 const presetUri = (k)=> "data:image/svg+xml," + encodeURIComponent(PRESET_SVG[k]||PRESET_SVG.solo);
 
 const $ = (s)=>document.querySelector(s);
-let lang = localStorage.getItem("sry_lang") || "en";
+let lang = SryNav.language;
 const gameMatching=SryMatch.mount($('#game-matching'),'game',lang);
 let selStage=[], selGenres=[], selPlatforms=[], selMarket=[], selNeeds=[];
 let coverUrl="", shotUrls=[];
@@ -509,9 +487,36 @@ function submittedTranslations(){
 
 for(const L of Object.keys(I18N)) Object.assign(I18N[L].errors, SryTerms.errors("developer", L));
 function T(){ return I18N[lang]; }
-function err(key){ const m=$("#msg"); m.className="msg err"; m.textContent=T().errors[key]||String(key); }
+function err(key){
+  const m=$(gateVerified?'#msg':'#gate-msg');
+  m.className="msg err"; m.textContent=T().errors[key]||String(key);
+  if(!gateVerified)return;
+  const target={
+    studio_required:'#studio',title_required:'#tp input',desc_required:'#full-en',desc_too_long:'#full-en',
+    stage_required:'#stage button',genres_required:'#genres button',platforms_required:'#platforms button',
+    market_required:'#market button',needs_required:'#needs button',cover_required:'#coverbox',
+    shots_required:'#shots button',terms_required:'#terms-agree'
+  }[key];
+  if(!target)return;
+  const field=$(target),hint=document.createElement('p');
+  hint.className='field-error';hint.id='field-error';hint.textContent=m.textContent;
+  (field.closest('.f,.termsrow')||field).after(hint);
+  field.setAttribute('aria-invalid','true');
+  field.setAttribute('aria-errormessage',hint.id);
+  field.focus({preventScroll:true});
+  field.scrollIntoView({block:'center'});
+}
+function clearFieldError(){
+  if(!$('#field-error'))return;
+  $('#field-error').remove();
+  $('#msg').className='msg';
+  const active=$('#form [aria-errormessage]');
+  if(active){active.removeAttribute('aria-invalid');active.removeAttribute('aria-errormessage');}
+}
+$('#form').addEventListener('input',clearFieldError);
+$('#form').addEventListener('click',event=>{if(event.target.closest('.chip'))clearFieldError();});
 function okmsg(){ const m=$("#msg"); m.className="msg ok"; m.textContent=T().ok; }
-function clearMsg(){ const m=$("#msg"); m.className="msg"; m.textContent=""; }
+function clearMsg(){ clearFieldError();const m=$("#msg"); m.className="msg"; m.textContent=""; }
 
 async function api(path, opts){
   const res = await fetch(path, opts);
@@ -531,9 +536,15 @@ function chips(el, list, labels, selected, single){
   list.forEach(v=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"+(selected.includes(v)?" on":""); b.textContent=labels[lang][v]||v;
+    b.setAttribute('aria-pressed',selected.includes(v));
     b.onclick=()=>{ const i=selected.indexOf(v);
       if(i>=0) selected.splice(i,1); else { if(single) selected.length=0; selected.push(v); }
-      chips(el,list,labels,selected,single); };
+      for(const [index,option] of Array.from(el.children).entries()){
+        const on=selected.includes(list[index]);
+        option.classList.toggle('on',on);
+        option.setAttribute('aria-pressed',on);
+      }
+    };
     el.appendChild(b);
   });
 }
@@ -557,11 +568,12 @@ function renderShots(){
   shotUrls.forEach((u,i)=>{
     const d=document.createElement("div"); d.className="shot has";
     d.innerHTML=`<img src="${SrySafety.escape(u)}"><button class="rm" type="button">✕</button>`;
+    d.querySelector(".rm").setAttribute("aria-label",({en:"Remove screenshot",zh:"移除截图",ko:"스크린샷 삭제"})[lang]+' '+(i+1));
     d.querySelector(".rm").onclick=(e)=>{ e.stopPropagation(); shotUrls.splice(i,1); renderShots(); };
     el.appendChild(d);
   });
   if(shotUrls.length<MAX_SHOTS){
-    const d=document.createElement("div"); d.className="shot"; d.textContent="+";
+    const d=document.createElement("button");d.type="button";d.setAttribute("aria-labelledby","g12");d.className="shot"; d.textContent="+";
     d.onclick=()=>$("#shotfile").click();
     el.appendChild(d);
   }
@@ -582,9 +594,10 @@ function renderStudioLogoPick(){
   const presets=[["solo",t.lpSolo],["team",t.lpTeam],["studio",t.lpStudio]];
   const isUpload = studioLogo && !studioLogo.startsWith("preset:");
   el.innerHTML =
-    presets.map(([k,label])=>`<div class="lp${studioLogo==="preset:"+k?" sel":""}" data-preset="${k}"><div class="pic">${PRESET_SVG[k]}</div><div class="cap">${label}</div></div>`).join("") +
-    `<div class="lp${isUpload?" sel":""}" data-upload="1"><div class="pic up">${isUpload?`<img src="${SrySafety.escape(studioLogo)}">`:`+<span class="u2">${t.lpUpload}</span>`}</div><div class="cap">${t.lpUpload}</div></div>`;
+    presets.map(([k,label])=>`<button type="button" class="lp${studioLogo==="preset:"+k?" sel":""}" data-preset="${k}"><div class="pic">${PRESET_SVG[k]}</div><div class="cap">${label}</div></button>`).join("") +
+    `<button type="button" class="lp${isUpload?" sel":""}" data-upload="1"><div class="pic up">${isUpload?`<img src="${SrySafety.escape(studioLogo)}">`:`+<span class="u2">${t.lpUpload}</span>`}</div><div class="cap">${t.lpUpload}</div></button>`;
   el.querySelectorAll(".lp").forEach(node=>{
+    node.setAttribute('aria-pressed',node.classList.contains('sel'));
     if(node.dataset.preset) node.onclick=()=>{ studioLogo="preset:"+node.dataset.preset; renderStudioLogoPick(); };
     if(node.dataset.upload) node.onclick=()=>$("#studio-logofile").click();
   });
@@ -600,6 +613,29 @@ $("#studio-logofile") && ($("#studio-logofile").onchange = async ()=>{
   finally{ $("#studio-logofile").value=""; }
 });
 
+// Section links move focus without rebuilding the form or losing a draft.
+const sections=Array.from(document.querySelectorAll('#form .sec'));
+const sectionLinks=sections.map((section,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.innerHTML='<b>0'+(i+1)+'</b><span></span>';
+  b.onclick=()=>{
+    section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    section.focus({preventScroll:true});
+  };
+  $('#section-links').append(b);
+  return b;
+});
+function markSection(){
+  if(!gateVerified)return;
+  const current=sections.reduce((found,section,i)=>section.getBoundingClientRect().top<165?i:found,0);
+  sectionLinks.forEach((button,i)=>{
+    if(i===current)button.setAttribute('aria-current','location');
+    else button.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll',markSection,{passive:true});
+window.addEventListener('resize',markSection);
 function renderText(){
   gameMatching.language(lang);
   const ed=EDITOR_TEXT[lang];
@@ -608,10 +644,10 @@ function renderText(){
   $("#description-preview-toggle").textContent=ed[$("#description-preview").hidden?"preview":"hide"];
   renderDescriptionPreview();
   document.body.setAttribute("lang",lang);
-  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
   const t=T();
   $("#kicker").textContent=t.kicker; $("#title").textContent=t.title; $("#lead").textContent=t.lead; applyBack();
   $("#s0").textContent=t.s0; $("#s1").textContent=t.s1; $("#s2").textContent=t.s2; $("#s3").textContent=t.s3;
+  sectionLinks.forEach((button,i)=>button.lastChild.textContent=t['s'+i]);
   $("#w1").textContent=t.w1; $("#w1n").textContent=t.w1n; $("#w2").textContent=t.w2; $("#w2n").textContent=t.w2n;
   renderStudioLogoPick();
   $("#switchrole").textContent=t.switchRole; $("#ge1").textContent=t.ge1; $("#ge1n").textContent=t.ge1n; $("#ge2").textContent=t.ge2;
@@ -621,6 +657,7 @@ function renderText(){
   $("#g1").textContent=t.g1; $("#g1n").textContent=t.g1n;
   $("#t-en").placeholder=t.ph_t_en; $("#t-zh").placeholder=t.ph_t_zh; $("#t-ko").placeholder=t.ph_t_ko;
   const ord = lang==="zh" ? ["zh","en","ko"] : lang==="ko" ? ["ko","en","zh"] : ["en","zh","ko"];
+  $('label[for]:has(#g1)').htmlFor="t-"+ord[0];
   $("#tp").appendChild(document.getElementById("t-"+ord[0]));
   $("#to").appendChild(document.getElementById("t-"+ord[1]));
   $("#to").appendChild(document.getElementById("t-"+ord[2]));
@@ -733,14 +770,12 @@ $("#deepQ").onclick = (e)=>{ e.preventDefault(); e.stopPropagation();
 
 $("#d-en").addEventListener("input",()=>{ $("#d-cnt").textContent=$("#d-en").value.length; });
 $("#full-en").addEventListener("input",()=>{ $("#full-cnt").textContent=$("#full-en").value.length; });
-$("#lang").addEventListener("click",(e)=>{
-  const b=e.target.closest("button"); if(!b) return;
-  lang=b.dataset.l; localStorage.setItem("sry_lang",lang); renderText();
-});
+SryNav.onLanguage(next=>{lang=next;renderText();});
 
 async function prefillStudio(){
   try{
     const pr=await fetch("/api/profile/me"); const pd=await pr.json();
+    if(pd.ok && pd.email)SryNav.viewer(pd);
     if(pd.ok && pd.profile){
       if(pd.profile.matching?.funding) gameMatching.set({funding:pd.profile.matching.funding});
       if(pd.profile.studio_name) $("#studio").value=pd.profile.studio_name;
@@ -757,7 +792,8 @@ function applyBack(){
 function showForm(){
   gateVerified=true;
   $("#gate").style.display="none";
-  $("#form").style.display="block";
+  $("#form").dataset.open="";
+  markSection();
 }
 
 async function gateStartCooldown(){
@@ -810,6 +846,7 @@ $("#gate-code").addEventListener("input",()=>{ $("#gate-code").value=$("#gate-co
   renderText();
   try{
     const r=await fetch("/api/auth/me"); const d=await r.json();
+    SryNav.viewer(d);
     if(d.loggedIn && !d.needsRole && d.role==="developer"){
       backMode="account"; applyBack();
       await prefillStudio();

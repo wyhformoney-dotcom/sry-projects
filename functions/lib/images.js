@@ -1,7 +1,7 @@
 export const MAX_UPLOAD = 5 * 1024 * 1024;
 export const ALLOWED_IMG = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
-// Keep original PNGs and database values intact until the owner approves removal.
+// Resolve older database paths without a redirect for the four retired PNGs.
 export function displayImage(path) {
   return typeof path === 'string'
     ? path.replace(/^\/?(images\/games\/(?:kings-chess\/screenshot-[234]|monopoly_empires\/cover))\.png(?=$|[?#])/, '/$1.webp')
