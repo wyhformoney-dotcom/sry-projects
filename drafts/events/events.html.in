@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>行业活动 · SRY Game Hub</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../../assets/navigation.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;500;600;700;800;900&amp;family=Barlow+Condensed:ital,wght@1,900&amp;family=Jersey+10&amp;family=Pacifico&amp;display=swap">
+<style>
+:root{--cjk:"Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC";--sans:Archivo,var(--cjk),sans-serif}
+.nav-links a{white-space:nowrap}.nav .logo{letter-spacing:-.045em}.nav-links .current{color:white}
+main{width:min(1240px,100% - 2 * var(--gutter));margin:auto;padding:32px 0 60px}
+.head{display:flex;gap:18px;align-items:center;margin-bottom:22px}h1{font-size:36px;line-height:1.3;letter-spacing:-.03em}
+.head p{font-size:15px;color:var(--ink-dim);border-left:1px solid var(--edge);padding-left:18px}
+.preview{color:var(--ink-dim);font-size:12px;margin-left:auto}
+.hero{position:relative;background:#15172b;border-radius:18px;overflow:hidden;isolation:isolate;border:1px solid #ffffff20}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:var(--pic) center 54%/cover;left:19%}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111623 0%,#111623 18%,#111623e8 30%,#12172644 60%,transparent 90%),linear-gradient(0deg,#0a0d18b0,transparent 65%)}
+#feature{display:block;text-align:left;width:100%;padding:32px 40px 34px}
+.eyebrow{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--accent)}
+.eyebrow:before{content:'';width:21px;height:2px;background:currentColor}
+h2{font-size:clamp(30px,3vw,43px);letter-spacing:-.03em;line-height:1.22;margin:13px 0 8px;font-weight:800}
+.sub{color:#e1e5ed;font-size:15px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:10px 18px;border-radius:9px;font-size:14px}#feature .primary{margin-top:25px}
+.primary:hover,#feature:hover .primary{background:#d7ff88}
+.switch{position:absolute;bottom:25px;right:30px;display:flex;gap:9px;align-items:center}
+.switch button,.exit{border-radius:50%;border:1px solid #ffffff52;background:#11141cbf;width:38px;height:38px;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.switch button:hover,.exit:hover{background:#363b42}#seq{margin-right:8px;letter-spacing:.1em;font-size:13px;font-weight:600}
+svg{width:18px;height:18px;flex:none;vertical-align:middle}
+#tabs{display:flex;align-items:center;gap:30px;margin:16px 0 20px;border-bottom:1px solid var(--line);overflow:auto;scrollbar-width:none}
+#tabs button{position:relative;white-space:nowrap;padding:15px 1px 16px;color:#bec4cd;font-weight:500;font-size:16px}
+#tabs button[aria-pressed=true],#tabs button:hover{color:var(--accent)}
+#tabs button[aria-pressed=true]:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:currentColor;border-radius:2px}
+.filters{display:flex;gap:12px;margin-bottom:23px}.search,.select{background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;position:relative;min-height:44px}
+.search{flex:1;padding:0 15px;gap:12px}.search input{background:none;border:0;outline:0;width:100%}.search input::placeholder{color:var(--ink-faint)}
+.select:focus-within,.search:focus-within,.select:hover{border-color:var(--accent)}.select svg,.search svg{color:var(--ink-dim)}.select svg{position:absolute;left:15px;pointer-events:none}
+.select svg:last-child{left:auto;right:11px;width:15px}
+select{background:none;border:none;appearance:none;width:100%;min-width:164px;padding:10px 38px 10px 42px;outline:0;font-size:14px}
+option{background:#22262c;color:white}.filters label.active{border-color:var(--accent);color:var(--accent)}
+#reset{display:flex;justify-content:space-between;align-items:center;margin:-5px 0 20px;color:var(--ink-dim);font-size:14px}#reset button{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+article{background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:.22s;display:flex;flex-direction:column;cursor:pointer;position:relative}
+article:hover,article:focus-within{border-color:var(--accent);transform:translateY(-3px)}
+.art{aspect-ratio:16/8.4;position:relative;isolation:isolate;display:grid;place-items:center;container-type:inline-size;overflow:hidden;text-align:center;background-size:cover;background-position:center}
+.art b{font:400 11cqw/.94 Anton;letter-spacing:-.015em;text-shadow:0 3px 16px #0006}
+.art small{display:block;font:700 2.8cqw/1 Archivo;letter-spacing:.23em;margin-top:3cqw}
+canvas{position:absolute;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.art-dotd b{font:normal 17cqw/.73 'Jersey 10';color:#fff9db;text-shadow:0 1cqw #d54956,0 1.9cqw #331338;-webkit-text-stroke:.55cqw #32143f;paint-order:stroke fill;transform:rotate(-4deg)}
+.art-dotd span{color:#ffe478;font-size:20cqw}
+.art-pitch{background:radial-gradient(ellipse at 80% 10%,#a679ff,transparent 64%),linear-gradient(115deg,#1b1048,#6128d6 63%,#17074e)}
+.art-pitch:before,.art-pitch:after{content:'';position:absolute;inset:-100%;z-index:-1;background:repeating-radial-gradient(ellipse at 50% 49%,transparent 0 6cqw,#cc9eff99 6.2cqw 6.6cqw);transform:rotate(-33deg) scaleY(.43)}
+.art-pitch:after{transform:rotate(56deg) scaleY(.48);opacity:.4}
+.art-pitch b{font:italic 900 16cqw/.81 'Barlow Condensed';transform:rotate(-7deg);text-shadow:-.8cqw 1cqw #291361;letter-spacing:-.035em}
+.art-pitch span{color:#ddff6a}.art-pitch small{margin:0 0 1cqw}
+.art-kick{background-image:linear-gradient(40deg,#43073270,#ec502955),url(images/3.jpg)}
+.art-kick b{font:400 11.4cqw/1.3 Pacifico;color:#fff0bf;transform:rotate(-7deg);text-shadow:0 .5cqw #a4322f,0 0 18px #fb6f37}
+.art-kick small{color:white;margin:0 0 2cqw}
+.art-taipei{background-image:linear-gradient(80deg,#20105499,#10113766),url(images/9.jpg)}
+.art-shop{background-image:linear-gradient(90deg,#00526599,#12183755),url(images/8.jpg)}
+.art-coop{background-image:linear-gradient(50deg,#051912ba,#45210044),url(images/4.jpg)}
+.copy{display:flex;flex-direction:column;flex:1;padding:19px 20px 16px}
+.tags,.meta,.deadline,.row{display:flex;align-items:center;gap:8px}.tags{margin-bottom:11px;flex-wrap:wrap}
+.tag{font-size:12px;padding:4px 9px;border-radius:6px;background:#2b3037;color:#e2e6eb;font-weight:500}
+.status{margin-left:auto;font-weight:600;font-size:13px;display:flex;align-items:center;color:var(--accent);gap:7px}.status:before{content:'';height:7px;width:7px;border-radius:50%;background:currentColor}
+.s1{color:#ffb567}.s2{color:#aeb6c0}
+.name{font-size:21px;line-height:1.32;font-weight:700;text-align:left;margin-bottom:13px;letter-spacing:-.015em}
+.name:after{content:'';position:absolute;inset:0}
+.meta{font-size:14px;color:#c1c8d0;margin-bottom:7px;gap:10px}.meta svg{width:16px;color:#a1abb8}
+.bottom{margin-top:auto;padding-top:11px}.deadline{border-top:1px solid var(--line);padding-top:15px;justify-content:space-between;color:var(--ink-dim);font-size:13px}
+.deadline a{position:relative;z-index:1;color:var(--accent);font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}.deadline a:hover{text-decoration:underline}
+dialog{margin:auto;width:min(510px,92vw);max-height:90dvh;border:1px solid var(--edge);border-radius:18px;background:var(--panel);color:white}
+dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+.exit{position:absolute;right:14px;top:14px}dialog .copy{padding:23px}dialog p{color:var(--body);margin:10px 0 18px;line-height:1.7}
+dialog .primary{margin-top:14px}dialog .name{font-size:24px}
+body:has(dialog[open]){overflow:hidden}
+footer,#empty{color:var(--ink-faint);padding:36px 0 0;text-align:center;font-size:13px}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.select select{min-width:0}.filters{gap:8px}.head p{font-size:14px}}
+@media(max-width:880px){.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.search{grid-column:1/-1}.head p{display:none}.nav .lang{grid-area:langs}.nav-links{gap:14px}.nav-links a{font-size:13px}#tabs{gap:22px}.select svg:first-child{display:none}.select select{padding:8px 25px 8px 12px}}
+@media(max-width:690px){
+main{padding-top:22px}.head{margin-bottom:15px}h1{font-size:28px}.grid{grid-template-columns:1fr}.nav{grid-template-columns:1fr auto;grid-template-areas:'logo account' 'links links'}.nav .lang{grid-area:account}.nav .acct{display:none}.nav-links{justify-content:space-between;gap:4px;margin:0}.nav-links a{font-size:14px}
+#feature{padding:22px 17px}h2{font-size:clamp(21px,5.6vw,30px);margin-top:16px;max-width:90%}.hero:before{left:0}.hero:after{background:linear-gradient(90deg,#10162ae8,#10162a47),linear-gradient(0deg,#07102288,transparent)}.switch{bottom:21px;right:13px;gap:6px}.switch button{width:34px;height:34px}.sub{font-size:13px}.eyebrow{font-size:10px}#feature .primary{padding:8px 12px;font-size:13px;gap:6px}#seq{font-size:11px;margin-right:2px}
+#tabs{margin:6px 0 14px;gap:18px}#tabs button{font-size:14px;padding-block:14px}.select select{font-size:13px;padding-left:9px}.select svg:last-child{right:6px}.filters{margin-bottom:16px;gap:7px}.select{min-height:40px}.search input{font-size:16px}.preview{font-size:11px}.copy{padding:16px}.name{font-size:20px}.nav .lang button{padding:4px 6px}
+}
+#tabs button{flex:none}
+@media(max-width:690px){
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0;margin:16px 0 12px}
+#tabs button{padding:9px 0;border:1px solid var(--line);border-radius:9px;font-size:13px;background:var(--panel2);white-space:normal;height:100%}
+#tabs button[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+#tabs button[aria-pressed=true]:after{display:none}
+h2{max-width:100%;text-wrap:balance;line-height:1.17;font-size:clamp(23px,6.8vw,30px)}
+h2 .break{display:block;margin-top:4px}#feature{padding-top:18px}#feature .primary{margin-top:17px}.sub{font-size:12px}
+}
+.source{font-size:14px;color:var(--accent);margin-top:12px;text-decoration:underline}
+.s3,.s4{color:#c6d3ec}
+dialog small{margin-top:10px;color:var(--ink-dim)}
+@media(max-width:385px){.deadline{flex-wrap:wrap}.deadline a{margin-left:auto}}
+</style>
+<body><nav class="nav"><div class="brand"><a href="https://srygamehub.com" class="logo"><span class="mark"></span>SRY GAME HUB</a><a href="https://sryinteractive.com" class="poweredby">by SRY Interactive ↗</a></div>
+<div class="nav-links"><a href="https://srygamehub.com/" data-t="项目|Projects|프로젝트"></a><a href="https://srygamehub.com/partners" data-t="合作发行商|Partners|파트너"></a><a aria-current="page" href="#" data-t="行业活动|Events|행사"></a></div>
+<div class="lang"><button>EN</button><button>中文</button><button>한국어</button></div><a class="acct" href="https://srygamehub.com/login" data-t="登录|Sign in|로그인"></a></nav>
+<main>
+<div class="head"><h1 data-t="行业活动|Industry events|업계 행사"></h1><p data-t="发现独立游戏展、项目路演和开发者聚会。|Find indie showcases, pitches and meetups.|인디 게임 전시와 피칭, 네트워킹 행사를 만나보세요."></p><span class="preview" data-t="内部预览 · 2026.12.23 核对|Draft · Checked Dec 23, 2026|초안 · 2026.12.23 확인"></span></div>
+<section class="hero"><button id="feature"></button><div class="switch"><span id="seq"></span><button id="prev"></button><button id="next"></button></div></section>
+<div id="tabs"></div>
+<div class="filters"><label class="search"><input type="search" id="q"></label>
+<label class="select"><select id="area"></select></label><label class="select"><select id="month"></select></label><label class="select"><select id="state"></select></label></div>
+<div id="reset" hidden><span></span><button></button></div>
+<section aria-live="polite"><div class="grid"></div><div id="empty" hidden data-t="暂无符合条件的活动，可切换筛选条件或稍后再来。|No matches. Try another filter.|조건에 맞는 행사가 없습니다."></div></section>
+<footer data-t="封面为本站配图。报名资格、费用和日期以主办方最新公告为准。|Illustrative covers. Check organizer terms, fees and dates before applying.|표지는 참고 이미지입니다. 공식 사이트에서 자격, 비용과 일정을 확인하세요."></footer>
+</main>
+<dialog aria-labelledby="detailTitle"></dialog>
+<script src="events.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const paths={go:'M5 12h14m-6-6 6 6-6 6',prev:'m15 6-6 6 6 6',next:'m9 6 6 6-6 6',out:'M5 19 19 5M6 5h13v13',x:'M6 6l12 12M6 18 18 6',down:'m6 9 6 6 6-6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',area:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',month:'M7 2v4m10-4v4M3 10h18M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z',state:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m5 0 3 3 5-6'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+let lang=0,tab=0,slide=0,topic=-1;
+const tr=s=>s.split('|')[lang]||s.split('|')[0];
+const types=['全部|All|전체','综合游戏展会|Game Expo|종합 게임쇼','独立游戏展|Indie Showcase|인디 게임쇼','项目路演|Game Pitch|피칭','线上活动|Online Event|온라인 행사','行业聚会|Networking|네트워킹'];
+function statusAt(event,now){
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:event.zone}).format(now);
+ if(day>(event.end||event.start)||(event.due && day>event.due)||(event.cutoff && now>=Date.parse(event.cutoff)))return 2;
+ if(!event.due)return event.state;
+ return Date.parse(event.due)-Date.parse(day)<=7*86400000 ? 1 : 0;
+}
+function formatDate(e){
+ return e.start.replaceAll('-','.')+(e.end?' – '+e.end.slice(5).replace('-','.'):'');
+}
+function banner(){
+ if(!banners.length)slide=-1;
+ if(slide<0){slide=0;$('.hero').hidden=true;return;}
+ const b=banners[slide];$('.hero').style.setProperty('--pic','url('+b[2]+')');
+ $('#feature').innerHTML='<div class="eyebrow">EVENT SPOTLIGHT</div><h2>'+tr(b[0])+'</h2><div class="sub">'+tr(b[1])+'</div><span class="primary">'+tr('查看专题|Explore|기획전 보기')+icon('go')+'</span>';
+ $('#seq').textContent='0'+(slide+1)+' / 0'+banners.length;
+ for(const k of ['prev','next']){$('#'+k).innerHTML=icon(k);$('#'+k).ariaLabel=tr(k==='prev'?'上个专题|Previous|이전':'下个专题|Next|다음')}
+}
+function art(e){return '<div class="art art-'+e.id+'" aria-hidden="true">'+(e.id==='dotd'?'<canvas width="208" height="110"></canvas>':'')+'<b>'+e.art+'</b></div>'}
+function landscape(){
+ for(const c of all('canvas:not([data-set])')){
+ c.dataset.set=1;let g=c.getContext('2d'),seed=21;const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+ const colors=['#734ac5','#a75cce','#e875ae','#fb8e8a','#ffb377','#ffd382'];colors.forEach((v,i)=>rect(0,i*12,208,13,v));
+ for(let y=-15;y<16;y++){let w=Math.sqrt(230-y*y);rect(169-w,34+y,w*2,1,'#fff6ac')}
+ for(let i=0;i<50;i++)rect(rand()*208,rand()*28,1,1,'#ffe0eb');
+ for(let i=0;i<25;i++){let x=rand()*204,y=12+rand()*44;for(let k=0;k<4;k++)rect(x+rand()*24,y-k*2,rand()*21,2,k===3?'#ffe8a4':'#ffbc9a')}
+ ;['#b25291','#7c4188','#492c76','#23194c'].forEach((v,i)=>{
+ let h=0;for(let x=0;x<208;x++){h=h*.87+rand()*4-2;let y=56+i*13+Math.min(x,208-x)*.22+h+Math.sin(x*.11+i)*6;if(x<40||x>178)y-=12-i;rect(x,y,1,110,v);
+ if(i>=2&&rand()<.13){let t=4+rand()*16;for(let k=0;k<t;k++){let z=Math.floor(k/5);rect(x-z,y-t+k,z*2+1,2,v)}}}});
+ }
+}
+function place(e){return tr(regions[e.r])+' · '+tr(cities[e.r])}
+function card(e,detail=false){
+ const st='<span class="status s'+e.status+'">'+tr(states[e.status])+'</span>';
+ const meta='<div class="tags">'+e.tags.map(i=>'<span class="tag">'+tr(types[i])+'</span>').join('')+st+'</div>';
+ const dates='<div class="meta">'+icon('month')+formatDate(e)+'</div><div class="meta">'+icon('area')+place(e)+'</div>';
+ const title=tr(e.name);
+ const link=e.status===2?'':'<a '+(detail?'class="primary"':'')+' href="'+e.url+'" target="_blank" rel="noopener noreferrer">'+tr(e.action)+icon('out')+'</a>';
+ const end=e.due?tr('报名截止 |Apply by |신청 마감 ')+e.due.replaceAll('-','.')
+    :e.state===4?tr('须持大会票|Conference pass|행사 입장권'):tr('截止时间请登录查看|Sign in for deadline|로그인 후 마감 확인');
+ const info=detail
+   ? '<h3 id="detailTitle" class="name">'+title+'</h3>'+dates+'<p>'+tr(e.desc)+'</p><div>'+end+'</div>'
+     +(e.source===e.url?'':'<a class="source" href="'+e.source+'" target="_blank" rel="noopener noreferrer">'+tr('主办方说明 ↗|Organizer details ↗|공식 안내 ↗')+'</a>')+link
+   : '<button class="name">'+title+'</button>'+dates+'<div class="bottom"><div class="deadline"><span>'+end+'</span>'+link+'</div></div>';
+ return art(e)+'<div class="copy">'+meta+info+'</div>';
+}
+function inMonth(e,month){
+ const first=+e.start.slice(5,7), last=+(e.end||e.start).slice(5,7);
+ return !month || (first<=last ? first<=month && month<=last : month>=first || month<=last);
+}
+function render(){
+ const q=$('#q').value.trim().toLowerCase(),area=+$('#area').value,month=+$('#month').value,state=+$('#state').value;
+ const now=new Date();
+ data.forEach((e,i)=>{e.i=i;e.status=statusAt(e,now)});
+ const list=data.filter(e=>(topic<0||banners[topic][3].includes(e.id))&&(!tab||e.tags.includes(tab))&&(!area||area===e.r)&&inMonth(e,month)&&(state?state-1===e.status:e.status!==2)&&[e.name,e.art.replace(/<[^>]*>/g," "),regions[e.r],cities[e.r],...e.tags.map(i=>types[i])].join(' ').toLowerCase().includes(q));
+ all('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
+ all('select').forEach(s=>s.parentNode.classList.toggle('active',+s.value>0));
+ $('#reset').hidden=!(q||area||month||state||tab||topic>=0);
+ $('#reset span').textContent=(topic<0?'':tr(banners[topic][0])+' · ')+list.length+tr(' 场活动| events|개 행사');
+ $('#reset button').textContent=tr('清除筛选 ×|Clear ×|초기화 ×');
+ $('.grid').innerHTML=list.map(e=>'<article data-id="'+e.i+'">'+card(e)+'</article>').join('');
+ $('#empty').hidden=!!list.length;landscape();
+}
+for(let i=banners.length-1;i>=0;i--){
+ if(!data.some(e=>banners[i][3].includes(e.id)&&statusAt(e,new Date())!==2))banners.splice(i,1);
+}
+$('.switch').hidden=banners.length<2;
+function setup(){
+ document.documentElement.lang=['zh-Hans','en','ko'][lang];document.title=tr('行业活动|Events|행사')+' · SRY Game Hub';
+ all('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));all('.lang button').forEach((el,i)=>{let l=[1,0,2][i];el.setAttribute('aria-pressed',lang===l);el.onclick=()=>{lang=l;setup()}});
+ $('#tabs').innerHTML=types.map((t,i)=>'<button data-tab="'+i+'">'+tr(t)+'</button>').join('');
+ $('#q').ariaLabel=$('#q').placeholder=tr('搜索活动、城市或国家|Search events, cities or countries|행사, 도시 또는 국가 검색');
+ const opts={area:regions,month:['活动时间|Month|행사 월',...Array.from({length:12},(_,i)=>(i+1)+' 月|'+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i]+'|'+(i+1)+'월')],state:['报名状态|Status|신청 상태',...states]};
+ all('select').forEach(s=>{let v=+s.value;s.ariaLabel=tr(opts[s.id][0]);s.innerHTML=opts[s.id].map((s,i)=>'<option value="'+i+'">'+tr(s)+'</option>').join('');s.value=v});
+ banner();render()
+}
+function clear(t=-1){topic=t;tab=0;$('#q').value='';all('select').forEach(s=>s.value=0);render()}
+$('.search').insertAdjacentHTML('afterbegin',icon('search'));
+all('select').forEach(s=>{s.insertAdjacentHTML('beforebegin',icon(s.id));s.insertAdjacentHTML('afterend',icon('down'));s.onchange=render});
+$('#q').oninput=render;$('#reset button').onclick=()=>clear();
+$('#tabs').onclick=e=>{if(e.target.dataset.tab){tab=+e.target.dataset.tab;if(!tab)topic=-1;render()}};
+$('#next').onclick=()=>{slide=(slide+1)%banners.length;banner()};$('#prev').onclick=()=>{slide=(slide+banners.length-1)%banners.length;banner()};
+$('#feature').onclick=()=>{clear(slide);$('#tabs').scrollIntoView({block:'start'})};
+const dlg=$('dialog');
+$('.grid').onclick=e=>{let item=e.target.closest('article');if(!item||e.target.closest('a'))return;
+ dlg.innerHTML=card(data[item.dataset.id],true)+'<button class="exit" aria-label="'+tr('关闭|Close|닫기')+'">'+icon('x')+'</button>';landscape();dlg.showModal();$('.exit').focus();$('.exit').onclick=()=>dlg.close()};
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};setup();
+</script></body></html>
