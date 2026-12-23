@@ -16,3 +16,11 @@ NODE_PATH=/workspace/.setup-tools/node_modules node tests/admin-performance.cjs
 ```
 
 性能测试模拟 100 条游戏和较慢响应，检查按需详情、缓存复用、未保存输入、快速切换、按钮反馈、写入后刷新、错误重试及账号栏目渲染。D1 回归检查摘要字段、详情、计数、旧接口兼容和访问权限。`tests/fixtures/schema.sql` 仅含结构，用于本地测试，不是生产迁移文件。
+
+## 合作方审核
+
+合作方列表展开时才创建编辑器。「简介待补全」筛选当前列表中缺少任一语种简介的资料。三语齐全只表示三栏都有内容，审核员仍需核对译文。若原文有更新，可选择「按原文重译简介」。
+
+「一键补全三语」使用游戏翻译的服务商、模型和密钥。管理员接口 `POST /api/admin/partner-translate` 只把公司名、简介和待补字段名传给服务商。返回值是草稿。点击「保存三语资料」才会调用 `POST /api/admin/intro`，按提交原文及六个多语言字段的原值检查冲突。保存不改变审核状态，已通过的资料保存后会更新公开内容。
+
+用上述本地环境运行 `node --test tests/admin-partners.mjs` 和 `node tests/admin-partners-browser.cjs` 可验证草稿、权限、保存冲突、审核和移动端布局。测试使用模拟翻译响应。

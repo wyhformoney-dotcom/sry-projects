@@ -1,7 +1,7 @@
 import { matchingFor } from "../../lib/matching.js";
 import { readSteamImage } from '../../lib/images.js';
 import { steamDescription as aStrip } from "../../lib/steam-description.js";
-import { completeLanguages } from "../../lib/translate.js";
+import { completeLanguages, completePartnerLanguages, partnerKeys } from "../../lib/translate.js";
 import {localizedSteamText, matchesContentLanguage, gameNames, translationTargets} from "../../lib/content-language.js";
 import {sameGame,canonicalMergeTarget} from "../../lib/game-submissions.js";
 // Cloudflare Pages Function —— 审核后台(仅管理员)
@@ -57,7 +57,7 @@ async function handleList(env, request) {
   }
   const { results } = await env.DB.prepare(
     `SELECT a.id, a.email AS login_email, a.status, a.created_at,
-            p.name_zh, p.name_en, p.name_ko, p.logo, p.kinds, p.region, p.intro, p.intro_en, p.intro_zh, p.intro_ko, p.contact_public,
+            p.account_id AS profile_id, p.name_zh, p.name_en, p.name_ko, p.logo, p.kinds, p.region, p.intro, p.intro_en, p.intro_zh, p.intro_ko, p.contact_public,
             p.genres, p.markets, p.pref_budget, p.steam_url, p.website, p.contact_email,
             p.proof_type, p.proof_image, p.verified_email, p.review_note, p.updated_at
      FROM accounts a
@@ -287,15 +287,42 @@ async function handleImportFeishu(env) {
   return json({ ok:true, imported:n, total:items.length });
 }
 
-async function handleIntroSave(env, request) {
-  const { id, intro_en, intro_zh, intro_ko } = await request.json().catch(() => ({}));
-  const aid = parseInt(id, 10);
-  if (!aid) return bad("invalid_id");
-  const T = (v) => String(v || "").trim().slice(0, 600);
-  await env.DB.prepare(
-    `UPDATE partner_profiles SET intro_en=?, intro_zh=?, intro_ko=?, updated_at=datetime('now') WHERE account_id=?`
-  ).bind(T(intro_en), T(intro_zh), T(intro_ko), aid).run();
-  return json({ ok: true });
+const partnerFields = ['intro', ...partnerKeys];
+async function partnerText(env, id) {
+  return env.DB.prepare(`SELECT ${partnerFields.map(k=>'p.'+k).join(',')}
+    FROM partner_profiles p JOIN accounts a ON a.id=p.account_id
+    WHERE p.account_id=? AND a.role='partner'`).bind(id).first();
+}
+
+// Only company names and the public introduction can reach the translation provider.
+async function handlePartnerText(env, request, translate) {
+  const body = await request.json().catch(()=>null);
+  const id = Number(body?.id);
+  if (!Number.isSafeInteger(id) || id<=0) return bad('invalid_id');
+  const row = await partnerText(env,id);
+  if (!row) return bad('partner_not_found',404);
+  if (partnerFields.some(k=>body.expected?.[k] !== (row[k] ?? ''))) return bad('edit_conflict',409);
+  const content = {};
+  for (const key of partnerKeys) {
+    const value = body.content?.[key] ?? row[key] ?? '';
+    if (typeof value !== 'string' || value.trim().length > (key.startsWith('name_') ? 120 : 600)) return bad('invalid_length');
+    content[key] = value.trim();
+  }
+  if (translate) {
+    const result = await completePartnerLanguages(env,{...content,intro:row.intro},body.overwrite===true);
+    if (result.status === 'empty') return bad('intro_required');
+    if (result.status !== 'complete') return bad('translation_'+result.status,503);
+    return json({ok:true,content:result.content,translated_fields:result.translated_fields});
+  }
+  if (row.name_en && !content.name_en) return bad('name_required');
+  // Compare the original text again in the write so parallel edits cannot be lost.
+  const saved = await env.DB.prepare(`UPDATE partner_profiles SET
+    ${partnerKeys.map(k=>k+'=?').join(',')}, updated_at=datetime('now')
+    WHERE account_id=? AND EXISTS(SELECT 1 FROM accounts WHERE id=? AND role='partner')
+    AND ${partnerFields.map(k=>k+' IS ?').join(' AND ')}`)
+    .bind(...partnerKeys.map(k=>content[k]),id,id,...partnerFields.map(k=>row[k])).run();
+  if (!saved.meta.changes) return bad('edit_conflict',409);
+  return json({ok:true,content});
 }
 
 async function handleAccountsList(env, request) {
@@ -777,7 +804,8 @@ export async function onRequest(context) {
 
     if (method === "GET" && path === "partners") return await handleList(env, request);
     if (method === "POST" && path === "review") return await handleReview(env, request);
-    if (method === "POST" && path === "intro") return await handleIntroSave(env, request);
+    if (method === "POST" && path === "partner-translate") return await handlePartnerText(env, request, true);
+    if (method === "POST" && path === "intro") return await handlePartnerText(env, request, false);
     if (method === "GET" && path === "game") return await handleGameDetail(env, request);
     if (method === "GET" && path === "game-merge-candidates") return await handleMergeCandidates(env,request);
     if (method === "POST" && path === "game-merge") return await handleGameMerge(env,request,s);

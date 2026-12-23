@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="zh-Hans">
 <!-- SRY Game Hub — 审核后台(仅管理员,中文界面) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -5,38 +7,12 @@
 <title>审核后台 · SRY Game Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="/assets/navigation.css">
 <style>
-  :root{
-    --bg:#0c0d0a; --panel:#121310; --panel2:#16170f;
-    --line:#2c2e26; --line-soft:#1e1f19;
-    --ink:#e7e7df; --ink-dim:#9a9b92; --ink-faint:#6b6d62;
-    --accent:#c6f24e; --accent-ink:#0c0d0a; --danger:#f26d5b; --warn:#f2c94c;
-    --mono:'Space Mono',monospace; --sans:'Archivo','Noto Sans SC',sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  a{text-decoration:none;color:inherit;}
-  body{
-    background:var(--bg); color:var(--ink); font-family:var(--sans);
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:46px 46px; -webkit-font-smoothing:antialiased; min-height:100vh;
-  }
-  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--line-soft); }
-  .logo{ display:flex; align-items:center; gap:9px; font-weight:900; font-size:17px; }
-  .logo .mark{ width:11px; height:11px; background:var(--accent); display:inline-block; }
-  .logo .adm{ font-family:var(--mono); font-size:10px; color:var(--accent); border:1px solid var(--accent); border-radius:4px; padding:2px 6px; margin-left:4px; letter-spacing:.1em; }
-
-  .wrap{ max-width:880px; margin:0 auto; padding:36px 20px 90px; }
-  h1{ font-size:26px; font-weight:900; margin-bottom:6px; }
-  .lead{ color:var(--ink-dim); font-size:13px; margin-bottom:24px; }
-
-  .tabs{ display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
-  .tab{ font-family:var(--mono); font-size:12px; padding:8px 14px; border:1px solid var(--line); border-radius:8px;
-    background:transparent; color:var(--ink-dim); cursor:pointer; }
-  .tab.on{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
-  .tab .n{ opacity:.75; margin-left:4px; }
-
+  :root{ --mono:var(--sans) }
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
   .empty{ text-align:center; color:var(--ink-faint); padding:60px 0; font-size:13.5px; }
 
   .row{ background:var(--panel); border:1px solid var(--line); border-radius:12px; margin-bottom:12px; overflow:hidden; }
@@ -131,18 +107,23 @@
 <link rel="stylesheet" href="/assets/description.css">
 <script src="/assets/description.js"></script>
 
+<link rel="stylesheet" href="/assets/admin.css">
+<script src="/assets/admin-partners.js"></script>
+<body data-page="admin">
 <nav class="nav">
-  <a class="logo" href="/"><span class="mark"></span>SRY GAME HUB <span class="adm">ADMIN</span></a>
+  <a class="logo" href="/"><span class="mark"></span>SRY GAME HUB</a>
+  <span class="adm">管理后台</span>
+  <a class="acct" href="/">返回网站 ↗</a>
 </nav>
 
 <div class="wrap">
-  <h1>审核后台</h1>
-  <div class="tabs" id="modes" style="margin-bottom:10px">
+  <h1 id="title">审核后台</h1>
+  <div class="tabs" id="modes">
     <button class="tab on" data-m="partners">合作方审核</button>
     <button class="tab" data-m="games">游戏审核</button>
     <button class="tab" data-m="accounts">账号管理</button>
   </div>
-  <p class="lead" id="modelead">审核合作方账号资料。通过后对方账号激活并可出现在 Partners 列表;驳回需填写原因,对方修改重交后会回到"待审核"。</p>
+  <p class="lead" id="modelead">核对认证材料与三语资料。审核通过后，合作方将出现在公开列表。</p>
   <div id="acctbar" style="display:none;margin:-4px 0 16px;gap:10px;align-items:center;flex-wrap:wrap">
     <div class="tabs" style="margin:0">
       <button class="tab on" data-r="all" id="ar-all">全部</button>
@@ -156,7 +137,7 @@
   <p class="ngp" id="ng-lead">填写联系邮箱后,系统会自动为该邮箱创建开发者账号(已存在则复用),游戏直接挂在该账号下并上架。对方之后用这个邮箱登录就能管理这款游戏。</p>
 
   <div class="ngsteam">
-    <div class="ngsteam-t">⚡ 用 Steam 链接一键填充</div>
+    <div class="ngsteam-t">从 Steam 导入</div>
     <div class="ngsteam-p">粘贴 Steam 商店链接,自动带出三语名称与简介、封面、截图、开发商、品类、阶段(图片会存进 R2)。填完仍可手动修改。</div>
     <div class="ngsteam-row">
       <input id="ng-parse" placeholder="https://store.steampowered.com/app/...">
@@ -219,14 +200,14 @@
     <span id="ordermsg"></span>
   </div>
   <div id="syncbar" style="display:none;margin:-8px 0 16px">
-    <button class="abtn ok" id="syncbtn" style="padding:9px 18px">⟳ 从飞书同步游戏库</button>
+    <button class="abtn ok" id="syncbtn" style="padding:9px 18px">从飞书同步游戏库</button>
     <button class="abtn ok" id="newgamebtn" style="padding:9px 18px;margin-right:8px">+ 新增游戏</button>
-    <button class="abtn" id="claimbtn" style="padding:9px 18px;margin-left:8px;background:transparent;border:1px solid var(--line);color:var(--ink)">⚯ 老游戏一键归户</button>
+    <button class="abtn" id="claimbtn" style="padding:9px 18px;margin-left:8px;background:transparent;border:1px solid var(--line);color:var(--ink)">历史游戏归户</button>
     <span id="syncmsg" style="font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);margin-left:10px"></span>
     <div id="claimresult" style="font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);margin-top:10px;line-height:1.7"></div>
   </div>
 
-  <div class="locked" id="locked"><p>没有权限或未登录。<br>请先用管理员邮箱<a href="/login.html">登录</a>,再回到本页。</p></div>
+  <div class="locked" id="locked"><p>没有权限或未登录。<br>请先用管理员邮箱<a href="/login?next=/admin">登录</a>,再回到本页。</p></div>
 
   <div id="main" style="display:none">
     <div class="tabs" id="tabs">
@@ -237,10 +218,15 @@
       <button class="tab" data-s="all">全部</button>
       <button class="tab" data-s="feature" id="tab-feature" style="display:none">★ 精选申请<span class="n" id="n-feature"></span></button>
     </div>
-    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
-      <span id="load-status" role="status" style="font-size:12px;color:var(--ink-dim)"></span>
-      <button class="abtn" type="button" onclick="load({force:true})" style="margin-left:auto">刷新数据</button>
+    <div class="toolbar">
+      <label class="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="lookup" aria-label="搜索当前列表" placeholder="搜索当前列表的公司名或邮箱">
+      </label>
+      <label id="missing-filter"><input type="checkbox" id="missing"> 简介待补全</label>
+      <span id="load-status" role="status"></span>
+      <button class="abtn" type="button" id="refresh">刷新数据</button>
     </div>
+    <div class="empty" hidden id="no-results">当前列表没有匹配项，请调整筛选条件。</div>
     <div id="list" aria-busy="false"></div>
   </div>
 </div>
@@ -292,7 +278,7 @@ async function api(path, opts){
   let data=null; try{ data=await res.json(); }catch{}
   if(!data) throw "network";
   if(!data.ok) throw (data.error||"server").split(":")[0].trim();
-  if(opts?.method && opts.method!=="GET") invalidateData();
+  if(opts?.method && opts.method!=="GET" && !path.endsWith("-translate")) invalidateData();
   return data;
 }
 
@@ -327,23 +313,43 @@ function matchingHtml(data,role,legacy=''){
   return kvHtml(role==='developer'?'工作室默认偏好 · 内部可见':'合作与资金 · 内部可见',
     rows.map(([k,v])=>`<div style="margin-bottom:6px;overflow-wrap:anywhere"><b>${esc(k)}</b>　${esc(v)}</div>`).join(''),true);
 }
+function partnerNames(r){
+  const names=[...new Set([r.name_en,r.name_zh,r.name_ko].filter(Boolean))];
+  return `<span class="flag">${flagOf(r.region)}</span>${esc(names.shift()||"未填名称")}<small>${esc(names.join(" / "))}</small>`;
+}
 function rowHtml(r){
-  const name = r.name_en || r.name_zh || r.name_ko || "(未填名称)";
-  const zhko = [r.name_zh, r.name_ko].filter(Boolean).join(" / ");
   const mailPill = r.proof_type==="work_email" && r.verified_email ? `<span class="pill mail">✓ 邮箱已验证</span>` : "";
   return `
   <div class="row" data-id="${r.id}">
-    <div class="rhead" onclick="this.parentElement.classList.toggle('open')">
-      <div class="avatar">${r.logo?`<img loading="lazy" decoding="async" src="${esc(r.logo)}">`:"▢"}</div>
+    <div class="rhead" onclick="openPartner(this)">
+      <div class="avatar">${r.logo?`<img loading="lazy" decoding="async" alt="" src="${esc(r.logo)}">`:esc((r.name_en||r.name_zh||'–').slice(0,1))}</div>
       <div class="rmain">
-        <div class="rname"><span class="flag">${flagOf(r.region)}</span>${esc(name)}${zhko?` <span style="color:var(--ink-dim);font-weight:400;font-size:12.5px">${esc(zhko)}</span>`:""}</div>
+        <div class="rname">${partnerNames(r)}</div>
         <div class="rsub">${esc(r.login_email)} · ${(r.kinds||[]).map(k=>esc(KIND_ZH[k]||k)).join("+")||"—"} · 注册 ${fmtTime(r.created_at)}</div>
       </div>
       ${mailPill}
+      <span class="coverage">${PartnerEditor.badge(r)}</span>
       <span class="pill ${r.status}">${STATUS_ZH[r.status]||r.status}</span>
       <span class="arrow">▾</span>
     </div>
-    <div class="detail">
+    <div class="detail"></div>
+  </div>`;
+}
+function openPartner(head){
+  const row=head.closest('.row'), r=row.record;
+  row.classList.toggle('open');
+  if(row.dataset.loaded)return;
+  row.querySelector('.detail').innerHTML=partnerDetails(r);
+  row.dataset.loaded='1';
+  PartnerEditor.bind(row,r,()=>{
+    head.querySelector('.rname').innerHTML=partnerNames(r);
+  });
+}
+function partnerDetails(r){
+  if(r.profile_id===null)return PartnerEditor.panel(r)+partnerRemoval(r);
+  return `
+      ${PartnerEditor.panel(r)}
+      <h3>合作方资料</h3>
       <div class="grid">
         ${kvHtml("国家/地区", `${flagOf(r.region)} ${esc(regionName(r.region))}`)}
         ${kvHtml("业务类型", chipsHtml(r.kinds, KIND_ZH))}
@@ -362,20 +368,8 @@ function rowHtml(r){
             <button class="abtn ok" style="padding:7px 14px;width:fit-content" onclick="saveContact('partner',${r.id},this)">保存联系方式</button>
           </div></div>
         ${kvHtml("登录邮箱", esc(r.login_email))}
-        ${kvHtml("简介(对方提交的原文)", esc(r.intro), true)}
-        <div class="kv full"><div class="k">简介三语版(网站按界面语言显示;没填的语言不显示)</div>
-          <div class="v" style="display:grid;gap:8px">
-            <textarea id="ien-${r.id}" placeholder="English intro" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:12.5px;padding:9px 11px;min-height:54px;font-family:inherit">${esc(r.intro_en)}</textarea>
-            <textarea id="izh-${r.id}" placeholder="中文简介" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:12.5px;padding:9px 11px;min-height:54px;font-family:inherit">${esc(r.intro_zh)}</textarea>
-            <textarea id="iko-${r.id}" placeholder="한국어 소개" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:12.5px;padding:9px 11px;min-height:54px;font-family:inherit">${esc(r.intro_ko)}</textarea>
-            <button class="abtn ok" style="padding:8px 16px;width:fit-content" onclick="saveIntro(${r.id},this)">保存三语简介</button>
-          </div></div>
         ${kvHtml("认证", proofHtml(r), true)}
         ${r.review_note ? kvHtml("上次审核备注", esc(r.review_note), true) : ""}
-        ${r.deep_coop ? kvHtml("深度合作", `<span style="color:var(--accent);font-family:var(--mono);font-size:12px">★ 该开发者已勾选「有兴趣申请深度合作」</span>`, true) : ""}
-        ${r.demo_url ? kvHtml("Demo 链接(仅内部可见)", linkHtml(r.demo_url), true) : ""}
-        ${r.demo_note ? kvHtml("Demo 访问说明", esc(r.demo_note), true) : ""}
-        ${r.feature_note ? kvHtml("上次精选驳回原因", esc(r.feature_note), true) : ""}
       </div>
       ${r.status==="pending" ? `
       <div class="acts">
@@ -394,29 +388,29 @@ function rowHtml(r){
           <button class="abtn no" onclick="review(${r.id},'reject',this)">确认驳回</button>
         </div>` : ""}
       </div>`}
-      <div class="acts" style="border-top:1px solid var(--line-soft);margin-top:12px;padding-top:12px">
-        <button class="abtn no" data-name="${esc(r.name_zh||r.name_en||r.email||"")}" onclick="deletePartner(${r.id}, this.dataset.name, 'profile', this)">清空资料(账号保留)</button>
-        <button class="abtn no" data-name="${esc(r.name_zh||r.name_en||r.email||"")}" onclick="deletePartner(${r.id}, this.dataset.name, 'account', this)">彻底删除账号</button>
-      </div>
-      <div class="amsg" id="amsg-${r.id}"></div>
-    </div>
-  </div>`;
+      ${partnerRemoval(r)}`;
 }
-
-async function saveIntro(id, btn){
-  btn.disabled=true; const old=btn.textContent; btn.textContent="保存中…";
-  try{
-    await api("intro",{ method:"POST", headers:{"content-type":"application/json"},
-      body:JSON.stringify({ id,
-        intro_en:document.getElementById("ien-"+id).value,
-        intro_zh:document.getElementById("izh-"+id).value,
-        intro_ko:document.getElementById("iko-"+id).value }) });
-    btn.textContent="已保存 ✓"; setTimeout(()=>{ btn.textContent=old; btn.disabled=false; },1200);
-  }catch(e){ btn.textContent="失败:"+e; btn.disabled=false; }
+function partnerRemoval(r){
+  return `<details class="danger-zone"><summary>${r.profile_id===null?'删除账号':'清空资料与删除账号'}</summary><div class="acts">
+        ${r.profile_id===null?'':`<button class="abtn no" data-name="${esc(r.name_zh||r.name_en||r.login_email||"")}" onclick="deletePartner(${r.id}, this.dataset.name, 'profile', this)">清空资料(账号保留)</button>`}
+        <button class="abtn no" data-name="${esc(r.name_zh||r.name_en||r.login_email||"")}" onclick="deletePartner(${r.id}, this.dataset.name, 'account', this)">彻底删除账号</button>
+      </div></details>
+      <div class="amsg" id="amsg-${r.id}" role="status"></div>`;
 }
 function toggleReject(id){ document.getElementById("rej-"+id).classList.toggle("on"); }
 
 async function review(id, action, btn){
+  if(curMode==="partners"){
+    const row=btn.closest('.row');
+    if(action==='approve' && row.matches('.unsaved:not(.working)')){
+      const feedback=row.querySelector('.feedback');
+      feedback.classList.add('error');
+      feedback.textContent='请先保存三语资料或撤销修改，再通过审核。';
+      row.querySelector('[data-task=save]').focus();
+      return;
+    }
+    if(!PartnerEditor.warn())return;
+  }
   const msg = document.getElementById("amsg-"+id);
   msg.className="amsg";
   const note = action==="reject" ? (document.getElementById("rejnote-"+id)?.value||"").trim() : "";
@@ -525,15 +519,15 @@ function gameDetailHtml(r){
         ${kvHtml("预告片", linkHtml(r.video))}
         ${kvHtml("一句话简介", esc(r.d_en), true)}
         ${kvHtml("完整介绍(原文)", `<div class="game-description">${SryDescription.render(r.full_en||r.full_zh||r.full_ko)}</div>`, true)}
-        <div class="kv full"><div class="k">三语内容(缺哪种就补哪种;网站按界面语言取,留空则回退到有内容的语言)</div>
+        <div class="kv full"><div class="k">三语内容 · 补全后请核对并保存</div>
           <div class="v" style="display:grid;gap:14px">
             ${["en","zh","ko"].map(L=>`
               <div style="border:1px solid var(--line);border-radius:8px;padding:11px 12px">
                 <div style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);margin-bottom:8px">${L.toUpperCase()}</div>
-                <input id="t${L}-${r.id}" placeholder="游戏名" value="${esc(r["t_"+L]||"")}" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12.5px;padding:8px 10px;margin-bottom:7px;font-family:inherit">
-                <input id="d${L}-${r.id}" placeholder="一句话简介" value="${esc(r["d_"+L]||"")}" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12.5px;padding:8px 10px;margin-bottom:7px;font-family:inherit">
-                <textarea id="f${L}-${r.id}" placeholder="完整介绍" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12.5px;padding:8px 10px;min-height:70px;font-family:inherit;margin-bottom:7px">${esc(r["full_"+L]||"")}</textarea>
-                <textarea id="s${L}-${r.id}" placeholder="团队 / 工作室介绍" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12.5px;padding:8px 10px;min-height:56px;font-family:inherit">${esc(r["studio_"+L]||"")}</textarea>
+                <input id="t${L}-${r.id}" placeholder="游戏名" value="${esc(r["t_"+L]||"")}" style="width:100%;padding:8px 10px;margin-bottom:7px;font-family:inherit">
+                <input id="d${L}-${r.id}" placeholder="一句话简介" value="${esc(r["d_"+L]||"")}" style="width:100%;padding:8px 10px;margin-bottom:7px;font-family:inherit">
+                <textarea id="f${L}-${r.id}" placeholder="完整介绍" style="width:100%;padding:8px 10px;min-height:70px;font-family:inherit;margin-bottom:7px">${esc(r["full_"+L]||"")}</textarea>
+                <textarea id="s${L}-${r.id}" placeholder="团队 / 工作室介绍" style="width:100%;padding:8px 10px;min-height:56px;font-family:inherit">${esc(r["studio_"+L]||"")}</textarea>
               </div>`).join("")}
             <button class="abtn" style="padding:8px 16px;width:fit-content" onclick="translateGame(${r.id},this)">补全三语并修复语言不符的内容</button>
             <button class="abtn ok" style="padding:8px 16px;width:fit-content" onclick="saveGameI18n(${r.id},this)">保存三语内容</button>
@@ -573,7 +567,7 @@ function gameDetailHtml(r){
         </div>` : ""}
       </div>
       <div class="acts" style="border-top:1px solid var(--line-soft);margin-top:12px;padding-top:12px">
-        <button class="abtn no" data-name="${esc(name)}" onclick="deleteGame(${r.id}, this.dataset.name, this)">🗑 删除这款游戏</button>
+        <button class="abtn no" data-name="${esc(name)}" onclick="deleteGame(${r.id}, this.dataset.name, this)">删除这款游戏</button>
         <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)">删除后不可恢复;开发者提交的重复申请可以从这里清理。</span>
       </div>
       <div class="amsg" id="amsg-${r.id}"></div>
@@ -791,6 +785,7 @@ async function deleteGame(id, name, btn){
   catch(e){ btn.textContent="删除失败:"+e; btn.disabled=false; }
 }
 async function deletePartner(id, name, mode, btn){
+  if(!PartnerEditor.warn())return;
   const tip = mode==="account" ? `确定彻底删除合作方账号「${name}」?账号、资料、解锁记录都会删除,不可恢复。` : `确定清空「${name}」的资料?账号保留,状态回到待审核,对方可重新填写。`;
   if(!confirm(tip)) return;
   const old=btn.textContent;btn.disabled=true;btn.textContent="删除中…";
@@ -900,12 +895,43 @@ async function featureSet(id, action, btn){
   }
 }
 
+function filterList(){
+  const query=$("#lookup").value.trim().toLowerCase();
+  const missing=curMode==="partners" && $("#missing").checked;
+  const rows=document.querySelectorAll("#list .row");
+  let shown=0;
+  for(const row of rows){
+    const r=row.record;
+    const matches=[r.name_en,r.name_zh,r.name_ko,r.t_en,r.t_zh,r.t_ko,r.studio_name,r.developer,r.login_email,r.id]
+      .some(value=>String(value||'').toLowerCase().includes(query));
+    row.hidden=!matches || (missing && (r.profile_id===null || ['zh','en','ko'].every(l=>r['intro_'+l]?.trim())));
+    if(!row.hidden)shown++;
+  }
+  $("#no-results").hidden=!rows.length||shown>0;
+  $("#load-status").textContent=query||missing?`匹配 ${shown} / ${rows.length} 条`:`已加载 ${rows.length} 条`;
+  $("#orderbar").hidden=!!query;
+  for(const handle of document.querySelectorAll(".draghandle"))handle.hidden=!!query;
+}
+$("#lookup").oninput=filterList;
+$("#missing").onchange=filterList;
+$("#refresh").onclick=()=>{if(PartnerEditor.warn())load({force:true})};
+function bindRows(data){
+  document.querySelectorAll('#list .row').forEach((row,i)=>{
+    row.record=data.rows[i];
+    const head=row.querySelector('.rhead');
+    head.tabIndex=0;head.setAttribute('role','button');head.setAttribute('aria-expanded','false');
+    head.addEventListener('click',()=>head.setAttribute('aria-expanded',row.classList.contains('open')));
+    head.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();head.click()}};
+  });
+  if(curMode!=="accounts")filterList();
+  else $("#no-results").hidden=true;
+}
 function renderList(d,state){
   if(state.mode==="accounts"){
     $("#ar-all").textContent="全部"+(((d.counts.developer||0)+(d.counts.partner||0))?`(${(d.counts.developer||0)+(d.counts.partner||0)})`:"");
     $("#ar-dev").textContent="开发者"+(d.counts.developer?`(${d.counts.developer})`:"");
     $("#ar-par").textContent="合作方"+(d.counts.partner?`(${d.counts.partner})`:"");
-    $("#list").innerHTML=d.rows.length?d.rows.map(acctRowHtml).join(""):`<div class="empty">没有匹配的账号</div>`;return;
+    $("#list").innerHTML=d.rows.length?d.rows.map(acctRowHtml).join(""):`<div class="empty">没有匹配的账号</div>`;bindRows(d);return;
   }
   const c=d.counts||{};
   $("#n-pending").textContent=c.pending?`(${c.pending})`:"";
@@ -915,6 +941,7 @@ function renderList(d,state){
   $("#n-rejected").textContent=c.rejected?`(${c.rejected})`:"";
   $("#n-merged").textContent=c.merged?`(${c.merged})`:"";
   $("#list").innerHTML=d.rows.length?d.rows.map(state.mode==="games"?gameRowHtml:rowHtml).join(""):`<div class="empty">这个状态下没有${state.mode==="games"?"游戏":"账号"}</div>`;
+  bindRows(d);
 }
 async function load({force=false}={}){
   const seq=++loadSequence;loadController?.abort();loadController=new AbortController();
@@ -926,7 +953,8 @@ async function load({force=false}={}){
   if(force)invalidateData();
   const cached=listCache.get(path),status=$("#load-status"),list=$("#list");
   $("#main").style.display="block";$("#locked").style.display="none";
-  if(cached){renderList(cached.data,state);if(Date.now()-cached.time<CACHE_TTL){status.textContent="已加载";list.setAttribute("aria-busy","false");return;}}
+  $("#no-results").hidden=true;
+  if(cached){renderList(cached.data,state);if(Date.now()-cached.time<CACHE_TTL){list.setAttribute("aria-busy","false");return;}}
   else list.innerHTML='<div class="empty">正在加载数据…</div>';
   status.textContent=cached?"正在更新数据…":"正在加载数据…";list.setAttribute("aria-busy","true");
   const epoch=cacheEpoch;
@@ -934,17 +962,25 @@ async function load({force=false}={}){
     const d=await api(path,{method:"GET",signal:loadController.signal});
     if(seq!==loadSequence)return;
     if(epoch!==cacheEpoch){return load({force:true});}
-    listCache.set(path,{data:d,time:Date.now()});renderList(d,state);status.textContent=`已加载 ${d.rows.length} 条`;
+    listCache.set(path,{data:d,time:Date.now()});renderList(d,state);if(state.mode==="accounts")status.textContent=`已加载 ${d.rows.length} 条`;
   }catch(e){
     if(seq!==loadSequence||e.name==="AbortError")return;
-    if(e==="not_logged_in"||e==="forbidden"){$("#main").style.display="none";$("#locked").style.display="block";}
+    if(e==="not_logged_in"||e==="forbidden"){invalidateData();list.replaceChildren();document.body.classList.add("unauthorized");$("#main").style.display="none";$("#locked").style.display="block";}
     else {status.textContent="加载失败，请点击刷新数据重试。";if(!cached)list.textContent="暂时无法获取数据。";}
   }finally{if(seq===loadSequence)list.setAttribute("aria-busy","false");}
 }
 
 $("#modes").addEventListener("click",(e)=>{
   const b=e.target.closest(".tab"); if(!b) return;
+  if(!PartnerEditor.warn())return;
+  clearTimeout(acctQTimer);
   curMode=b.dataset.m; curTab="pending";
+  $("#lookup").value="";$("#missing").checked=false;
+  $(".lookup").hidden=curMode==="accounts";
+  $("#missing-filter").hidden=curMode!=="partners";
+  $("#lookup").placeholder=curMode==="games"?"搜索当前列表的游戏名、工作室或邮箱":"搜索当前列表的公司名或邮箱";
+  $("#no-results").hidden=true;
+  $("#orderbar").hidden=false;
   $("#tab-verified").firstChild.nodeValue=curMode==="games"?"已上架":"已通过";
   document.querySelectorAll("#modes .tab").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.toggle("on",x.dataset.s==="pending"));
@@ -955,10 +991,10 @@ $("#modes").addEventListener("click",(e)=>{
   $("#tab-feature").style.display = curMode==="games" ? "inline-flex" : "none";
   $("#tab-merged").style.display = curMode==="games" ? "inline-flex" : "none";
   $("#modelead").textContent = curMode==="accounts"
-    ? "管理所有注册账号。可按身份筛选、按邮箱搜索;停用后账号无法登录,恢复后即可正常使用。"
+    ? "按身份或邮箱查找账号，管理登录权限。"
     : curMode==="games"
-    ? "审核和管理游戏资料。在已上架列表展开游戏后，可直接编辑内容；保存后保持上架。驳回需填写原因。"
-    : "审核合作方账号资料。通过后对方账号激活并可出现在 Partners 列表;驳回需填写原因,对方修改重交后会回到\"待审核\"。";
+    ? "核对游戏内容和上架申请。已上架的游戏保存修改后会直接更新。"
+    : "核对认证材料与三语资料。审核通过后，合作方将出现在公开列表。";
   load();
 });
 $("#acctbar").addEventListener("click",(e)=>{
@@ -974,6 +1010,7 @@ $("#acct-q").addEventListener("input",()=>{
 });
 $("#tabs").addEventListener("click",(e)=>{
   const b=e.target.closest(".tab"); if(!b) return;
+  if(!PartnerEditor.warn())return;
   curTab=b.dataset.s;
   document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.toggle("on",x===b));
   load();
@@ -1018,5 +1055,8 @@ $("#syncbtn").onclick = async ()=>{
   finally{ b.disabled=false; }
 };
 
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $("#lightbox").classList.contains("on"))$("#lightbox").classList.remove("on");
+});
 load();
-</script>
+</script></body></html>
