@@ -12,7 +12,9 @@ const assert = require('node:assert/strict');
     await page.route('https://fonts.**', r=>r.abort());
     await page.route('**/api/**', r=>{
       const path = new URL(r.request().url()).pathname;
-      const json = path==='/api/games' ? [game] : path==='/api/partners' ? [{id:1,name_en:'SuperLongStudioNameWithoutAnySpacesOrBreaks',kinds:['publishing'],region:'US',website:'https://example.com',steam_url:'https://example.com'}]
+      const json = path==='/api/games' ? [game] : path==='/api/partners' ? [{id:1,name_en:'SuperLongStudioNameWithoutAnySpacesOrBreaks',
+        works:[{title,url:'https://example.com/game',cover:'/missing.png'},{title:'unsafe',url:'javascript:alert(1)'}],
+        topics:{platforms:['PC','Mobile'],services:['localization','production']},intro_en:'<img> **Text**\n'+title.repeat(18),kinds:['publishing'],region:'US',website:'https://example.com',steam_url:'https://example.com'}]
         : {loggedIn:true,role:'partner',email:'longaccountname@example.com',status:'verified',ids:[]};
       return r.fulfill({json});
     });
@@ -47,6 +49,16 @@ const assert = require('node:assert/strict');
         await page.click('#f-featured');
         assert.equal(await page.locator('#grid .card.featured').count(),1);
         await page.click('#clear');
+      }
+      if(file==='partner'){
+        await page.click('#lang [data-l="en"]');
+        assert.equal(await page.locator('.work').count(),1);
+        assert.equal(await page.textContent('.work strong'),title);
+        assert.equal(await page.locator('#pintro img').count(),0);
+        assert.equal(await page.textContent('#pintro strong'),'Text');
+        await page.click('#pintro .more');
+        assert.equal(await page.getAttribute('#pintro .more','aria-expanded'),'true');
+        assert.equal(await page.locator('#topics dd span').count(),4);
       }
       for (const width of [320,360,390,560,768,1024,1152,1440]) {
         await page.setViewportSize({width,height:850});

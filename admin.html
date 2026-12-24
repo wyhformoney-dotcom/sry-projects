@@ -310,7 +310,7 @@ function matchingHtml(data,role,legacy=''){
   const rows=SryMatch.summary(data,role,'zh');
   if(legacy && (!data?.funding || data.funding.mode==='unspecified')) rows.push(['历史预算记录',legacy]);
   if(!rows.length)return '';
-  return kvHtml(role==='developer'?'工作室默认偏好 · 内部可见':'合作与资金 · 内部可见',
+  return kvHtml(role==='developer'?'工作室默认偏好 · 内部可见':role==='partner'?'合作方向与资金（资金仅内部可见）':'合作与资金 · 内部可见',
     rows.map(([k,v])=>`<div style="margin-bottom:6px;overflow-wrap:anywhere"><b>${esc(k)}</b>　${esc(v)}</div>`).join(''),true);
 }
 function partnerNames(r){
@@ -345,6 +345,19 @@ function openPartner(head){
     head.querySelector('.rname').innerHTML=partnerNames(r);
   });
 }
+function partnerSuggestions(r){
+  const tasks=[];
+  if(!r.works?.length) tasks.push('添加作品名称与商店链接');
+  else if(r.editorial_works) tasks.push('请合作方确认平台整理的作品及排序');
+  if(!r.website&&!r.steam_url) tasks.push('补充官网或 Steam 主页');
+  else if(!r.website) tasks.push('补充官网（如有）');
+  const missing=[];
+  if(!r.matching?.platforms?.length) missing.push('平台');
+  if(!r.matching?.stages?.length) missing.push('项目阶段');
+  if(!r.genres?.length) missing.push('游戏品类');
+  if(missing.length) tasks.push('可补充关注的'+missing.join('、'));
+  return tasks.length ? kvHtml('资料建议（选填）',tasks.join('。'),true) : '';
+}
 function partnerDetails(r){
   if(r.profile_id===null)return PartnerEditor.panel(r)+partnerRemoval(r);
   return `
@@ -356,6 +369,9 @@ function partnerDetails(r){
         ${matchingHtml(r.matching,'partner',r.pref_budget)}
         ${kvHtml("关注市场", chipsHtml(r.markets, MARKET_ZH))}
         ${kvHtml("关注品类", chipsHtml(r.genres, GENRE_ZH))}
+        ${kvHtml(r.collaboration?"公开合作案例":"公开代表作", (r.works||[]).map(w=>SrySafety.web(w.url) ? `<a href="${esc(SrySafety.web(w.url))}" target="_blank" rel="noopener noreferrer">${esc(w.title)} ↗</a>` : '').join('　') || '未提供，可在公司资料中补充',true)}
+        ${partnerSuggestions(r)}
+        ${kvHtml("公开匹配标签",r.share_topics ? '已授权展示平台、阶段、非资金服务、品类与市场' : '未授权，主页仅可从公开简介提炼合作方向',true)}
         ${kvHtml("Steam 发行页", linkHtml(r.steam_url))}
         ${kvHtml("官网", linkHtml(r.website))}
         <div class="kv full"><div class="k">对外联系邮箱(可直接修改)</div>

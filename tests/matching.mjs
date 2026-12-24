@@ -80,7 +80,26 @@ test('D1 matching data remains private and editable for each owner, admin and ga
     }
     await DB.exec("UPDATE games SET status='merged';");
     assert.equal((await call(submissions,1,'matching',change)).error,'not_found');
+    const publicDetail=async()=> (await call(partners,1,'partners?id=2'))[0];
+    assert.deepEqual((await publicDetail()).topics,{});
+    const work={title:'Test',url:'https://store.steampowered.com/app/123/'};
+    const entry={...partner,works:[work],genres:['Puzzle'],matching:{...partner.matching,services:['funding','marketing']}};
+    for(const works of [[work,work],[{...work,url:'javascript:alert(1)'}],[{...work,url:'https://store.steampowered.com/'}],[{...work,title:''}]]){
+      assert.equal((await call(profile,2,'save',{...entry,works})).error,'invalid_works');
+    }
+    assert.ok((await call(profile,2,'save',entry)).ok);
+    assert.deepEqual((await publicDetail()).topics,{});
+    assert.equal((await publicDetail()).works[0].title,'Test');
+    assert.ok((await call(profile,2,'save',{...entry,share_topics:true})).ok);
+    const published=await publicDetail();
+    assert.deepEqual(published.topics,{platforms:['PC'],regions:['Japan'],stages:[],services:['marketing'],genres:['Puzzle']});
+    assert.doesNotMatch(JSON.stringify(published),/private brief|234567|matching|funding|proof|@example/);
+    assert.deepEqual((await call(profile,2,'me')).profile.works,[work]);
+    assert.equal((await call(admin,0,'partners?status=verified')).rows[0].share_topics,true);
+    assert.ok((await call(profile,2,'save',{...entry,works:[],share_topics:false})).ok);
+    assert.deepEqual((await publicDetail()).topics,{});
+    assert.deepEqual((await publicDetail()).works,[]);
     await DB.exec("DELETE FROM games; DELETE FROM partner_profiles;");
-    for(const table of ['game_matching','partner_matching'])assert.equal((await DB.prepare('SELECT count(*) AS n FROM '+table).first()).n,0);
+    for(const table of ['game_matching','partner_matching','partner_showcases'])assert.equal((await DB.prepare('SELECT count(*) AS n FROM '+table).first()).n,0);
   } finally {await mf.dispose();}
 });

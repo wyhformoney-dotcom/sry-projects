@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/assets/matching.css">
 <script defer src="/assets/matching.js"></script>
 <script defer src="/assets/terms.js"></script>
+<script defer src="/assets/genres.js"></script>
 <script defer src="/assets/profile.js"></script>
 <link rel="stylesheet" href="/assets/navigation.css">
 <link rel="stylesheet" href="/assets/forms.css">
@@ -120,6 +121,25 @@
         </div>
         <button class="plus steam" id="extra-steam" aria-expanded="false" aria-controls="steam-wrap"><i data-icon="plus"></i><span data-t="steam"></span></button>
         <div class="field" id="steam-wrap" hidden><label for="par-steam" data-t="p8"></label><input type="url" id="par-steam" placeholder="https://store.steampowered.com/publisher/…" maxlength="400"></div>
+        <button class="plus steam" type="button" id="extra-works" aria-expanded="false" aria-controls="works-wrap"><i data-icon="plus"></i><span data-t="works"></span></button>
+        <div class="field" id="works-wrap" hidden>
+          <p class="help" data-t="worksHint"></p>
+          <div class="work-row">
+            <input type="text" id="work-title-0" maxlength="100" data-ph="workTitle">
+            <input type="url" id="work-url-0" maxlength="400" data-ph="workLink">
+            <button type="button" data-clear="0" data-t="clearWork"></button>
+          </div>
+          <div class="work-row">
+            <input type="text" id="work-title-1" maxlength="100" data-ph="workTitle">
+            <input type="url" id="work-url-1" maxlength="400" data-ph="workLink">
+            <button type="button" data-clear="1" data-t="clearWork"></button>
+          </div>
+          <div class="work-row">
+            <input type="text" id="work-title-2" maxlength="100" data-ph="workTitle">
+            <input type="url" id="work-url-2" maxlength="400" data-ph="workLink">
+            <button type="button" data-clear="2" data-t="clearWork"></button>
+          </div>
+        </div>
       </div>
       <div class="panel" hidden>
         <div class="field">
@@ -134,6 +154,10 @@
         <div class="field">
           <div class="label"><span id="markets-label" data-t="p7"></span><em>*</em><small data-t="multi"></small></div>
           <div id="par-markets" class="chips" role="group" aria-labelledby="markets-label"></div>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="share-topics"><span data-t="shareTopics"></span></label>
+          <p class="help" data-t="shareNote"></p>
         </div>
       </div>
       <div class="panel" hidden>

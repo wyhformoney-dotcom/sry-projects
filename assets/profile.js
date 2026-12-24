@@ -17,10 +17,6 @@ const icons = {
   "pin": "M12 22q-8-8-8-13a8 8 0 1 1 16 0q0 5-8 13M9 9a3 3 0 1 1 6 0 3 3 0 1 1-6 0",
   "lock": "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"
 };
-const GENRES = ["Action","Adventure","RPG","Strategy","Simulation","Puzzle","Platformer","Shooter","Survival","Horror","Roguelite","Metroidvania","Souls-like","Visual Novel","Card Game","Open World","Narrative","Comedy","Co-op","Multiplayer","Other"];
-const GENRE_ZH = {"Action":"动作","Adventure":"冒险","RPG":"角色扮演","Strategy":"策略","Simulation":"模拟","Puzzle":"解谜","Platformer":"平台","Shooter":"射击","Survival":"生存","Horror":"恐怖","Roguelite":"肉鸽","Metroidvania":"银河恶魔城","Souls-like":"类魂","Visual Novel":"视觉小说","Card Game":"卡牌","Open World":"开放世界","Narrative":"叙事","Comedy":"喜剧","Co-op":"合作","Multiplayer":"多人","Other":"其他"};
-const GENRE_KO = {"Action":"액션","Adventure":"어드벤처","RPG":"RPG","Strategy":"전략","Simulation":"시뮬레이션","Puzzle":"퍼즐","Platformer":"플랫포머","Shooter":"슈터","Survival":"생존","Horror":"호러","Roguelite":"로그라이트","Metroidvania":"메트로배니아","Souls-like":"소울라이크","Visual Novel":"비주얼 노벨","Card Game":"카드 게임","Open World":"오픈 월드","Narrative":"내러티브","Comedy":"코미디","Co-op":"협동","Multiplayer":"멀티플레이어","Other":"기타"};
-const GENRE_L = { en:Object.fromEntries(GENRES.map(g=>[g,g])), zh:GENRE_ZH, ko:GENRE_KO };
 const regionLabels=Object.fromEntries(['en','zh','ko'].map(l=>[l,Object.fromEntries(
   SryMatch.regions.map(r=>[r,SryMatch.label(r,l)])
 )]));
@@ -140,7 +136,7 @@ const I18N = {
     "drag": " or drop it here",
     "search": "Search or select",
     "intro": "Company overview",
-    "introHint": "Introduce your company and notable releases for your public profile.",
+    "introHint": "Briefly describe your company and the games you are looking for.",
     "steam": "Add Steam publisher page (optional)",
     "next": "Next",
     "prev": "Back",
@@ -243,7 +239,7 @@ const I18N = {
     "drag": " 或拖放图片到这里",
     "search": "搜索或选择",
     "intro": "公司简介",
-    "introHint": "简要介绍公司和代表作品，将展示在合作方主页。",
+    "introHint": "简要介绍公司和希望合作的项目，代表作可在下方单独添加。",
     "steam": "添加 Steam 发行商主页（选填）",
     "next": "下一步",
     "prev": "上一步",
@@ -346,7 +342,7 @@ const I18N = {
     "drag": " 또는 여기에 끌어 놓기",
     "search": "검색 또는 선택",
     "intro": "회사 소개",
-    "introHint": "회사와 대표작을 소개해 주세요. 파트너 페이지에 공개됩니다.",
+    "introHint": "회사와 찾고 있는 게임을 간단히 소개해 주세요. 대표작은 아래에 추가할 수 있습니다.",
     "steam": "Steam 배급사 페이지 추가 (선택)",
     "next": "다음",
     "prev": "이전",
@@ -356,11 +352,34 @@ const I18N = {
   },
 };
 
+Object.assign(I18N.zh,{
+  works:'代表作品（选填，最多 3 款）',workTitle:'游戏名称',workLink:'商店或官网链接',clearWork:'清除',
+  worksHint:'作品将在公司主页公开。填写游戏名称和 HTTPS 链接。Steam 游戏页可自动显示封面。清除后保存即可移除。',
+  shareTopics:'在公司主页公开所选的平台、项目阶段、非资金服务、游戏品类和市场',
+  shareNote:'默认不公开这些选项。资金信息、理想项目描述和审核材料始终保密。',
+  workError:'请填写游戏名称和不重复的 HTTPS 链接。Steam 请使用游戏详情页链接。'
+});
+Object.assign(I18N.en,{
+  works:'Selected titles (optional, up to 3)',workTitle:'Game title',workLink:'Store or website URL',clearWork:'Clear',
+  worksHint:'These games will appear on your public profile. Enter a title and HTTPS link. Steam game links can display cover art. Clear and save to remove.',
+  shareTopics:'Publish my selected platforms, stages, non-financial services, genres and markets on my company profile',
+  shareNote:'Private by default. Funding details, ideal project descriptions and verification documents stay private.',
+  workError:'Enter a game title and a unique HTTPS link. For Steam, use the game page URL.'
+});
+Object.assign(I18N.ko,{
+  works:'대표작 (선택, 최대 3개)',workTitle:'게임 이름',workLink:'스토어 또는 공식 사이트 URL',clearWork:'지우기',
+  worksHint:'회사 페이지에 공개됩니다. 게임 이름과 HTTPS 링크를 입력해 주세요. Steam 게임 링크는 표지를 자동으로 표시할 수 있습니다. 지운 후 저장하면 삭제됩니다.',
+  shareTopics:'선택한 플랫폼, 프로젝트 단계, 자금 외 지원 분야, 장르 및 지역을 회사 페이지에 공개합니다',
+  shareNote:'기본 설정은 비공개입니다. 자금 정보, 희망 프로젝트 설명 및 인증 자료는 항상 비공개입니다.',
+  workError:'게임 이름과 중복되지 않는 HTTPS 링크를 입력해 주세요. Steam은 게임 상세 페이지 링크를 사용해 주세요.'
+});
+
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 let lang = SryNav.language;
 const T = () => I18N[lang];
 for (const locale of Object.keys(I18N)) {
+  I18N[locale].errors.invalid_works=I18N[locale].workError;
   Object.assign(I18N[locale].errors, SryTerms.errors('partner', locale));
 }
 const steps = all('.step'), panels = all('.panel');
@@ -642,6 +661,10 @@ function render() {
   $('#kicker').textContent=account ? 'SRY GAME HUB / '+roles[lang][account.role==='partner'?0:1] : 'SRY GAME HUB';
   all('[data-t]').forEach(node=>{node.textContent=t[node.dataset.t];});
   all('[data-ph]').forEach(node=>{node.placeholder=t[node.dataset.ph];});
+  all('.work-row').forEach((row,i)=>{
+    for(const input of row.querySelectorAll('input')) input.setAttribute('aria-label',input.placeholder+' '+(i+1));
+    row.querySelector('button').setAttribute('aria-label',t.clearWork+' '+(i+1));
+  });
   if (!account) {
     if (loadError) {
       $('#locked').hidden=false;
@@ -705,12 +728,39 @@ function clearFieldError(node){
 }
 document.addEventListener('input',e=>clearFieldError(e.target));
 const value = id=>$(id).value.trim();
+const readWorks=()=>[0,1,2].map(i=>({title:value('#work-title-'+i),url:value('#work-url-'+i)}));
+all('[data-clear]').forEach(button=>{
+  button.onclick=()=>{
+    for(const input of button.parentNode.querySelectorAll('input')) input.value='';
+    clearFieldError(button);
+    button.parentNode.querySelector('input').focus();
+  };
+});
+function validateWorks(){
+  const seen=new Set();
+  for(const [i,{title,url}] of readWorks().entries()){
+    if(!title&&!url) continue;
+    let link;
+    try{link=new URL(url)}catch{}
+    const steam=link?.hostname==='store.steampowered.com';
+    const app=steam&&link.pathname.match(/^\/app\/(\d{1,10})(?:\/|$)/);
+    const key=app?'steam:'+app[1]:link?.href;
+    if(!title||link?.protocol!=='https:'||link.username||link.password||!link.hostname.includes('.')||
+        link.href.length>400||(steam&&!app)||seen.has(key)){
+      expand($('#extra-works'),true);
+      return invalid((title?'#work-url-':'#work-title-')+i,'invalid_works');
+    }
+    seen.add(key);
+  }
+  return true;
+}
 function validate(i) {
   if (i===0) {
     if (!value('#par-name-en')) return invalid('#par-name-en','name_required');
     if (!parLogo) return invalid('#par-logobtn','logo_required');
     if (!regionCode) return invalid('#par-region','region_invalid');
     if (!value('#par-intro')) return invalid('#par-intro','intro_required');
+    if(!validateWorks()) return false;
     for(const id of ['#par-web','#par-steam']) {
       if(value(id) && !/^https?:\/\/\S+$/i.test(value(id))) {
         if(id==='#par-steam') expand($('#extra-steam'),true);
@@ -766,6 +816,7 @@ $('#par-save').onclick=async()=>{
       name_en:value('#par-name-en'), name_zh:value('#par-name-zh'), name_ko:value('#par-name-ko'),
       logo:parLogo, kinds:[...selected.kinds], region:regionCode, intro:value('#par-intro'),
       genres:[...selected.genres], markets, matching,
+      works:readWorks().filter(w=>w.title),share_topics:$('#share-topics').checked,
       steam_url:value('#par-steam'), website:value('#par-web'),
       contact_email:value('#par-email'), contact_public:$('#par-public').checked,
       proof_type:$('#par-prooftype').value, proof_image:proof, terms_version:SryTerms.version.partner
@@ -829,6 +880,12 @@ async function init() {
     for(const l of ['en','zh','ko']) $('#par-name-'+l).value=p['name_'+l] || '';
     $('#par-web').value=p.website || '';
     $('#par-steam').value=p.steam_url || '';
+    (p.works||[]).slice(0,3).forEach((w,i)=>{
+      $('#work-title-'+i).value=w.title;
+      $('#work-url-'+i).value=w.url;
+    });
+    expand($('#extra-works'),!!p.works?.length);
+    $('#share-topics').checked=p.share_topics===true;
     $('#par-email').value=p.contact_email || '';
     $('#par-public').checked=p.contact_public!==0;
     expand($('#extra-names'),!!(p.name_zh||p.name_ko));

@@ -1,3 +1,4 @@
+import {showcases, publicShowcase, showcaseStatement, normalizeWorks} from '../../lib/partner-showcase.js';
 import { validMatching, validFunding, matchingFor, saveProfile } from "../../lib/matching.js";
 import { MAX_UPLOAD, ALLOWED_IMG } from '../../lib/images.js';
 // Cloudflare Pages Function —— 账号资料:读取/保存 + 认证材料上传(R2) + 企业邮箱验证
@@ -113,6 +114,9 @@ async function handleMe(env, s) {
        FROM partner_profiles WHERE account_id = ?`
     ).bind(s.aid).first();
     if (profile) {
+      const saved=(await showcases(env.DB,[s.aid])).get(s.aid);
+      profile.works=publicShowcase(s.aid,profile.name_en,saved).works.map(({title,url})=>({title,url}));
+      profile.share_topics=!!saved?.topics;
       for (const k of ["kinds", "genres", "markets"]) {
         try { profile[k] = JSON.parse(profile[k] || "[]"); } catch { profile[k] = []; }
       }
@@ -151,6 +155,8 @@ async function handleSave(env, s, request) {
     await saveProfile(env.DB,statement,account.role,s.aid,b.matching);
     return json({ ok: true });
   } else {
+    const works=b.works===undefined ? undefined : normalizeWorks(b.works);
+    if (works===null || (b.share_topics===true && !b.matching)) return bad("invalid_works");
     const name_en = S(b.name_en, 120);
     const name_zh = S(b.name_zh, 120);
     const name_ko = S(b.name_ko, 120);
@@ -206,7 +212,10 @@ async function handleSave(env, s, request) {
       JSON.stringify(genres), JSON.stringify(markets), steam_url, website,
       contact_email, proof_type, proof_image, b.contact_public === false ? 0 : 1
     );
-    await saveProfile(env.DB,statement,account.role,s.aid,b.matching);
+    const extra=works===undefined ? [] : [
+      await showcaseStatement(env.DB,s.aid,works,b.share_topics===true,b.matching,genres)
+    ];
+    await saveProfile(env.DB,statement,account.role,s.aid,b.matching,false,extra);
   }
 
   if (account.status === "rejected") {

@@ -1,3 +1,4 @@
+import {showcases, publicShowcase} from '../../lib/partner-showcase.js';
 import { matchingFor } from "../../lib/matching.js";
 import { readSteamImage } from '../../lib/images.js';
 import { steamDescription as aStrip } from "../../lib/steam-description.js";
@@ -66,8 +67,15 @@ async function handleList(env, request) {
      ORDER BY a.created_at DESC LIMIT 200`
   ).bind(...binds).all();
 
+  const published=await showcases(env.DB,(results||[]).map(r=>r.id));
   const extras=await matchingFor(env.DB,'partner',(results||[]).map(r=>r.id));
   const rows = (results || []).map((r) => {
+    const saved=published.get(r.id);
+    const showcase=publicShowcase(r.id,r.name_en,saved);
+    r.works=showcase.works;
+    r.collaboration=showcase.collaboration;
+    r.editorial_works=!saved && !!r.works.length;
+    r.share_topics=!!saved?.topics;
     r.matching=extras.get(r.id) || null;
     for (const k of ["kinds", "genres", "markets"]) {
       try { r[k] = JSON.parse(r[k] || "[]"); } catch { r[k] = []; }

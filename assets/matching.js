@@ -5,6 +5,7 @@ const SryMatch = (()=>{
     partner:['Funding offered per project','单个项目可提供的资金范围','프로젝트당 지원 가능 금액'],
     developer:['Funding needed per project','单个项目的资金需求范围','프로젝트당 필요 자금'],
     game:['Funding needed for this game','这款游戏需要的资金范围','이 게임에 필요한 자금'],
+    defaultPrivacy:['Optional · Private unless you choose to share the categories below.','选填 · 默认保密，可在下方选择公开部分信息。','선택 · 기본은 비공개이며 아래에서 일부 항목을 공개할 수 있습니다.'],
     privacy:['Optional · Only visible to you and SRY reviewers.','选填 · 仅你和 SRY 审核团队可见。','선택 · 본인과 SRY 심사팀만 볼 수 있습니다.'],
     shared:['Shared between your partner profile and recommendation preferences.','入驻资料和推荐偏好共用这一资金范围。','파트너 프로필과 추천 설정에 같은 자금 범위가 적용됩니다.'],
     defaultHint:['Used as a default for new games. You can change it per game.','作为新投稿的默认值。每款游戏都可以单独调整。','새 게임의 기본값이며 게임별로 변경할 수 있습니다.'],
@@ -236,7 +237,7 @@ const SryMatch = (()=>{
       const open=details?.open ?? fields[scope].some(k=>k!=='regions' && model[k]?.length);
       details=element('details');
       details.open=open;
-      details.append(element('summary','',t({partner:'more',developer:'about',game:'project'}[scope])),element('p','',t('privacy')));
+      details.append(element('summary','',t({partner:'more',developer:'about',game:'project'}[scope])),element('p','',t(scope==='partner'?'defaultPrivacy':'privacy')));
       for(const key of fields[scope])if(key!=='regions')field(details,key);
       root.append(details);
     }

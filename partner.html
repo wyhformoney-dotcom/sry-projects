@@ -9,33 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
-  .wrap{ max-width:680px; margin:0 auto; padding:40px 20px 90px; }
-  .backlink{ display:inline-block; font-family:var(--sans); font-size:14px; color:var(--ink-dim); margin-bottom:22px; }
-  .backlink:hover{ color:var(--accent); }
-
-  .pcard{ overflow-wrap:anywhere; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
-  .phead{ display:flex; gap:18px; align-items:center; margin-bottom:18px; }
-  .plogo{ width:76px; height:76px; border-radius:14px; background:var(--panel2); border:1px solid var(--line);
-    display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; color:var(--ink-faint); font-size:26px; }
-  .plogo img{ width:100%; height:100%; object-fit:cover; }
-  .pname{ font-weight:900; font-size:23px; letter-spacing:-.01em; }
-  .pregion{ font-family:var(--sans); font-size:14px; color:var(--ink-faint); margin-top:6px; }
-  .pkinds{ display:flex; gap:7px; flex-wrap:wrap; margin-bottom:18px; }
-  .kpill{ font-family:var(--sans); font-size:13px; font-weight:700; letter-spacing:.06em; padding:5px 12px;
-    border-radius:13px; background:var(--accent); color:var(--accent-ink); }
-  .kpill.inv{ background:transparent; color:var(--accent); border:1px solid var(--accent); }
-  .pintro{ font-size:14px; line-height:1.75; color:var(--ink-dim); margin-bottom:20px; white-space:pre-wrap; }
-  .plinks{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px; }
-  .plinks a{ font-family:var(--sans); font-size:14px; letter-spacing:.05em; color:var(--ink-dim); }
-  .plinks a:hover{ color:var(--accent); }
-
-  .contactbar{ border-top:1px solid var(--line-soft); padding-top:22px; }
-  .getbtn{ width:100%; padding:14px 0; border:none; border-radius:9px; cursor:pointer;
-    background:var(--accent); color:var(--accent-ink); font-family:var(--sans); font-weight:700; font-size:16px; letter-spacing:normal; }
-  .getbtn:disabled{ opacity:.5; cursor:default; }
-  .gatemsg{ font-size:12.5px; color:var(--ink-dim); line-height:1.7; margin-top:12px; display:none; }
-  .gatemsg a{ color:var(--accent); }
-
   .cmodal-mask{ position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; display:none; align-items:center; justify-content:center; padding:20px; }
   .cmodal{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; max-width:420px; width:100%; }
   .cmodal .ct{ font-weight:900; font-size:17px; margin-bottom:6px; }
@@ -52,39 +25,46 @@
 <script src="/assets/catalog.js"></script>
 
 <link rel="stylesheet" href="/assets/navigation.css">
+<link rel="stylesheet" href="/assets/partner.css">
+<script src="/assets/matching.js"></script>
+<script src="/assets/genres.js"></script>
 <nav class="nav" data-page="partner"></nav>
 <script src="/assets/navigation.js"></script>
 
-<div class="wrap">
-  <a class="backlink" href="/partners.html" id="backlink"></a>
-  <div class="state" id="loading">…</div>
+<main class="partner-page">
+  <a class="backlink" href="/partners" id="backlink"></a>
+  <div class="state" id="loading" role="status">…</div>
   <div class="state" id="notfound"></div>
-
-  <div class="pcard" id="pcard" style="display:none">
-    <div class="phead">
-      <div class="plogo" id="plogo">▢</div>
-      <div>
-        <div class="pname cjk-swap" id="pname"></div>
-        <div class="pregion" id="pregion"></div>
+  <article id="pcard" style="display:none">
+    <header class="identity">
+      <div class="plogo" id="plogo"></div>
+      <div class="company">
+        <div class="identity-title"><h1 id="pname"></h1><span id="verified"></span></div>
+        <div class="byline"><span id="pregion"></span><span id="pkinds"></span></div>
       </div>
+      <div class="actions">
+        <button id="getbtn"></button>
+        <div id="plinks"></div>
+      </div>
+    </header>
+    <section id="portfolio" hidden>
+      <h2 id="work-title"></h2>
+      <div id="works"></div>
+    </section>
+    <div class="profile-info">
+      <section id="about"><h2 id="about-title"></h2><div id="pintro"></div></section>
+      <aside id="focus" hidden><h2 id="focus-title"></h2><dl id="topics"></dl></aside>
     </div>
-    <div class="pkinds" id="pkinds"></div>
-    <div class="pintro cjk-swap" id="pintro"></div>
-    <div class="plinks" id="plinks"></div>
-    <div class="contactbar">
-      <button class="getbtn" id="getbtn"></button>
-      <div class="gatemsg cjk-swap" id="gatemsg"></div>
-    </div>
-  </div>
-</div>
+  </article>
+</main>
 
-<div class="cmodal-mask" id="gmask"><div class="cmodal">
+<div class="cmodal-mask" id="gmask"><div class="cmodal" role="dialog" aria-modal="true" aria-labelledby="gm-title">
   <div class="ct" id="gm-title"></div>
   <div class="cn" id="gm-msg" style="line-height:1.7;margin-bottom:18px"></div>
   <a class="cclose" id="gm-cta" style="display:block;text-align:center;text-decoration:none"></a>
   <button class="cclose" id="gm-close" style="background:transparent;color:var(--ink-dim);border:1px solid var(--line);margin-top:10px"></button>
 </div></div>
-<div class="cmodal-mask" id="cmask"><div class="cmodal">
+<div class="cmodal-mask" id="cmask"><div class="cmodal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
   <div class="ct" id="cm-title"></div>
   <div class="cn" id="cm-name"></div>
   <div class="cbox"><a id="cm-contact" href="#"></a><button class="copybtn" id="cm-copy">COPY</button></div>
@@ -95,12 +75,12 @@
 <script>
 const PRESET_SVG={solo:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#16170f"/><circle cx="24" cy="19" r="7" fill="none" stroke="#c6f24e" stroke-width="2.4"/><path d="M12 38c0-7 5.4-11 12-11s12 4 12 11" fill="none" stroke="#c6f24e" stroke-width="2.4" stroke-linecap="round"/></svg>',team:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#16170f"/><circle cx="18" cy="18" r="5" fill="none" stroke="#c6f24e" stroke-width="2.2"/><circle cx="32" cy="20" r="4" fill="none" stroke="#c6f24e" stroke-width="2"/><path d="M9 37c0-6 4-9.5 9-9.5s9 3.5 9 9.5" fill="none" stroke="#c6f24e" stroke-width="2.2" stroke-linecap="round"/><path d="M29 31.5c1-.9 2.4-1.5 4-1.5 4 0 6.5 2.8 6.5 7" fill="none" stroke="#c6f24e" stroke-width="2" stroke-linecap="round"/></svg>',studio:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#16170f"/><rect x="13" y="14" width="22" height="21" rx="2" fill="none" stroke="#c6f24e" stroke-width="2.2"/><path d="M19 35v-6h4v6M25 35v-6h4v6M18 20h3M27 20h3M18 24.5h3M27 24.5h3" stroke="#c6f24e" stroke-width="2" stroke-linecap="round"/></svg>'};
 function logoSrc(v){ return (typeof v==="string"&&v.startsWith("preset:")) ? "data:image/svg+xml,"+encodeURIComponent(PRESET_SVG[v.slice(7)]||PRESET_SVG.solo) : v; }
-const KIND_L = { en:{publishing:"PUBLISHING",investment:"INVESTMENT"}, zh:{publishing:"发行",investment:"投资"}, ko:{publishing:"퍼블리싱",investment:"투자"} };
+const KIND_L = { en:{publishing:"Publishing",investment:"Investment"}, zh:{publishing:"发行",investment:"投资"}, ko:{publishing:"퍼블리싱",investment:"투자"} };
 const flagOf = (cc)=>/^[A-Z]{2}$/.test(cc||"") ? String.fromCodePoint(...[...cc].map(c=>0x1F1A5+c.charCodeAt(0))) : "";
 
 const I18N = {
   en:{ nlProjects:"Projects", nlPartners:"Partners", nlEvents:"Events", poweredBy:"powered by SRY Interactive ↗", back:"← All Partners", notfound:"Partner not found or not yet verified.", signin:"Sign In",
-    get:"GET CONTACT", cmTitle:"Partner Contact", cmAlready:"(previously unlocked — free)",
+    get:"Get contact", cmTitle:"Partner Contact", cmAlready:"(previously unlocked — free)",
     cmQuota:(u,q)=>`This month: ${u}/${q} contacts unlocked. Resets on the 1st.`,
     cmOver:(u,q)=>`Monthly limit reached (${u}/${q}). Resets on the 1st of next month.`,
     cmClose:"CLOSE", cmCopied:"COPIED ✓", cmSelf:"This is your own public contact — other partners can't see it.", cmPrivate:"This partner keeps their email private. We've recorded your interest and will pass it on in our monthly summary — this doesn't use your quota. For anything urgent, email us.", cmFallback:"This partner hasn't provided contact details. To reach them, email us at wangyanhui@sryinteractive.com — this doesn't use your quota.",
@@ -152,30 +132,90 @@ function nameOf(r){
   return r.name_en||r.name_zh||r.name_ko;
 }
 
+const copy={
+  en:{about:'About the company',work:'Selected titles',cases:'Selected collaborations',focus:'Partnership focus',site:'Website',verified:'Verified partner',teams:'Developers',genres:'Game types',platforms:'Platforms',regions:'Markets',services:'Services',stages:'Project stages',more:'Read more',less:'Show less',copy:'Copy'},
+  zh:{about:'公司介绍',work:'代表作品',cases:'合作案例',focus:'合作方向',site:'官方网站',verified:'已认证合作方',teams:'合作团队',genres:'游戏品类',platforms:'游戏平台',regions:'发行市场',services:'业务支持',stages:'项目阶段',more:'展开完整介绍',less:'收起介绍',copy:'复制'},
+  ko:{about:'회사 소개',work:'대표작',cases:'협업 사례',focus:'협력 분야',site:'공식 사이트',verified:'인증된 파트너',teams:'협력 대상',genres:'게임 장르',platforms:'플랫폼',regions:'퍼블리싱 지역',services:'지원 분야',stages:'프로젝트 단계',more:'더 보기',less:'접기',copy:'복사'}
+};
+const topicNames={
+  mini:['Mini games','小游戏','미니게임'],casual:['Casual','休闲','캐주얼'],sandbox:['Sandbox','沙盒','샌드박스'],indie:['Indie','独立游戏','인디 게임'],
+  community:['Community','社区运营','커뮤니티 운영'],licensing:['Compliance','合规申报','규제 대응'],chineseMarkets:['Chinese-speaking markets','华语市场','중화권'],
+  pr:['PR','公关','홍보'],exhibitions:['Game shows','游戏展会','게임 전시회'],small:['Small teams','小型团队','소규모 팀'],
+  developmentHelp:['Development support','开发支持','개발 지원'],indieTeam:['Indie developers','独立开发者','인디 개발자'],
+  greaterChina:['Greater China','大中华区','중화권'],restAsia:['Other Asian markets','其他亚洲市场','기타 아시아 지역'],
+  platformRelations:['Platform relations','平台合作','플랫폼 제휴'],regionalPublishing:['Regional publishing','区域发行','지역 퍼블리싱'],
+  strategicInvestment:['Strategic investment','战略投资','전략적 투자']
+};
+const arrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>';
+const external=(url,label)=>SrySafety.web(url)?`<a href="${esc(SrySafety.web(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}${arrow}</a>`:'';
+function workCard(work) {
+  const href=SrySafety.web(work.url);
+  if(!href) return '';
+  const host=new URL(href).hostname.replace(/^www\./,'');
+  const store=({'store.steampowered.com':'Steam','play.google.com':'Google Play','apps.apple.com':'App Store'})[host]||host;
+  const title=work[lang]||work.title;
+  const cover=SrySafety.web(work.cover);
+  return `<a class="work" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
+    <div class="art"><span aria-hidden="true">${esc(title.slice(0,1))}</span>${cover?`<img src="${esc(cover)}" alt="" referrerpolicy="no-referrer" decoding="async">`:''}</div>
+    <div class="work-text"><strong>${esc(title)}</strong><span>${esc(store)}${arrow}</span></div>
+  </a>`;
+}
+function introHtml(text){
+  // Allow only emphasis, lists and paragraph breaks in user-submitted text.
+  const inline=s=>esc(s).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
+  let html='',list=false;
+  for(const row of text.split(/\r?\n/)){
+    const item=row.match(/^\s*[-•*]\s+(.+)/);
+    if(item){if(!list)html+='<ul>'; list=true;html+='<li>'+inline(item[1])+'</li>';continue}
+    if(list){html+='</ul>';list=false}
+    if(row.trim()) html+='<p>'+inline(row)+'</p>';
+  }
+  return html+(list?'</ul>':'');
+}
 function render(){
   document.body.setAttribute("lang",lang);
   buildRegionNames();
-  const t=T();
-
+  const t=T(),l=copy[lang];
   $("#backlink").textContent=t.back;
   $("#notfound").textContent=t.notfound;
   if(!P) return;
-  $("#plogo").innerHTML = P.logo?`<img src="${esc(logoSrc(P.logo))}">`:"▢";
-  $("#pname").textContent = nameOf(P);
-  $("#pregion").textContent = `${flagOf(P.region)} ${regionName(P.region)}`;
-  $("#pkinds").innerHTML = (P.kinds||[]).map(k=>`<span class="kpill${k==="investment"?" inv":""}">${esc(KIND_L[lang][k]||k)}</span>`).join("");
-  const intro = lang==="zh"?P.intro_zh:lang==="ko"?P.intro_ko:P.intro_en;
-  $("#pintro").textContent = intro||"";
-  $("#pintro").style.display = intro?"block":"none";
-  $("#plinks").innerHTML = [
-    SrySafety.web(P.website) ? `<a href="${esc(SrySafety.web(P.website))}" target="_blank" rel="noopener">WEBSITE ↗</a>`:"",
-    SrySafety.web(P.steam_url) ? `<a href="${esc(SrySafety.web(P.steam_url))}" target="_blank" rel="noopener">STEAM ↗</a>`:"",
-  ].filter(Boolean).join("");
+  document.title=nameOf(P)+' · SRY Game Hub';
+  const initial=esc((nameOf(P)||'').slice(0,1));
+  $("#plogo").innerHTML=initial+(P.logo?`<img alt="" src="${esc(logoSrc(P.logo))}">`:'');
+  $("#pname").textContent=nameOf(P);
+  $("#verified").innerHTML=`<svg role="img" aria-label="${l.verified}" viewBox="0 0 24 24"><title>${l.verified}</title><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>`;
+  $("#pregion").textContent = (flagOf(P.region)+' '+regionName(P.region)).trim();
+  $("#pkinds").innerHTML=(P.kinds||[]).map(k=>`<span>${esc(KIND_L[lang][k]||k)}</span>`).join('');
+  $("#plinks").innerHTML=external(P.website,l.site)+external(P.steam_url,'Steam');
   $("#getbtn").textContent=t.get;
-  $("#getbtn").style.display = "block";
-  $("#gatemsg").style.display = "none";
+  $("#cm-copy").textContent=l.copy;
+  $("#work-title").textContent=P.collaboration?l.cases:l.work;
+  $("#works").innerHTML=(P.works||[]).map(workCard).join('');
+  $("#portfolio").hidden=!$("#works").childElementCount;
+  document.querySelectorAll('#pcard img').forEach(img=>{
+    img.onerror=()=>img.remove();
+    if(img.complete&&!img.naturalWidth)img.remove();
+  });
+  $("#about-title").textContent=l.about;
+  const intro=P['intro_'+lang]||P.intro_en||P.intro_zh||P.intro_ko||'';
+  $("#about").hidden=!intro.trim();
+  const prose=$("#pintro");
+  prose.innerHTML=introHtml(intro);
+  if(intro.length>360 && prose.children.length>1){
+    const rest=document.createElement('div');
+    while(prose.children.length>1) rest.append(prose.children[1]);
+    rest.hidden=true;
+    const btn=document.createElement('button');
+    btn.className='more';btn.textContent=l.more;btn.setAttribute('aria-expanded','false');
+    btn.onclick=()=>{rest.hidden=!rest.hidden;btn.textContent=rest.hidden?l.more:l.less;btn.setAttribute('aria-expanded',String(!rest.hidden));};
+    prose.append(rest,btn);
+  }
+  $("#focus-title").textContent=l.focus;
+  const label=k=>topicNames[k]?.[{en:0,zh:1,ko:2}[lang]]||GENRE_L[lang][k]||SryMatch.label(k,lang);
+  $("#topics").innerHTML=Object.entries(P.topics||{}).filter(([key,values])=>l[key]&&values.length)
+    .map(([key,values])=>`<div><dt>${l[key]}</dt><dd>${values.map(v=>`<span>${esc(label(v))}</span>`).join('')}</dd></div>`).join('');
+  $("#focus").hidden=!$("#topics").childElementCount;
 }
-
 function gateShow(kind){
   const t=T();
   const M = kind==="guest" ? t.gGuest : kind==="partner" ? t.gPartner : t.gNeedGame;
@@ -185,7 +225,7 @@ function gateShow(kind){
   $("#gm-msg").textContent=M.m;
   const cta=$("#gm-cta"); cta.textContent=M.cta; cta.href=hrefs[kind];
   $("#gm-close").textContent=t.gClose;
-  $("#gmask").style.display="flex";
+  $("#gmask").style.display="flex";$("#gm-close").focus();
 }
 $("#gm-close").onclick=()=>{ $("#gmask").style.display="none"; };
 $("#gmask").addEventListener("click",(e)=>{ if(e.target.id==="gmask") e.target.style.display="none"; });
@@ -203,13 +243,13 @@ function cmShow({name, contact, already, used, quota, overLimit, self, fallback,
     $("#cm-quota").textContent = privateContact ? t.cmPrivate : fallback ? t.cmFallback : self ? t.cmSelf : (t.cmQuota(used,quota)+(already?" "+t.cmAlready:""));
   }
   $("#cm-close").textContent=t.cmClose;
-  $("#cmask").style.display="flex";
+  $("#cmask").style.display="flex";$("#cm-close").focus();
 }
 $("#cm-close").onclick=()=>{ $("#cmask").style.display="none"; };
 $("#cmask").addEventListener("click",(e)=>{ if(e.target.id==="cmask") e.target.style.display="none"; });
 $("#cm-copy").onclick=async ()=>{
   try{ await navigator.clipboard.writeText($("#cm-contact").textContent);
-    $("#cm-copy").textContent=T().cmCopied; setTimeout(()=>{ $("#cm-copy").textContent="COPY"; },1500); }catch(e){}
+    $("#cm-copy").textContent=T().cmCopied; setTimeout(()=>{ $("#cm-copy").textContent=copy[lang].copy; },1500); }catch(e){}
 };
 
 $("#getbtn").onclick = async ()=>{
@@ -228,15 +268,25 @@ $("#getbtn").onclick = async ()=>{
   finally{ $("#getbtn").disabled=false; }
 };
 
+document.addEventListener('keydown',event=>{
+  const modal=document.querySelector('.cmodal-mask[style*="flex"]');
+  if(!modal)return;
+  if(event.key==='Escape'){modal.style.display='none';$("#getbtn").focus();}
+  if(event.key==='Tab'){
+    const focusable=[...modal.querySelectorAll('button,a[href]')].filter(el=>el.offsetWidth);
+    const first=focusable[0],last=focusable.at(-1);
+    if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus()}
+    else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus()}
+  }
+});
 SryNav.onLanguage(next=>{lang=next;render();});
 
 (async ()=>{
   render();
   $("#loading").style.display="block";
-  try{
-    const r=await fetch("/api/auth/me"); ME=await r.json();
-    SryNav.viewer(ME);
-  }catch(e){}
+  const viewer=fetch("/api/auth/me").then(r=>r.json()).then(data=>{ME=data; SryNav.viewer(ME)}).catch(()=>{});
+  $("#getbtn").disabled=true;
+  viewer.finally(()=>{$("#getbtn").disabled=false});
   try{
     const d=await loadCatalog("/api/partners?id="+PID);
     if(Array.isArray(d)) P = d.find(x=>x.id===PID) || null;

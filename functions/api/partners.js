@@ -1,3 +1,5 @@
+import {showcases, publicShowcase} from '../lib/partner-showcase.js';
+import {displayCopy} from '../lib/partner-picks.js';
 import { catalogQuery, catalogPage } from '../lib/catalog.js';
 // Cloudflare Pages Function —— 路由 /api/partners(公开)
 // 返回所有已认证(verified)的合作方公开资料,供 Partners 列表页展示。
@@ -40,11 +42,17 @@ export async function onRequestGet(context) {
       website: r.website || "",
     }));
 
+    for(const row of rows) displayCopy(row);
+    if (query.id!==null && rows.length) {
+      const partner=rows[0];
+      const saved=(await showcases(env.DB,[partner.id])).get(partner.id);
+      Object.assign(partner,publicShowcase(partner.id,partner.name_en,saved));
+    }
     return new Response(JSON.stringify(rows), {
       headers: {
         ...page.headers,
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=300, s-maxage=300",
+        "Cache-Control": query.id===null ? "public, max-age=300, s-maxage=300" : "no-cache",
         "Access-Control-Allow-Origin": "*",
       },
     });

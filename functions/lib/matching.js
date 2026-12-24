@@ -72,11 +72,11 @@ export async function matchingFor(db, role, ids) {
   return output;
 }
 
-export async function saveProfile(db, statement, role, id, data, fundingOnly=false) {
-  if (data===undefined) return statement.run();
+export async function saveProfile(db, statement, role, id, data, fundingOnly=false, extra=[]) {
+  if (data===undefined) return extra.length ? db.batch([statement,...extra]) : statement.run();
   await prepareMatching(db,role);
   const [table]=tables[role];
   const update=fundingOnly ? "json_set(data,'$.funding',json_extract(excluded.data,'$.funding'))" : 'excluded.data';
   await db.batch([statement,db.prepare(`INSERT INTO ${table}(id,data) VALUES (?,?)
-    ON CONFLICT(id) DO UPDATE SET data=${update},updated_at=CURRENT_TIMESTAMP`).bind(id,JSON.stringify(data))]);
+    ON CONFLICT(id) DO UPDATE SET data=${update},updated_at=CURRENT_TIMESTAMP`).bind(id,JSON.stringify(data)),...extra]);
 }
