@@ -141,3 +141,43 @@ body .wrap :is(input:not([type=checkbox],[type=search]),textarea,select):focus{b
   .section-head h3{font-size:16px}
 }
 @media(max-width:385px){.adm{display:none}#modes{gap:15px}.tabs:not(#modes) .tab{padding-inline:8px}}
+
+/* Public partner ordering */
+#partner-sort{color:var(--accent);border-color:#647e38;background:var(--tint)}
+#partner-sort svg{width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;fill:none}
+#partner-order{margin:auto;width:min(620px,100% - 24px);max-width:none;max-height:min(86dvh,840px);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);background:var(--panel);padding:0}
+#partner-order[open]{display:flex;flex-direction:column}
+#partner-order::backdrop{background:rgba(0,0,0,.7)}
+body:has(#partner-order[open]){overflow:hidden}
+#partner-order header{padding:22px 24px 16px}
+#partner-order h2{font-size:21px;margin-bottom:6px}
+#po-rows{list-style:none;overflow:auto;overscroll-behavior:contain;padding:0 16px}
+#po-rows li{display:flex;align-items:center;gap:9px;padding:10px 8px;border-top:1px solid var(--line-soft)}
+#po-rows li:hover{background:var(--panel2)}
+#po-rows .po-dragging{opacity:.45}
+#po-rows .po-target{background:var(--tint);box-shadow:inset 3px 0 var(--accent)}
+.po-grip{font-size:22px;color:var(--ink-dim);cursor:grab;padding:5px;user-select:none}
+.po-rank{color:var(--ink-dim);font-size:14px;font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+.po-logo{display:grid;place-items:center;flex:none;width:36px;height:36px;overflow:hidden;border-radius:8px;background:var(--line)}
+.po-logo img{width:36px;height:36px;object-fit:contain;background:white}
+#po-rows strong{flex:1;min-width:0;font-size:15px;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+#po-rows button{min-width:38px;height:38px;border:1px solid var(--line);border-radius:9px;color:var(--body);font-size:20px}
+#po-rows button[data-move=top]{font-size:14px;padding:0 8px}
+#po-rows button:disabled{opacity:.28}
+#po-rows button:hover:enabled{border-color:var(--accent);color:var(--accent)}
+#partner-order footer{display:flex;align-items:center;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+#po-status{flex:1;color:var(--ink-dim);font-size:14px}
+@media(max-width:620px){
+  #partner-sort{margin-left:auto}
+  #partner-order header,#partner-order footer{padding:14px 16px}
+  #partner-order footer{flex-wrap:wrap;justify-content:flex-end}
+  #po-status{flex-basis:100%;font-size:13px}
+  #po-rows{padding:0 10px}
+  #po-rows li{gap:5px;padding:9px 2px}
+  #po-rows strong{font-size:14px}
+  #po-rows button{min-width:40px;height:42px}
+  #po-rows button[data-move=top]{padding:0 5px;font-size:13px}
+  .po-grip,.po-drag-tip{display:none}
+  .po-logo,.po-logo img{width:28px;height:28px}
+}
+@media(max-width:370px){.po-logo{display:none}}

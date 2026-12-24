@@ -109,6 +109,7 @@
 
 <link rel="stylesheet" href="/assets/admin.css">
 <script src="/assets/admin-partners.js"></script>
+<script defer src="/assets/partner-order.js"></script>
 <body data-page="admin">
 <nav class="nav">
   <a class="logo" href="/"><span class="mark"></span>SRY GAME HUB</a>
@@ -224,8 +225,23 @@
       </label>
       <label id="missing-filter"><input type="checkbox" id="missing"> 简介待补全</label>
       <span id="load-status" role="status"></span>
+      <button class="abtn" type="button" id="partner-sort" aria-haspopup="dialog" aria-controls="partner-order">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 17V3m-4 4 4-4 4 4m6-4v14m-4-4 4 4 4-4"/></svg>调整展示顺序
+      </button>
       <button class="abtn" type="button" id="refresh">刷新数据</button>
     </div>
+    <dialog id="partner-order" aria-labelledby="po-title" aria-describedby="po-guide">
+      <header>
+        <h2 id="po-title">合作方展示顺序</h2>
+        <p class="hint" id="po-guide"><span class="po-drag-tip">拖动左侧手柄，或</span>使用置顶和箭头调整位置。保存后官网同步更新。</p>
+      </header>
+      <ol id="po-rows"></ol>
+      <footer>
+        <p role="status" id="po-status"></p>
+        <button type="button" class="abtn" id="po-cancel">取消</button>
+        <button type="button" class="abtn ok" id="po-save" disabled>保存顺序</button>
+      </footer>
+    </dialog>
     <div class="empty" hidden id="no-results">当前列表没有匹配项，请调整筛选条件。</div>
     <div id="list" aria-busy="false"></div>
   </div>
@@ -994,6 +1010,7 @@ $("#modes").addEventListener("click",(e)=>{
   $("#lookup").value="";$("#missing").checked=false;
   $(".lookup").hidden=curMode==="accounts";
   $("#missing-filter").hidden=curMode!=="partners";
+  $("#partner-sort").hidden=curMode!=="partners";
   $("#lookup").placeholder=curMode==="games"?"搜索当前列表的游戏名、工作室或邮箱":"搜索当前列表的公司名或邮箱";
   $("#no-results").hidden=true;
   $("#orderbar").hidden=false;

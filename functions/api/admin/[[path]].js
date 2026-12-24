@@ -1,3 +1,4 @@
+import {publicPartners, partnerOrder} from '../../lib/catalog.js';
 import {showcases, publicShowcase} from '../../lib/partner-showcase.js';
 import { matchingFor } from "../../lib/matching.js";
 import { readSteamImage } from '../../lib/images.js';
@@ -64,7 +65,7 @@ async function handleList(env, request) {
      FROM accounts a
      LEFT JOIN partner_profiles p ON p.account_id = a.id
      WHERE ${where.join(" AND ")}
-     ORDER BY a.created_at DESC LIMIT 200`
+     ORDER BY ${status==="verified" ? "p.account_id IS NULL, "+partnerOrder : "a.created_at DESC"} LIMIT 200`
   ).bind(...binds).all();
 
   const published=await showcases(env.DB,(results||[]).map(r=>r.id));
@@ -469,6 +470,37 @@ async function handleGameI18n(env, request) {
   return handleGameUpdate(env,new Request(request.url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id,changes,expected})}));
 }
 
+// Sorting uses the complete public list, regardless of review filters and the 200-row review limit.
+async function handlePartnerOrder(env, request) {
+  if (request.method==="GET") {
+    const {results}=await env.DB.prepare(
+      `SELECT p.account_id AS id, p.name_en, p.name_zh, p.name_ko, p.logo
+       ${publicPartners} ORDER BY ${partnerOrder}`
+    ).all();
+    return json({ok:true,rows:results});
+  }
+
+  const {ids,expected}=await request.json().catch(()=>null) || {};
+  if (!Array.isArray(ids) || !ids.length || !Array.isArray(expected) || expected.length!==ids.length)
+    return bad("invalid_ids");
+  const previous=new Set(expected);
+  if (previous.size!==ids.length || !ids.every(id=>Number.isSafeInteger(id) && id>0 && previous.delete(id)))
+    return bad("invalid_ids");
+
+  // Compare and write in one statement, so racing edits or approvals cannot produce a partial order.
+  // Negative positions keep newly approved profiles (sort=0) after the manually ordered profiles.
+  const result=await env.DB.prepare(
+    `UPDATE partner_profiles SET sort=CAST(pos.key AS INTEGER)-?
+     FROM json_each(?) AS pos
+     WHERE partner_profiles.account_id=pos.value
+       AND (SELECT json_group_array(id) FROM (
+         SELECT p.account_id AS id ${publicPartners} ORDER BY ${partnerOrder}
+       ))=?`
+  ).bind(ids.length,JSON.stringify(ids),JSON.stringify(expected)).run();
+  if (!result.meta.changes) return bad("order_changed",409);
+  return json({ok:true,count:ids.length});
+}
+
 async function handleGamesOrder(env, request) {
   const { ids } = await request.json().catch(() => ({}));
   if (!Array.isArray(ids) || !ids.length) return bad("invalid_ids");
@@ -823,6 +855,7 @@ export async function onRequest(context) {
     if (method === "POST" && path === "feature-set") return await handleFeatureSet(env, request);
     if (method === "POST" && path === "game-translate") return await handleGameTranslate(env, request);
     if (method === "POST" && path === "game-i18n") return await handleGameI18n(env, request);
+    if ((method==="GET" || method==="POST") && path==="partners-order") return await handlePartnerOrder(env,request);
     if (method === "POST" && path === "games-order") return await handleGamesOrder(env, request);
     if (method === "POST" && path === "contact-set") return await handleContactSet(env, request);
     if (method === "POST" && path === "game-create") return await handleGameCreate(env, request);

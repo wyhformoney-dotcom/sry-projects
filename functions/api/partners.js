@@ -1,6 +1,6 @@
 import {showcases, publicShowcase} from '../lib/partner-showcase.js';
 import {displayCopy} from '../lib/partner-picks.js';
-import { catalogQuery, catalogPage } from '../lib/catalog.js';
+import { catalogQuery, catalogPage, publicPartners, partnerOrder } from '../lib/catalog.js';
 // Cloudflare Pages Function —— 路由 /api/partners(公开)
 // 返回所有已认证(verified)的合作方公开资料,供 Partners 列表页展示。
 // 不包含联系邮箱、认证材料等非公开字段。
@@ -19,11 +19,9 @@ export async function onRequestGet(context) {
       `SELECT p.account_id AS id, p.name_zh, p.name_en, p.name_ko, p.logo,
               p.kinds, p.region, p.intro_en, p.intro_zh, p.intro_ko,
               p.steam_url, p.website, p.sort
-       FROM partner_profiles p
-       JOIN accounts a ON a.id = p.account_id
-       WHERE a.status = 'verified' AND a.role = 'partner'
+       ${publicPartners}
          ${query.id === null ? "" : "AND p.account_id = ?"}
-       ORDER BY p.sort ASC, p.account_id DESC
+       ORDER BY ${partnerOrder}
        LIMIT ? OFFSET ?`
     );
     const filters = query.id === null ? [] : [query.id];
@@ -52,7 +50,7 @@ export async function onRequestGet(context) {
       headers: {
         ...page.headers,
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": query.id===null ? "public, max-age=300, s-maxage=300" : "no-cache",
+        "Cache-Control": "no-cache",
         "Access-Control-Allow-Origin": "*",
       },
     });

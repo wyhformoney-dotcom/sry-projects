@@ -83,3 +83,40 @@ test('admin-only drafts, selective disclosure, explicit save, conflict and publi
   const [published]=await (await onRequestGet({env})).json();
   for(const key of partnerKeys)assert.equal(published[key],saved.content[key]);
 });
+
+test('partner ordering is admin-only, atomic and consistent with the unfiltered public catalog',async t=>{
+  const mf=new Miniflare(convertV4MiniflareOptions({name:'order-test',modules:true,script:'export default {fetch(){return new Response("test")}}',d1Databases:{DB:'order-test'}}));
+  t.after(()=>mf.dispose());
+  const DB=await mf.getD1Database('DB');
+  await DB.exec(await readFile(new URL('./fixtures/schema.sql',import.meta.url),'utf8'));
+  await DB.exec("INSERT INTO accounts(id,email,role,status) VALUES(1,'one@example.org','partner','verified'),(2,'two@example.org','partner','pending'),(3,'three@example.org','partner','verified'),(4,'four@example.org','partner','verified'),(5,'five@example.org','developer','verified'); INSERT INTO partner_profiles(account_id,name_en) VALUES(1,'First'),(2,'Pending'),(3,'Third'),(4,'Fourth'),(5,'Developer');");
+  const env={DB,SESSION_SECRET:'test-only',ADMIN_EMAILS:'admin@example.org'};
+  async function call(data,email=env.ADMIN_EMAILS,path='partners-order'){
+    const body=Buffer.from(JSON.stringify({aid:9,email,exp:Date.now()+60000})).toString('base64url');
+    const cookie=email?'sry_session='+body+'.'+createHmac('sha256',env.SESSION_SECRET).update(body).digest('hex'):'';
+    const request=new Request('https://example.org/api/admin/'+path,{headers:{cookie},method:data?'POST':'GET',body:JSON.stringify(data)});
+    return onRequest({env,request,params:{path:[path.split('?')[0]]}});
+  }
+  const published=async()=> (await (await onRequestGet({env})).json()).map(p=>p.id);
+  const positions=async path=> (await (await call(undefined,env.ADMIN_EMAILS,path)).json()).rows.map(p=>p.id);
+  const expected=[4,3,1],ids=[1,4,3];
+  assert.deepEqual(await positions(),expected);
+  for (const data of [undefined,{ids,expected}]){
+    assert.equal((await call(data,null)).status,401);
+    assert.equal((await call(data,'other@example.org')).status,403);
+  }
+  for (const invalid of [[1,1,4],[4,3],[4,3,2],['4',3,1]]){
+    assert.equal((await call({ids:invalid,expected})).status,400);
+  }
+  assert.equal((await call({ids:[1,3],expected:[3,1]})).status,409);
+  assert.deepEqual(await published(),expected);
+  const saved=await call({ids,expected});
+  assert.equal(saved.status,200,await saved.text());
+  assert.deepEqual(await published(),ids);
+  assert.deepEqual(await positions('partners?status=verified'),ids);
+  assert.equal((await call({ids:[3,1,4],expected})).status,409);
+  await DB.exec("UPDATE accounts SET status='verified' WHERE id=2;");
+  assert.equal((await call({ids:expected,expected:ids})).status,409);
+  assert.deepEqual(await published(),[...ids,2]);
+  assert.equal((await DB.prepare("SELECT sort FROM partner_profiles WHERE account_id=5").first()).sort,0);
+});

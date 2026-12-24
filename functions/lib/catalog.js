@@ -20,3 +20,9 @@ export function catalogPage(results, query) {
   }
   return {rows: rows.slice(0, query.size), headers};
 }
+
+// Public cards and the administrator's ordering dialog must use the same membership and tie-breaker.
+export const publicPartners = `FROM partner_profiles p
+  JOIN accounts a ON a.id = p.account_id
+  WHERE a.status = 'verified' AND a.role = 'partner'`;
+export const partnerOrder = 'p.sort ASC, p.account_id DESC';
